@@ -329,6 +329,12 @@ img {
   color: var(--dark-text);
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 /* Header Lines */
 .mu-header-line {
   position: relative;
@@ -546,6 +552,30 @@ img {
   grid-column: 1 / 3;
   grid-row: 2 / 3;
   height: 300px;
+}
+
+/* The two top hero photos sit in wrappers that carry the seasonal snow piles
+   (auto-placed into the first row); the wrapper lifts on hover instead of the
+   photo, so the snow lifts with it. */
+.hero-photo {
+  position: relative;
+  transition: var(--transition);
+}
+
+.hero-photo img {
+  display: block;
+}
+
+.hero-image-grid .hero-photo img:hover {
+  transform: none;
+}
+
+.hero-photo:has(img:hover) {
+  transform: translateY(-10px);
+}
+
+.hero-photo:has(img:hover) img {
+  box-shadow: var(--shadow-lg);
 }
 
 /* ================================================
@@ -1781,20 +1811,31 @@ img {
 
   .hero-image-container {
     width: 100%;
-    overflow: hidden;
+    /* visible, so the seasonal snow pile can rise above the first photo
+       (.hero-section still clips anything that would overflow the page) */
+    overflow: visible;
   }
 
   .hero-image-grid {
     grid-template-columns: 1fr;
     width: 100%;
+    /* room for the seasonal snow pile on the second photo */
+    row-gap: 4rem;
   }
 
   .hero-image-grid img {
     height: 200px;
   }
 
+  /* One photo per row (the desktop placement rules would otherwise force a
+     second, implicit column and squeeze the first photo) */
+  .hero-image-grid > img:nth-child(n),
+  .hero-image-grid > .hero-photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
   .hero-image-grid img:nth-child(3) {
-    grid-column: 1 / 2;
     height: 220px;
   }
 
@@ -1946,4 +1987,125 @@ img {
 }
 .mt-3 {
   margin-top: 3rem;
+}
+
+/* ================================================
+   SEASONAL SNOW (assets/js/snow.js, Dec 1 to Jan 6)
+   ================================================ */
+
+/* Falling snow: over the page content, under the header (1000),
+   the scroll-to-top button (999) and the cookie banner. */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: 900;
+  pointer-events: none;
+}
+
+/* Snow toggle in the header */
+.snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--light-text);
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.snow-toggle:hover {
+  color: var(--dark-text);
+  background-color: var(--light-blue);
+}
+
+.snow-toggle:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.snow-toggle--on {
+  color: var(--primary-blue);
+}
+
+.snow-toggle--on:hover {
+  color: var(--accent-blue);
+}
+
+.snow-icon {
+  transition: transform 420ms ease;
+}
+
+.snow-toggle:hover .snow-icon {
+  transform: rotate(60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-icon {
+    transition: none;
+  }
+
+  .snow-toggle:hover .snow-icon {
+    transform: none;
+  }
+}
+
+/* Snow pile on a photo: a zero-height strip along the photo's top edge,
+   6px wider on each side. The canvas height and offset are set in snow.js. */
+.snow-cap {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  right: -6px;
+  height: 0;
+  z-index: 1;
+}
+
+.snow-pile {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  /* A hairline outline so the mound shows on the light hero, and a soft shadow. */
+  filter: drop-shadow(0 0 0.6px rgba(0, 46, 93, 0.35))
+    drop-shadow(0 3px 3px rgba(0, 46, 93, 0.22));
+}
+
+/* Chunks of brushed-off snow: they tumble down over the photo and fade. */
+.snow-chunks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snow-chunk {
+  position: absolute;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 46, 93, 0.25);
+  animation: snow-chunk-fall 900ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+}
+
+@keyframes snow-chunk-fall {
+  from {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(0.5);
+    opacity: 0;
+  }
 }

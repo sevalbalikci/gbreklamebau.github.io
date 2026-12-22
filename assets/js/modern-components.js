@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", function () {
       initMobileMenu();
       initScrollHeader();
       setActiveNavLink();
+      // Seasonal snow toggle (snow.js renders nothing outside Dec 1 to Jan 6)
+      if (window.gbSnow) {
+        window.gbSnow.mountToggle(document.getElementById("headerControls"));
+      }
     },
   );
 

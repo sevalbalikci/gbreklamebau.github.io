@@ -156,23 +156,28 @@
 
         <div class="hero-image-container">
           <div class="hero-image-grid">
-            <img
-              src="assets/images/atombody2.jpg"
-              alt="Leuchtreklame Beispiel"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              width="600"
-              height="250"
-            />
-            <img
-              src="assets/images/metalltechnik/product3.jpg"
-              alt="Metalltechnik Restaurant"
-              loading="eager"
-              decoding="async"
-              width="600"
-              height="250"
-            />
+            <!-- Wrappers for the seasonal snow piles on the top photos' edges -->
+            <div class="hero-photo" data-snow-cap>
+              <img
+                src="assets/images/atombody2.jpg"
+                alt="Leuchtreklame Beispiel"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                width="600"
+                height="250"
+              />
+            </div>
+            <div class="hero-photo" data-snow-cap>
+              <img
+                src="assets/images/metalltechnik/product3.jpg"
+                alt="Metalltechnik Restaurant"
+                loading="eager"
+                decoding="async"
+                width="600"
+                height="250"
+              />
+            </div>
             <img
               src="assets/images/reklamebau/product26.jpg"
               alt="Lichtwerbung Installation"
@@ -779,6 +784,7 @@
 
     <!-- JavaScript -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
+    <script src="assets/js/snow.js" defer></script>
     <script src="assets/js/modern-components.js" defer></script>
 
     <!-- JSON-LD Structured Data -->
