@@ -302,11 +302,14 @@ if ("loading" in HTMLImageElement.prototype) {
 // Add parallax effect to hero images
 window.addEventListener("scroll", function () {
   const scrolled = window.pageYOffset;
-  const parallaxElements = document.querySelectorAll(".hero-image-grid img");
+  // Move the grid items, not the images: a photo wrapped in .hero-photo then
+  // takes its seasonal snow pile along. `translate` (not `transform`) leaves
+  // the hover lift working.
+  const parallaxElements = document.querySelectorAll(".hero-image-grid > *");
 
   parallaxElements.forEach((element, index) => {
     const speed = 0.5 + index * 0.1;
-    element.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+    element.style.translate = `0 ${scrolled * speed * 0.1}px`;
   });
 });
 

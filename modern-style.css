@@ -48,7 +48,7 @@ body {
     BlinkMacSystemFont,
     sans-serif;
   color: var(--dark-text);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   margin: 0;
   padding: 0;
@@ -522,6 +522,8 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
+  /* room for the seasonal snow pile on the wide photo below */
+  row-gap: 3.75rem;
 }
 
 .hero-image-grid img {
@@ -564,6 +566,14 @@ img {
 
 .hero-photo img {
   display: block;
+}
+
+.hero-photo--wide {
+  grid-column: 1 / -1;
+}
+
+.hero-image-grid .hero-photo--wide img {
+  height: 300px;
 }
 
 .hero-image-grid .hero-photo img:hover {
@@ -633,6 +643,8 @@ img {
 .form-group {
   display: flex;
   flex-direction: column;
+  /* let grid columns shrink below the fields' built-in minimum width */
+  min-width: 0;
 }
 
 .form-group label {
@@ -644,6 +656,11 @@ img {
 .form-group input,
 .form-group textarea,
 .form-group select {
+  /* fill the column and never exceed it (inputs default to ~20 characters) */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 1rem;
   border: 2px solid #e0e0e0;
   border-radius: 12px;
@@ -879,7 +896,7 @@ img {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 2rem;
   margin-top: 3rem;
 }
@@ -996,7 +1013,7 @@ img {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 3rem;
 }
@@ -1770,6 +1787,12 @@ img {
     left: 30px;
   }
 
+  /* The empty spacer that fills the zigzag on desktop would become an
+     empty row in the single-column timeline */
+  .timeline-item > div:empty {
+    display: none;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -1835,7 +1858,8 @@ img {
     grid-row: auto;
   }
 
-  .hero-image-grid img:nth-child(3) {
+  .hero-image-grid img:nth-child(3),
+  .hero-image-grid .hero-photo--wide img {
     height: 220px;
   }
 
@@ -1845,6 +1869,10 @@ img {
 
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    padding: 3rem 1rem;
   }
 
   .form-container {
@@ -1926,7 +1954,13 @@ img {
   }
 
   .form-container {
-    padding: 1.5rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 0.85rem 1rem;
   }
 
   /* Footer Mobile */
@@ -1954,6 +1988,106 @@ img {
 
   .footer-stat-item {
     padding: 0.75rem 1rem;
+  }
+}
+
+/* ================================================
+   PHONES: TYPOGRAPHY AND SPACING
+   ================================================ */
+
+@media (max-width: 768px) {
+  /* 15px root: every rem-based size (also inline styles) scales down a bit */
+  html {
+    font-size: 93.75%;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+  h2 {
+    font-size: clamp(1.45rem, 6vw, 1.75rem);
+  }
+  h3 {
+    font-size: 1.3rem;
+  }
+  h4 {
+    font-size: 1.1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-container {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .about-section,
+  .products-section,
+  .gallery-section,
+  .services-section,
+  .cta-section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .stats-section {
+    padding: 3rem 1.25rem;
+  }
+
+  /* Service timeline: slimmer line and number, so the text gets the width */
+  .services-timeline {
+    margin-top: 1.5rem;
+  }
+
+  .services-timeline::before {
+    left: 18px;
+    width: 3px;
+  }
+
+  .timeline-item {
+    padding-left: 52px;
+    gap: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-number {
+    left: 18px;
+    top: 1.25rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .timeline-content {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .timeline-content h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-content p {
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .cta-container {
+    padding: 2.5rem 1.5rem;
   }
 }
 
