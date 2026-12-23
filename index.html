@@ -84,7 +84,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#002E5D" />
+    <meta name="theme-color" content="#0d141c" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,7 +92,7 @@
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 
@@ -131,360 +131,195 @@
     <!-- Header Placeholder -->
     <div id="header-placeholder"></div>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
+    <!-- Hero -->
+    <section class="hero-section home-hero">
       <div class="hero-container">
         <div class="hero-content">
-          <span class="hero-badge">
-            <i class="fa fa-award"></i> Geprüfter Werbe- und Metalltechniker
-          </span>
-          <h1 class="hero-title">Ihre Vision, unsere Expertise</h1>
+          <p class="eyebrow">Werbe- &amp; Metalltechnik aus Graz</p>
+          <h1 class="hero-title">
+            Ihre Marke<br />
+            <em>im besten Licht.</em>
+          </h1>
           <p class="hero-subtitle">
-            Hochwertige Leuchtreklame, LED-Buchstaben und Metalltechnik. Mit
-            langjähriger Erfahrung und modernster Technologie bringen wir Ihre
-            Marke zum Leuchten.
+            Leuchtreklame, LED-Einzelbuchstaben und Metallbau: von der ersten
+            Skizze bis zur Montage an Ihrer Fassade, gefertigt von einem
+            geprüften Werbe- und Metalltechniker.
           </p>
-          <div class="hero-cta">
-            <a href="#contact-form" class="btn btn-primary">
+          <div class="hero-cta on-ink">
+            <a href="#contact" class="btn btn-primary">
               Kostenloses Angebot <i class="fa fa-arrow-right"></i>
             </a>
-            <a href="products.html" class="btn btn-secondary">
-              Unsere Produkte <i class="fa fa-th"></i>
-            </a>
+            <a href="#referenzen" class="text-link">Referenzen ansehen</a>
           </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt class="stat-number" data-target="15">15+</dt>
+              <dd>Jahre Erfahrung</dd>
+            </div>
+            <div>
+              <dt class="stat-number" data-target="500">500+</dt>
+              <dd>Zufriedene Kunden</dd>
+            </div>
+            <div>
+              <dt class="stat-number" data-target="1000">1000+</dt>
+              <dd>Projekte</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="hero-image-container">
-          <div class="hero-image-grid">
-            <!-- Each photo has a wrapper for its seasonal snow pile -->
-            <div class="hero-photo" data-snow-cap>
-              <img
-                src="assets/images/atombody2.jpg"
-                alt="Leuchtreklame Beispiel"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                width="600"
-                height="250"
-              />
-            </div>
-            <div class="hero-photo" data-snow-cap>
-              <img
-                src="assets/images/metalltechnik/product3.jpg"
-                alt="Metalltechnik Restaurant"
-                loading="eager"
-                decoding="async"
-                width="600"
-                height="250"
-              />
-            </div>
-            <div class="hero-photo hero-photo--wide" data-snow-cap>
-              <img
-                src="assets/images/reklamebau/product26.jpg"
-                alt="Lichtwerbung Installation"
-                loading="lazy"
-                decoding="async"
-                width="1200"
-                height="300"
-              />
-            </div>
+        <figure class="hero-figure">
+          <!-- The wrapper carries the seasonal snow pile -->
+          <div class="hero-photo" data-snow-cap>
+            <img
+              src="assets/images/reklamebau/product40.jpg"
+              alt="Beleuchtete Einzelbuchstaben der Pizzeria Mirano bei Nacht"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              width="2048"
+              height="1536"
+            />
           </div>
-        </div>
+          <figcaption>
+            <span>Pizzeria Mirano</span>
+            <span>Leuchtbuchstaben bei Nacht</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Contact Form Section (Top) -->
-    <div id="contact-form-top"></div>
+    <!-- Promises -->
+    <section class="promise-strip" aria-label="Unser Versprechen">
+      <ul class="promise-list">
+        <li>
+          <span class="num">i.</span>
+          <div>
+            <strong>Kostenlose Expertenberatung</strong>
+            <a href="tel:+436642242907">+43 664 22 42 907</a>
+          </div>
+        </li>
+        <li>
+          <span class="num">ii.</span>
+          <div>
+            <strong>Lieferung ab 7 Werktagen</strong>
+            <span>Zuverlässig und termingerecht</span>
+          </div>
+        </li>
+        <li>
+          <span class="num">iii.</span>
+          <div>
+            <strong>Österreichweiter Versand</strong>
+            <span>Für Unternehmen, Agenturen und Private</span>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-    <!-- About Section -->
-    <section class="about-section">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">Über uns</span>
-          <h2 class="section-title">Geprüfter Werbe- und Metalltechniker</h2>
-          <p class="section-subtitle">
-            Göksal Balikci - Ihr zuverlässiger Partner für professionelle
-            Werbetechnik und Metalltechnik in Graz
+    <!-- About -->
+    <section class="about-section" id="ueber-uns">
+      <div class="section-container about-content">
+        <div class="about-image-container">
+          <div class="image-slideshow">
+            <img
+              src="assets/images/galliano1.jpg"
+              alt="Nasenschild Galliano an einer Altbaufassade"
+              class="slideshow-image active"
+              loading="lazy"
+            />
+            <img
+              src="assets/images/lichtwerbung.jpg"
+              alt="Beleuchteter Leuchtkasten über einem Friseursalon bei Nacht"
+              class="slideshow-image"
+              loading="lazy"
+            />
+            <img
+              src="assets/images/bluebox1.jpg"
+              alt="LED-Einzelbuchstaben über einem Restaurant"
+              class="slideshow-image"
+              loading="lazy"
+            />
+            <img
+              src="assets/images/derman2.jpg"
+              alt="Fassadenblende mit Einzelbuchstaben über einem Grill House"
+              class="slideshow-image"
+              loading="lazy"
+            />
+            <img
+              src="assets/images/extensions1.jpg"
+              alt="Einzelbuchstaben über einem Geschäftseingang"
+              class="slideshow-image"
+              loading="lazy"
+            />
+          </div>
+          <p class="image-note">Ausgewählte Arbeiten</p>
+        </div>
+
+        <div class="about-text">
+          <p class="eyebrow"><span class="num">01</span> Über uns</p>
+          <h2>Geprüfter Werbe- und Metalltechniker in Graz.</h2>
+          <p class="lead">
+            Was wir versprechen, halten wir auch. Professionalität,
+            Zuverlässigkeit und Ehrlichkeit prägen jedes Projekt.
           </p>
-        </div>
-
-        <div class="about-content">
-          <div class="about-text">
-            <h3>Willkommen bei G & B Reklamebau</h3>
-            <p>
-              Wir sind mit unserer langjährigen Erfahrung und fundiertem
-              Expertenwissen als zertifizierter Werbe- und Metalltechniker Ihr
-              perfekter Geschäftspartner für Beschriftungen jeder Art.
-            </p>
-            <p>
-              Unser Team besitzt ein umfangreiches Know-how und steht Ihnen als
-              Spezialist zur Seite. G & B Reklamebau bietet Ihnen eine Vielzahl
-              von Produkten wie Leuchtkasten, Schilder, Einzelbuchstaben,
-              Lichtwerbung und vieles mehr.
-            </p>
-            <p>
-              Was wir versprechen, halten wir auch. Professionalität,
-              Zuverlässigkeit und Ehrlichkeit kennzeichnen unsere
-              Unternehmenskultur.
-            </p>
-            <p>
-              Wir liefern an Privatpersonen, Unternehmen und Werbeagenturen in
-              ganz Österreich.
-            </p>
-          </div>
-
-          <div class="about-image-container">
-            <div class="image-slideshow">
-              <img
-                src="assets/images/reklamebau/product10.jpg"
-                alt="Leuchtreklame Graz - G & B Reklamebau Referenz"
-                class="slideshow-image active"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/reklamebau/product15.jpg"
-                alt="LED Buchstaben Werbetechnik Graz"
-                class="slideshow-image"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/reklamebau/product20.jpg"
-                alt="Lichtwerbung Einzelbuchstaben Steiermark"
-                class="slideshow-image"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/reklamebau/product25.jpg"
-                alt="Leuchtkasten Werbeschilder Graz"
-                class="slideshow-image"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/reklamebau/product30.jpg"
-                alt="Fassadenbeschriftung Außenwerbung Graz"
-                class="slideshow-image"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/reklamebau/product35.jpg"
-                alt="Reklamebau Metalltechnik Graz Referenz"
-                class="slideshow-image"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-decorator top-left"></div>
-      <div class="section-decorator bottom-right"></div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number" data-target="15">0+</div>
-          <div class="stat-label">Jahre Erfahrung</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="500">0+</div>
-          <div class="stat-label">Zufriedene Kunden</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" data-target="1000">0+</div>
-          <div class="stat-label">Projekte abgeschlossen</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features Section -->
-    <section
-      class="features-section"
-      style="
-        padding: 4rem 0;
-        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
-      "
-    >
-      <div class="section-container">
-        <div class="stats-grid" style="gap: 2rem">
-          <div
-            class="stat-item"
-            style="
-              background: white;
-              padding: 2rem;
-              border-radius: 15px;
-              box-shadow: 0 10px 30px rgba(0, 46, 93, 0.1);
-            "
-          >
-            <div
-              style="
-                font-size: 3rem;
-                color: var(--primary-blue);
-                margin-bottom: 0.5rem;
-              "
-            >
-              <i class="fa fa-comments"></i>
-            </div>
-            <div
-              class="stat-label"
-              style="
-                font-size: 1.2rem;
-                font-weight: 600;
-                color: var(--primary-blue);
-                margin-bottom: 0.5rem;
-              "
-            >
-              Kostenlose Expertenberatung
-            </div>
-            <a
-              href="tel:+436642242907"
-              style="
-                color: var(--primary-red);
-                text-decoration: none;
-                font-weight: 600;
-                font-size: 1.1rem;
-              "
-            >
-              +43 664 22 42 907
-            </a>
-          </div>
-          <div
-            class="stat-item"
-            style="
-              background: white;
-              padding: 2rem;
-              border-radius: 15px;
-              box-shadow: 0 10px 30px rgba(0, 46, 93, 0.1);
-            "
-          >
-            <div
-              style="
-                font-size: 3rem;
-                color: var(--primary-red);
-                margin-bottom: 0.5rem;
-              "
-            >
-              <i class="fa fa-truck"></i>
-            </div>
-            <div
-              class="stat-label"
-              style="
-                font-size: 1.2rem;
-                font-weight: 600;
-                color: var(--primary-blue);
-                margin-bottom: 0.5rem;
-              "
-            >
-              Österreichweiter Versand
-            </div>
-            <div style="color: var(--text-color); font-size: 1rem">
-              Zuverlässige Lieferung
-            </div>
-          </div>
-          <div
-            class="stat-item"
-            style="
-              background: white;
-              padding: 2rem;
-              border-radius: 15px;
-              box-shadow: 0 10px 30px rgba(0, 46, 93, 0.1);
-            "
-          >
-            <div
-              style="
-                font-size: 3rem;
-                color: var(--primary-green);
-                margin-bottom: 0.5rem;
-              "
-            >
-              <i class="fa fa-clock"></i>
-            </div>
-            <div
-              class="stat-label"
-              style="
-                font-size: 1.2rem;
-                font-weight: 600;
-                color: var(--primary-blue);
-                margin-bottom: 0.5rem;
-              "
-            >
-              Schnelle Lieferung
-            </div>
-            <div style="color: var(--text-color); font-size: 1rem">
-              ab 7 Werktagen
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="products-section">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">Unsere Produkte</span>
-          <h2 class="section-title">Exklusive Produkte für Ihre Werbung</h2>
-          <p class="section-subtitle">
-            Von Lichtwerbung und Leuchtkasten bis zu Einzelbuchstaben und
-            Werbetafeln. Wir bieten ein umfangreiches Sortiment zu günstigen
-            Preisen.
+          <p>
+            Mit langjähriger Erfahrung und fundiertem Fachwissen sind wir Ihr
+            Partner für Beschriftungen jeder Art: Leuchtkästen, Schilder,
+            Einzelbuchstaben, Lichtwerbung und Metallkonstruktionen, alles aus
+            einer Hand.
           </p>
+          <p>
+            Wir arbeiten für Privatpersonen, Unternehmen und Werbeagenturen in
+            ganz Österreich.
+          </p>
+          <div class="signature">
+            <div>
+              <div class="signature-name">Göksal Balikci</div>
+              <div class="signature-role">Inhaber</div>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="leistungen">
+      <div class="section-container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">02</span> Leistungen</p>
+          <h2>Werbetechnik, die man nicht übersieht.</h2>
+          <p>
+            Von Lichtwerbung und Leuchtkästen bis zu Einzelbuchstaben und
+            Werbetafeln: hochwertige Materialien, saubere Verarbeitung, faire
+            Preise.
+          </p>
+        </header>
 
         <div class="products-grid">
-          <div class="product-card">
-            <div style="position: relative">
+          <article class="product-card">
+            <div>
               <img
                 src="assets/images/einzelbuchstaben.jpg"
                 alt="Einzelbuchstaben"
                 class="product-image"
                 loading="lazy"
               />
-              <span class="product-badge">Premium</span>
             </div>
             <div class="product-content">
-              <div class="product-icon">
-                <i class="fa fa-font"></i>
-              </div>
+              <span class="product-index">01</span>
               <h3>Einzelbuchstaben</h3>
               <p>
-                Wir fertigen die Buchstaben mit hochwertigen und qualitativen
-                Materialien an. Leuchtbuchstaben sind eine der beliebtesten
-                Werbungen für Firmen.
+                Leuchtbuchstaben aus hochwertigen Materialien, eine der
+                wirkungsvollsten Formen der Firmenwerbung.
               </p>
               <a href="products.html#einzelbuchstaben" class="product-link">
                 Mehr erfahren <i class="fa fa-arrow-right"></i>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div class="product-card">
-            <div style="position: relative">
-              <img
-                src="assets/images/reklamebau/product32.jpg"
-                alt="Werbetafel"
-                class="product-image"
-                loading="lazy"
-              />
-            </div>
-            <div class="product-content">
-              <div class="product-icon">
-                <i class="fa fa-rectangle-ad"></i>
-              </div>
-              <h3>Werbetafel</h3>
-              <p>
-                Wir drucken Ihre individuelle Werbetafel – egal ob im
-                Standardformat oder in Sondergrößen nach Ihren Wünschen.
-              </p>
-              <a href="products.html#werbetafel" class="product-link">
-                Mehr erfahren <i class="fa fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div style="position: relative">
+          <article class="product-card">
+            <div>
               <img
                 src="assets/images/reklamebau/product35.jpg"
                 alt="Leuchtkasten"
@@ -493,22 +328,20 @@
               />
             </div>
             <div class="product-content">
-              <div class="product-icon">
-                <i class="fa fa-square"></i>
-              </div>
+              <span class="product-index">02</span>
               <h3>Leuchtkasten</h3>
               <p>
-                Die Herstellung der Leuchtkasten in fast unbegrenzten Größen und
-                Formen: Plexiglas, Spanntuch, LED-Technologie und vieles mehr.
+                In nahezu jeder Größe und Form: Plexiglas, Spanntuch und
+                energiesparende LED-Technik.
               </p>
               <a href="products.html#leuchtkasten" class="product-link">
                 Mehr erfahren <i class="fa fa-arrow-right"></i>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div class="product-card">
-            <div style="position: relative">
+          <article class="product-card">
+            <div>
               <img
                 src="assets/images/schilder.jpg"
                 alt="Schilder"
@@ -517,23 +350,42 @@
               />
             </div>
             <div class="product-content">
-              <div class="product-icon">
-                <i class="fa fa-signs-post"></i>
-              </div>
+              <span class="product-index">03</span>
               <h3>Schilder</h3>
               <p>
-                Ihr Werbeschild soll einen positiven, bleibenden Eindruck
-                hinterlassen. Bei uns können Sie von vielen Varianten
-                profitieren.
+                Firmen- und Werbeschilder, die einen klaren, bleibenden
+                Eindruck hinterlassen, in vielen Ausführungen.
               </p>
               <a href="products.html#schilder" class="product-link">
                 Mehr erfahren <i class="fa fa-arrow-right"></i>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div class="product-card">
-            <div style="position: relative">
+          <article class="product-card">
+            <div>
+              <img
+                src="assets/images/reklamebau/product32.jpg"
+                alt="Werbetafel"
+                class="product-image"
+                loading="lazy"
+              />
+            </div>
+            <div class="product-content">
+              <span class="product-index">04</span>
+              <h3>Werbetafel</h3>
+              <p>
+                Individuell bedruckt, im Standardformat oder in Sondergrößen
+                nach Ihren Wünschen.
+              </p>
+              <a href="products.html#werbetafel" class="product-link">
+                Mehr erfahren <i class="fa fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div>
               <img
                 src="assets/images/reklamebau/product31.jpg"
                 alt="Fensterbeklebung"
@@ -542,221 +394,206 @@
               />
             </div>
             <div class="product-content">
-              <div class="product-icon">
-                <i class="fa fa-window-maximize"></i>
-              </div>
-              <h3>Fenster- & Objektbeklebung</h3>
+              <span class="product-index">05</span>
+              <h3>Fenster- &amp; Objektbeklebung</h3>
               <p>
-                Zur Gestaltung bieten wir durchgefärbte Folien im
-                Plottverfahren, Folien mit Digitaldruck und vieles mehr.
+                Durchgefärbte Folien im Plottverfahren und Folien mit
+                Digitaldruck für Schaufenster, Glas und Objekte.
               </p>
               <a href="products.html#folie" class="product-link">
                 Mehr erfahren <i class="fa fa-arrow-right"></i>
               </a>
             </div>
-          </div>
+          </article>
 
-          <div class="product-card">
-            <div style="position: relative">
+          <article class="product-card">
+            <div>
               <img
                 src="assets/images/metalltechnik/product5.jpg"
                 alt="Metalltechnik Graz - Metallbearbeitung und Schweißen"
                 class="product-image"
                 loading="lazy"
               />
-              <span class="product-badge" style="background: var(--gradient-2)"
-                >Neu</span
-              >
             </div>
             <div class="product-content">
-              <div class="product-icon" style="background: var(--gradient-2)">
-                <i class="fa fa-hammer"></i>
-              </div>
+              <span class="product-index">06</span>
               <h3>Metalltechnik</h3>
               <p>
-                Professionelle Metallbearbeitung, Schweißen, Schleifen und
-                individuelle Metallkonstruktionen – präzise gefertigt nach Ihren
-                Anforderungen.
+                Metallbearbeitung, Schweißen und individuelle Konstruktionen
+                wie Treppen, Geländer und Carports, präzise nach Maß gefertigt.
               </p>
               <a href="metalltechnik.html" class="product-link">
                 Mehr erfahren <i class="fa fa-arrow-right"></i>
               </a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
-
-      <!-- Animated decorative lines -->
-      <div
-        class="animated-line vertical blue left"
-        style="animation-delay: 0.5s"
-      ></div>
-      <div
-        class="animated-line vertical red right"
-        style="animation-delay: 1.5s"
-      ></div>
     </section>
 
-    <!-- Gallery Preview Section -->
-    <section class="gallery-section">
+    <!-- References -->
+    <section class="gallery-section gallery-section--ink" id="referenzen">
       <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">Portfolio</span>
-          <h2 class="section-title">Unsere Referenzprojekte</h2>
-          <p class="section-subtitle">
-            Entdecken Sie eine Auswahl unserer erfolgreich umgesetzten Projekte
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">03</span> Referenzen</p>
+          <h2>Ausgewählte Projekte.</h2>
+          <p>
+            Ein kleiner Ausschnitt aus über tausend umgesetzten Aufträgen, von
+            der Pizzeria ums Eck bis zur Filiale einer internationalen Marke.
           </p>
-        </div>
+        </header>
 
-        <div class="gallery-grid">
+        <div class="gallery-grid gallery-grid--feature">
           <div class="gallery-item">
             <img
-              src="assets/images/reklamebau/product7.jpg"
-              alt="Leuchtreklame Installation Graz - G & B Reklamebau"
+              src="assets/images/reklamebau/product26.jpg"
+              alt="Leuchtbuchstaben Pizzeria Mirano am Tag"
               loading="lazy"
             />
-            <div class="gallery-overlay">
-              <h4>Leuchtreklame Installation</h4>
-            </div>
+            <div class="gallery-overlay"><h4>Lichtwerbung</h4></div>
           </div>
           <div class="gallery-item">
             <img
-              src="assets/images/reklamebau/product40.jpg"
-              alt="LED Einzelbuchstaben Fassade Graz"
+              src="assets/images/reklamebau/product20.jpg"
+              alt="Leuchtreklame an einer Altbaufassade bei Nacht"
               loading="lazy"
             />
-            <div class="gallery-overlay">
-              <h4>LED Buchstaben</h4>
-            </div>
-          </div>
-          <div class="gallery-item">
-            <img
-              src="assets/images/reklamebau/product32.jpg"
-              alt="Werbeschilder und Lichtwerbung Steiermark"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <h4>Werbeschilder</h4>
-            </div>
-          </div>
-          <div class="gallery-item">
-            <img
-              src="assets/images/reklamebau/product43.jpg"
-              alt="Lichtwerbung Außenwerbung Graz"
-              loading="lazy"
-            />
-            <div class="gallery-overlay">
-              <h4>Lichtwerbung</h4>
-            </div>
+            <div class="gallery-overlay"><h4>Leuchtreklame</h4></div>
           </div>
           <div class="gallery-item">
             <img
               src="assets/images/reklamebau/product13.jpg"
-              alt="Fassadenbeschriftung Firmenschild Graz"
+              alt="Grüne Leuchtschrift an einer Gewerbefassade"
               loading="lazy"
             />
-            <div class="gallery-overlay">
-              <h4>Fassadenbeschriftung</h4>
-            </div>
+            <div class="gallery-overlay"><h4>Leuchtschrift</h4></div>
           </div>
           <div class="gallery-item">
             <img
-              src="assets/images/reklamebau/product35.jpg"
-              alt="Leuchtkasten LED Werbung Graz"
+              src="assets/images/reklamebau/product43.jpg"
+              alt="Einzelbuchstaben über einem Geschäftslokal"
               loading="lazy"
             />
-            <div class="gallery-overlay">
-              <h4>Leuchtkasten</h4>
-            </div>
+            <div class="gallery-overlay"><h4>Einzelbuchstaben</h4></div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="assets/images/reklamebau/product7.jpg"
+              alt="Fassadenbeschriftung eines Restaurants in der Altstadt"
+              loading="lazy"
+            />
+            <div class="gallery-overlay"><h4>Fassade</h4></div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="assets/images/atombody2.jpg"
+              alt="Leuchtschrift auf einem Flachdach"
+              loading="lazy"
+            />
+            <div class="gallery-overlay"><h4>Dachwerbung</h4></div>
           </div>
         </div>
 
-        <div style="text-align: center; margin-top: 3rem">
-          <a href="products.html" class="btn btn-primary">
-            Alle Projekte ansehen <i class="fa fa-images"></i>
+        <div class="section-foot">
+          <p>Weitere Arbeiten finden Sie in unserem Portfolio.</p>
+          <a href="products.html" class="text-link">
+            Alle Projekte ansehen <i class="fa fa-arrow-right"></i>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Services Timeline Section -->
-    <section class="services-section">
+    <!-- Process -->
+    <section class="services-section" id="ablauf">
       <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">Leistungen</span>
-          <h2 class="section-title">Unser Serviceprozess</h2>
-          <p class="section-subtitle">
-            Von der ersten Beratung bis zur nachhaltigen Betreuung - wir
-            begleiten Sie auf jedem Schritt
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">04</span> Ablauf</p>
+          <h2>Von der Idee bis zur Wartung.</h2>
+          <p>
+            Ein Ansprechpartner für das ganze Projekt. Wir begleiten Sie von der
+            ersten Beratung bis weit nach der Montage.
           </p>
-        </div>
+        </header>
 
-        <div class="services-timeline">
-          <div class="timeline-item">
-            <div class="timeline-number">1</div>
-            <div class="timeline-content">
-              <h3>Beratung</h3>
-              <h4>Kompetent und verlässlich</h4>
-              <p>
-                Wir beraten Sie gerne bei der Entscheidung für die Auswahl von
-                Produkten. Sie bekommen auch von uns viele neue Ideen und Tipps,
-                wie Sie Ihre Kunden mit neuen Werbungen und Reklamen
-                beeindrucken können.
-              </p>
-            </div>
-            <div></div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-number">2</div>
-            <div></div>
-            <div class="timeline-content">
-              <h3>Planung & Design</h3>
-              <h4>Effizient und qualitativ</h4>
-              <p>
-                Planung ist ein wesentlicher Bestandteil und Voraussetzung für
-                eine erfolgreiche Umsetzung. Dank unserer langjährigen Erfahrung
-                erledigen wir die Planung und Visualisierung Ihrer Aufträge mit
-                höchstem Qualitätsstandard und Effizienz.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-number">3</div>
-            <div class="timeline-content">
-              <h3>Umsetzung</h3>
-              <h4>Leidenschaftlich und engagiert</h4>
-              <p>
-                Wir arbeiten mit Leidenschaft und Verantwortung. Zur Umsetzung
-                gehören die Produktion, Montage und Wartung Ihrer Werbeanlage.
-                Qualität und Präzision stehen dabei im Mittelpunkt.
-              </p>
-            </div>
-            <div></div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-number">4</div>
-            <div></div>
-            <div class="timeline-content">
-              <h3>Wartung und Betreuung</h3>
-              <h4>Nachhaltig und flexibel</h4>
-              <p>
-                Auch nach der Planung und Umsetzung Ihres Auftrages kümmern wir
-                uns um Ihre Werbeanlagen und übernehmen gegebenenfalls die
-                Wartung. Sie können uns jederzeit für die Kontrolle und
-                Nachbetreuung kontaktieren.
-              </p>
-            </div>
-          </div>
-        </div>
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="step-num">01</span>
+            <h3>Beratung</h3>
+            <h4>Kompetent und verlässlich</h4>
+            <p>
+              Wir helfen bei der Auswahl der passenden Produkte und bringen
+              eigene Ideen ein, wie Ihre Werbung bei Kunden wirkt.
+            </p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">02</span>
+            <h3>Planung &amp; Design</h3>
+            <h4>Effizient und qualitativ</h4>
+            <p>
+              Sorgfältige Planung und Visualisierung, damit Sie vor der
+              Produktion genau sehen, was Sie bekommen.
+            </p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">03</span>
+            <h3>Umsetzung</h3>
+            <h4>Leidenschaftlich und engagiert</h4>
+            <p>
+              Produktion und Montage Ihrer Werbeanlage, mit Präzision und
+              Verantwortung in jedem Arbeitsschritt.
+            </p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">04</span>
+            <h3>Wartung</h3>
+            <h4>Nachhaltig und flexibel</h4>
+            <p>
+              Auch nach der Montage sind wir für Kontrolle, Wartung und
+              Nachbetreuung Ihrer Anlage da.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <!-- CTA Section -->
-    <div id="cta-placeholder"></div>
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="section-container contact-layout">
+        <div class="contact-intro">
+          <p class="eyebrow"><span class="num">05</span> Kontakt</p>
+          <h2>Erzählen Sie uns von Ihrem Projekt.</h2>
+          <p>
+            Schreiben Sie uns oder rufen Sie an. Beratung und Angebot sind
+            kostenlos und unverbindlich.
+          </p>
+          <dl class="contact-details">
+            <div>
+              <dt>Telefon</dt>
+              <dd><a href="tel:+436642242907">+43 664 22 42 907</a></dd>
+            </div>
+            <div>
+              <dt>E-Mail</dt>
+              <dd>
+                <a href="mailto:office@gbreklamebau.com"
+                  >office@gbreklamebau.com</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Adresse</dt>
+              <dd>Puchstraße 145, Tor 5<br />8055 Graz</dd>
+            </div>
+            <div>
+              <dt>Öffnungszeiten</dt>
+              <dd>Mo–Fr, 08:00–17:00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Contact form component -->
+        <div id="contact-form-top"></div>
+      </div>
+    </section>
 
     <!-- Footer Placeholder -->
     <div id="footer-placeholder"></div>
@@ -770,8 +607,8 @@
       window.addEventListener("DOMContentLoaded", function () {
         window.cookieconsent.initialise({
           palette: {
-            popup: { background: "#002E5D" },
-            button: { background: "#E21C21", text: "#ffffff" },
+            popup: { background: "#0d141c" },
+            button: { background: "#d0262b", text: "#ffffff" },
           },
           content: {
             message:

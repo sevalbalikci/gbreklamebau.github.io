@@ -1,11 +1,11 @@
 <!-- Modern Header Component -->
 <header class="modern-header" id="mainHeader">
   <div class="header-container">
-    <a href="index.html" class="logo-link">
+    <a href="index.html" class="logo-link" aria-label="G & B Reklamebau, Startseite">
       <img src="assets/images/logo.png" alt="G & B Reklamebau" class="logo" />
     </a>
 
-    <nav>
+    <nav aria-label="Hauptnavigation">
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="products.html" class="nav-link">Reklamebau</a></li>
@@ -18,17 +18,21 @@
 
     <!-- Small controls; the seasonal snow toggle is added here by snow.js -->
     <div class="header-controls" id="headerControls">
+      <a href="tel:+436642242907" class="header-cta">
+        <i class="fa-solid fa-phone"></i> +43 664 22 42 907
+      </a>
       <button
         class="mobile-menu-toggle"
         id="mobileMenuToggle"
-        aria-label="Toggle menu"
+        aria-label="Menü öffnen"
+        aria-controls="navMenu"
       >
         <i class="fa fa-bars"></i>
       </button>
     </div>
   </div>
 
-  <div class="mu-header-line">
+  <div class="mu-header-line" aria-hidden="true">
     <div class="mu-blue-line"></div>
     <div class="mu-red-line"></div>
   </div>
