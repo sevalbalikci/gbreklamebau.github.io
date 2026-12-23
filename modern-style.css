@@ -1370,6 +1370,60 @@ img {
   border-left: 2px solid var(--red);
 }
 
+.form-alert a,
+.form-success a {
+  white-space: nowrap;
+}
+
+.form-alert a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.contact-form[hidden] {
+  display: none;
+}
+
+/* Honeypot field: off-screen, never shown to people */
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Thank-you panel that replaces the form after a successful send */
+.form-success {
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0;
+  border-top: 1px solid var(--ink);
+  outline: none;
+}
+
+.form-success .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.form-success__title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.form-success p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.form-success a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 /* ================================================
    STATS (kept for subpages that still use it)
    ================================================ */
@@ -1594,6 +1648,14 @@ img {
   color: var(--ink);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
+}
+
+.legal-content .legal-date {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .legal-content p,

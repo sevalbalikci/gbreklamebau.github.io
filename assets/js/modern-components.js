@@ -193,68 +193,178 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Form Submission Handler (delegated — works regardless of when the form is injected)
+// ------------------------------------------------------------------
+// Quote form: one shared handler for every .contact-form on the site.
+// Sends JSON to the site's own endpoint (Cloudflare Worker, see worker/quote.js)
+// and falls back to the form's Formspree action if that endpoint is missing,
+// unreachable, too slow or failing (anything except 200 and 400).
+// ------------------------------------------------------------------
+var QUOTE = {
+  timeoutMs: 15000,
+  minFillMs: 3000,
+  phoneHref: "tel:+436642242907",
+  phoneText: "+43 664 22 42 907",
+  email: "office@gbreklamebau.com",
+  fields: ["name", "company", "email", "phone", "interest", "message", "_gotcha"],
+};
+
 document.addEventListener("submit", function (e) {
-  const form = e.target.closest(".contact-form");
+  var form = e.target.closest(".contact-form");
   if (!form) return;
-
   e.preventDefault();
+  if (form.dataset.sending === "true") return;
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+  submitQuote(form);
+});
 
-  const submitBtn = form.querySelector(".submit-btn");
+function submitQuote(form) {
+  var btn = form.querySelector(".submit-btn");
+  var btnHtml = btn ? btn.innerHTML : "";
+  var data = new FormData(form);
+  var container = form.closest("[id]:not(form)");
 
-  // Remove any existing alert
-  const existing = form.querySelector(".form-alert");
-  if (existing) existing.remove();
+  var payload = {};
+  QUOTE.fields.forEach(function (name) {
+    payload[name] = String(data.get(name) || "");
+  });
+  payload.form_id = form.id + (container ? ":" + container.id : "");
+  payload.page = window.location.pathname;
+  payload.fill_ms = Math.round(performance.now());
 
-  function showAlert(message, type) {
-    const alert = document.createElement("p");
-    alert.className = "form-alert form-alert--" + type;
-    alert.textContent = message;
-    submitBtn
-      ? submitBtn.insertAdjacentElement("afterend", alert)
-      : form.appendChild(alert);
+  clearQuoteMessages(form);
+  form.dataset.sending = "true";
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Wird gesendet...';
   }
 
-  if (submitBtn) {
-    submitBtn.innerHTML =
-      '<i class="fa fa-spinner fa-spin"></i> Wird gesendet...';
-    submitBtn.disabled = true;
+  function done() {
+    form.dataset.sending = "false";
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = btnHtml;
+    }
   }
 
-  fetch(form.action, {
-    method: "POST",
-    body: new FormData(form),
-    headers: { Accept: "application/json" },
+  postWithTimeout(form.dataset.endpoint || "/api/quote", {
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
   })
-    .then((response) => {
-      if (response.ok) {
-        form.reset();
-        showAlert("Vielen Dank! Ihre Nachricht wurde gesendet.", "success");
-        if (submitBtn) {
-          submitBtn.innerHTML =
-            'Nachricht senden <i class="fa fa-paper-plane"></i>';
-          submitBtn.disabled = false;
-        }
-      } else {
-        return response.json().then((data) => {
-          throw new Error(
-            data.errors
-              ? data.errors.map((e) => e.message).join(", ")
-              : "Fehler beim Senden.",
-          );
+    .then(function (res) {
+      if (res.status === 200 || res.status === 400) {
+        return res.json().then(function (body) {
+          if (res.status === 200 && body && body.ok) {
+            return { ok: true, filtered: !!body.filtered, channel: "api" };
+          }
+          // 400: the server's message, no fallback
+          return { ok: false, message: (body && body.error) || null };
         });
       }
+      throw new Error("endpoint " + res.status);
     })
-    .catch((err) => {
-      showAlert("Fehler beim Senden. Bitte versuchen Sie es erneut.", "error");
-      if (submitBtn) {
-        submitBtn.innerHTML =
-          'Nachricht senden <i class="fa fa-paper-plane"></i>';
-        submitBtn.disabled = false;
+    .catch(function (err) {
+      console.warn("Quote endpoint unavailable, using fallback:", err.message);
+      return fallbackSubmit(form, data, payload);
+    })
+    .then(function (result) {
+      done();
+      if (result.ok) {
+        showQuoteSuccess(form, payload, result);
+      } else {
+        showQuoteError(form, result.message);
       }
-      console.error("Form submission error:", err);
     });
-});
+}
+
+function fallbackSubmit(form, data, payload) {
+  // Obvious bots: pretend success, send nothing, track nothing
+  if (payload._gotcha || payload.fill_ms < QUOTE.minFillMs) {
+    return Promise.resolve({ ok: true, filtered: true, channel: "fallback" });
+  }
+  data.append("page", payload.page);
+  data.append("form_id", payload.form_id);
+  return postWithTimeout(form.action, {
+    headers: { Accept: "application/json" },
+    body: data,
+  })
+    .then(function (res) {
+      if (res.ok) return { ok: true, filtered: false, channel: "fallback" };
+      return { ok: false, message: null };
+    })
+    .catch(function () {
+      return { ok: false, message: null };
+    });
+}
+
+function postWithTimeout(url, init) {
+  var controller = "AbortController" in window ? new AbortController() : null;
+  var timer = setTimeout(function () {
+    if (controller) controller.abort();
+  }, QUOTE.timeoutMs);
+  init.method = "POST";
+  if (controller) init.signal = controller.signal;
+  return fetch(url, init).finally(function () {
+    clearTimeout(timer);
+  });
+}
+
+function clearQuoteMessages(form) {
+  form.querySelectorAll(".form-alert").forEach(function (el) {
+    el.remove();
+  });
+}
+
+function showQuoteSuccess(form, payload, result) {
+  if (!result.filtered) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "generate_lead",
+      form_id: payload.form_id,
+      form_location: payload.page,
+      lead_service: payload.interest || "nicht_angegeben",
+      lead_channel: result.channel,
+    });
+  }
+
+  form.reset();
+  form.hidden = true;
+
+  var panel = document.createElement("div");
+  panel.className = "form-success";
+  panel.setAttribute("role", "status");
+  panel.setAttribute("tabindex", "-1");
+  panel.innerHTML =
+    '<p class="eyebrow">Anfrage erhalten</p>' +
+    '<h3 class="form-success__title"></h3>' +
+    "<p>Wir melden uns so bald wie möglich bei Ihnen. Wenn es eilt, rufen Sie uns an: " +
+    '<a href="' + QUOTE.phoneHref + '" data-track="call">' + QUOTE.phoneText + "</a></p>";
+  var firstName = payload.name.trim().split(/\s+/)[0];
+  panel.querySelector(".form-success__title").textContent =
+    "Vielen Dank" + (firstName ? ", " + firstName : "") + "!";
+
+  form.insertAdjacentElement("afterend", panel);
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showQuoteError(form, message) {
+  var alert = document.createElement("div");
+  alert.className = "form-alert form-alert--error";
+  alert.setAttribute("role", "alert");
+  if (message) {
+    alert.textContent = message;
+  } else {
+    alert.innerHTML =
+      "Ihre Anfrage konnte leider nicht gesendet werden. Bitte rufen Sie uns an unter " +
+      '<a href="' + QUOTE.phoneHref + '">' + QUOTE.phoneText + "</a> oder schreiben Sie an " +
+      '<a href="mailto:' + QUOTE.email + '">' + QUOTE.email + "</a>.";
+  }
+  var btn = form.querySelector(".submit-btn");
+  btn ? btn.insertAdjacentElement("afterend", alert) : form.appendChild(alert);
+}
 
 // Counter Animation
 function animateCounter(element, target, duration = 2000) {

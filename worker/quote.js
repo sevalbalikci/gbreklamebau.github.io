@@ -1,0 +1,283 @@
+/**
+ * G & B Reklamebau – quote request endpoint (Cloudflare Worker)
+ *
+ * Route:   gbreklamebau.com/api/quote   (see wrangler.toml)
+ * Method:  POST, JSON body from assets/js/modern-components.js
+ *
+ * Environment variables (Cloudflare dashboard → Workers → gbreklamebau-quote →
+ * Settings → Variables and Secrets). Store the API keys as *secrets*.
+ *
+ *   RESEND_API_KEY      required  Resend API key (https://resend.com, free tier)
+ *   LEAD_TO             required  Recipient(s), comma-separated
+ *                                 e.g. "office@gbreklamebau.com"
+ *   LEAD_FROM           required  Verified sender, e.g.
+ *                                 "G & B Website <anfragen@gbreklamebau.com>"
+ *   TELEGRAM_BOT_TOKEN  optional  Free phone alert via a Telegram bot
+ *   TELEGRAM_CHAT_ID    optional  Chat id(s) to alert, comma-separated
+ *
+ * If a required variable is missing the endpoint answers 503 and the page
+ * falls back to Formspree, so no lead is lost.
+ *
+ * Response contract:
+ *   200 {ok:true}                  lead delivered
+ *   200 {ok:true, filtered:true}   spam, silently dropped (never tell bots)
+ *   400 {ok:false, error}          invalid input, message is shown to the user
+ *   405 {ok:false, error}          not a POST
+ *   502 {ok:false, error}          email provider failed  → page falls back
+ *   503 {ok:false, error}          not configured         → page falls back
+ */
+
+const SERVICES = {
+  lichtwerbung: "Lichtwerbung",
+  einzelbuchstaben: "Einzelbuchstaben",
+  leuchtkasten: "Leuchtkasten",
+  schilder: "Schilder",
+  folie: "Fenster- & Objektbeklebung",
+  metalltechnik: "Metalltechnik",
+  beratung: "Allgemeine Beratung",
+  sonstiges: "Sonstiges",
+};
+
+const LIMITS = { name: 100, company: 120, email: 254, phone: 40, message: 5000 };
+const MIN_FILL_MS = 3000;
+const MAX_BODY_BYTES = 20000;
+const OUTBOUND_TIMEOUT_MS = 8000;
+const TIME_ZONE = "Europe/Vienna";
+
+export default {
+  async fetch(request, env, ctx) {
+    if (request.method !== "POST") {
+      return json({ ok: false, error: "Method not allowed" }, 405, { Allow: "POST" });
+    }
+
+    if (!env.RESEND_API_KEY || !env.LEAD_TO || !env.LEAD_FROM) {
+      return json({ ok: false, error: "Not configured" }, 503);
+    }
+
+    let raw;
+    try {
+      const text = await request.text();
+      if (text.length > MAX_BODY_BYTES) throw new Error("too large");
+      raw = JSON.parse(text);
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("not an object");
+    } catch {
+      return json({ ok: false, error: "Ungültige Anfrage." }, 400);
+    }
+
+    const lead = sanitize(raw);
+
+    if (isSpam(lead)) {
+      return json({ ok: true, filtered: true });
+    }
+
+    const invalid = validate(lead);
+    if (invalid) {
+      return json({ ok: false, error: invalid }, 400);
+    }
+
+    lead.received = new Intl.DateTimeFormat("de-AT", {
+      timeZone: TIME_ZONE,
+      dateStyle: "full",
+      timeStyle: "short",
+    }).format(new Date());
+
+    try {
+      await sendEmail(lead, env);
+    } catch (err) {
+      console.error("Email delivery failed:", err && err.message);
+      return json({ ok: false, error: "Zustellung fehlgeschlagen." }, 502);
+    }
+
+    // Optional phone alert: never blocks or fails the request
+    if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+      const alert = sendTelegram(lead, env).catch((err) =>
+        console.error("Telegram alert failed:", err && err.message),
+      );
+      if (ctx && ctx.waitUntil) ctx.waitUntil(alert);
+    }
+
+    return json({ ok: true });
+  },
+};
+
+/* ---------------- input handling ---------------- */
+
+function clean(value, max, keepNewlines = false) {
+  if (typeof value !== "string") return "";
+  let s = value.normalize("NFC");
+  s = keepNewlines
+    ? s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, "")
+    : s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ");
+  s = s.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ""); // invisible / bidi controls
+  s = keepNewlines ? s.replace(/\n{3,}/g, "\n\n") : s.replace(/\s+/g, " ");
+  return s.trim().slice(0, max);
+}
+
+function sanitize(raw) {
+  const interest = clean(raw.interest, 40).toLowerCase();
+  const page = clean(raw.page, 200);
+  const formId = clean(raw.form_id, 60);
+  const fill = Number(raw.fill_ms);
+  return {
+    name: clean(raw.name, LIMITS.name),
+    company: clean(raw.company, LIMITS.company),
+    email: clean(raw.email, LIMITS.email).toLowerCase(),
+    phone: clean(raw.phone, LIMITS.phone),
+    interest: SERVICES[interest] ? interest : "",
+    service: SERVICES[interest] || "Nicht angegeben",
+    message: clean(raw.message, LIMITS.message, true),
+    page: /^\/[A-Za-z0-9/_.\-]*$/.test(page) ? page : "/",
+    formId: /^[A-Za-z0-9:_\-]+$/.test(formId) ? formId : "unbekannt",
+    fillMs: Number.isFinite(fill) ? fill : null,
+    honeypot: clean(raw._gotcha, 200),
+  };
+}
+
+const URL_RE = /(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(?:com|net|org|ru|cn|xyz|top|info|biz|io|co)\b/gi;
+// Scripts that a sign maker in Graz realistically never receives enquiries in.
+// Latin (German, Turkish, Bosnian/Croatian …) and Arabic are deliberately allowed.
+const FOREIGN_SCRIPT_RE = /[\u0400-\u04FF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF\u0E00-\u0E7F]/g;
+
+function isSpam(lead) {
+  if (lead.honeypot) return true;
+  if (lead.fillMs === null || lead.fillMs < MIN_FILL_MS) return true;
+  if (URL_RE.test(lead.name)) return true;
+  URL_RE.lastIndex = 0;
+
+  // e-mail addresses ("max@firma.com") are not links
+  const urls = lead.message.replace(/\S+@\S+/g, " ").match(URL_RE) || [];
+  if (urls.length > 1) return true;
+  if (/<\s*\/?\s*[a-z][^>]*>|\[\/?(?:url|link|img|b)\b[^\]]*\]/i.test(lead.message)) return true;
+
+  const text = lead.name + " " + lead.message;
+  const letters = (text.match(/\p{L}/gu) || []).length;
+  const foreign = (text.match(FOREIGN_SCRIPT_RE) || []).length;
+  if (letters > 0 && foreign / letters > 0.3) return true;
+
+  return false;
+}
+
+function validate(lead) {
+  if (lead.name.length < 2) return "Bitte geben Sie Ihren Namen an.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) {
+    return "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+  }
+  if (lead.phone) {
+    const digits = lead.phone.replace(/\D/g, "").length;
+    if (digits < 6 || digits > 15 || /[^\d\s+()\/.\-]/.test(lead.phone)) {
+      return "Bitte prüfen Sie Ihre Telefonnummer.";
+    }
+  }
+  if (lead.message.length < 5) return "Bitte beschreiben Sie kurz Ihr Anliegen.";
+  return null;
+}
+
+/* ---------------- delivery ---------------- */
+
+function list(value) {
+  return String(value)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function rows(lead) {
+  return [
+    ["Name", lead.name],
+    ["Firma", lead.company || "–"],
+    ["E-Mail", lead.email],
+    ["Telefon", lead.phone || "–"],
+    ["Interesse", lead.service],
+    ["Nachricht", lead.message],
+    ["Formular", lead.formId],
+    ["Seite", "https://gbreklamebau.com" + lead.page],
+    ["Eingegangen", lead.received],
+  ];
+}
+
+async function sendEmail(lead, env) {
+  const subject = `Neue Anfrage: ${lead.name} – ${lead.service}`;
+  const text = rows(lead)
+    .map(([k, v]) => (k === "Nachricht" ? `\n${k}:\n${v}\n` : `${k}: ${v}`))
+    .join("\n");
+
+  const tableRows = rows(lead)
+    .map(
+      ([k, v]) =>
+        `<tr><th align="left" valign="top" style="padding:6px 16px 6px 0;color:#6b7280;font-weight:600;white-space:nowrap">${escapeHtml(k)}</th>` +
+        `<td style="padding:6px 0;white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
+    )
+    .join("");
+  const html =
+    `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0d141c">` +
+    `<h2 style="margin:0 0 16px">Neue Anfrage über die Website</h2>` +
+    `<table cellspacing="0" cellpadding="0">${tableRows}</table>` +
+    `<p style="margin-top:20px;color:#6b7280;font-size:13px">Antworten Sie direkt auf diese E-Mail, um ${escapeHtml(lead.name)} zu schreiben.</p>` +
+    `</div>`;
+
+  const res = await fetchWithTimeout("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: env.LEAD_FROM,
+      to: list(env.LEAD_TO),
+      reply_to: lead.email,
+      subject,
+      text,
+      html,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  }
+}
+
+async function sendTelegram(lead, env) {
+  const text =
+    `Neue Anfrage: ${lead.name} (${lead.service})\n` +
+    `${lead.phone || lead.email}\n\n` +
+    lead.message.slice(0, 300);
+  await Promise.all(
+    list(env.TELEGRAM_CHAT_ID).map(async (chatId) => {
+      const res = await fetchWithTimeout(
+        `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+        },
+      );
+      if (!res.ok) throw new Error(`Telegram ${res.status}`);
+    }),
+  );
+}
+
+/* ---------------- helpers ---------------- */
+
+async function fetchWithTimeout(url, init) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OUTBOUND_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...headers,
+    },
+  });
+}

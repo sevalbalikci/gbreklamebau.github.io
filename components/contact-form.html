@@ -1,5 +1,5 @@
 <!-- Contact Form Component -->
-<div class="form-section" id="contact-form">
+<div class="form-section">
   <div class="form-container">
     <div class="form-header">
       <h2>Kontaktieren Sie uns</h2>
@@ -13,10 +13,22 @@
       class="contact-form"
       id="contact-form"
       action="https://formspree.io/f/xzdwljqb"
+      data-endpoint="/api/quote"
       method="POST"
-      novalidate
-      onsubmit="return false;"
     >
+      <!-- Honeypot: invisible to people, filled in by bots. "_gotcha" is also
+           the field Formspree checks, so the fallback filters it too. -->
+      <div class="form-honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          name="_gotcha"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label for="name">Name *</label>
@@ -25,6 +37,9 @@
             id="name"
             name="name"
             required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name"
             placeholder="Ihr Name"
           />
         </div>
@@ -35,6 +50,8 @@
             type="text"
             id="company"
             name="company"
+            maxlength="120"
+            autocomplete="organization"
             placeholder="Ihr Firmenname (optional)"
           />
         </div>
@@ -48,6 +65,8 @@
             id="email"
             name="email"
             required
+            maxlength="254"
+            autocomplete="email"
             placeholder="ihre.email@beispiel.at"
           />
         </div>
@@ -58,6 +77,9 @@
             type="tel"
             id="phone"
             name="phone"
+            maxlength="40"
+            autocomplete="tel"
+            pattern="[0-9+\(\)\/.\- ]{6,40}"
             placeholder="+43 XXX XXX XXX"
           />
         </div>
@@ -84,6 +106,8 @@
           id="message"
           name="message"
           required
+          minlength="5"
+          maxlength="5000"
           placeholder="Beschreiben Sie Ihr Projekt oder Ihre Anfrage..."
         ></textarea>
       </div>

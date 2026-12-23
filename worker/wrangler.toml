@@ -1,0 +1,22 @@
+# Cloudflare Worker for the quote form. Deploy from this folder:
+#   npx wrangler login
+#   npx wrangler deploy
+#   npx wrangler secret put RESEND_API_KEY
+#   (set LEAD_TO and LEAD_FROM below or in the dashboard)
+#
+# The route only works once gbreklamebau.com uses Cloudflare DNS with the
+# proxy (orange cloud) switched on for the GitHub Pages records.
+
+name = "gbreklamebau-quote"
+main = "quote.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "gbreklamebau.com/api/*", zone_name = "gbreklamebau.com" },
+  { pattern = "www.gbreklamebau.com/api/*", zone_name = "gbreklamebau.com" },
+]
+
+[vars]
+LEAD_TO = "office@gbreklamebau.com"
+LEAD_FROM = "G & B Anfragen <anfragen@gbreklamebau.com>"
