@@ -1,27 +1,7 @@
-# G & B Reklamebau - Robots.txt
+# G & B Reklamebau – robots.txt
+# Components are loaded by JavaScript and must stay crawlable so search
+# engines can render the header and footer navigation.
 User-agent: *
 Allow: /
-Allow: /assets/images/
-Disallow: /components/
 
-# Sitemaps
 Sitemap: https://gbreklamebau.com/sitemap.xml
-
-# Crawl-delay for all bots
-Crawl-delay: 1
-
-# Allow specific search engines
-User-agent: Googlebot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /assets/images/
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /

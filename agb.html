@@ -19,6 +19,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://gbreklamebau.com/assets/images/metalltechnik.jpg" />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:site_name" content="G & B Reklamebau" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://gbreklamebau.com/agb.html" />
     <meta property="og:title" content="AGB | G & B Reklamebau Graz" />
     <meta
@@ -32,11 +36,11 @@
       type="image/icon"
       href="assets/images/favicon/favicon.ico"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#002E5D" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0d141c" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,39 +79,17 @@
 
     <!-- Page Header -->
     <section
-      class="hero-section"
-      style="
-        min-height: 40vh;
-        margin-top: 93px;
-        overflow-x: hidden;
-        width: 100%;
-        background-image:
-          linear-gradient(rgba(0, 46, 93, 0.55), rgba(0, 46, 93, 0.55)),
-          url(&quot;assets/images/metalltechnik.jpg&quot;);
-        background-position: center center;
-      "
+      class="hero-section" style="background-image: url(&quot;assets/images/metalltechnik.jpg&quot;)"
     >
       <div
         class="section-container"
-        style="
-          padding: clamp(2rem, 5vw, 3rem) clamp(0.75rem, 3vw, 1rem);
-          max-width: 100%;
-          box-sizing: border-box;
-        "
       >
         <div
           class="section-header"
-          style="margin-bottom: 1rem; max-width: 100%"
         >
           <span class="section-badge">Legal</span>
           <h1
             class="section-title"
-            style="
-              font-size: clamp(1.75rem, 5vw, 3rem);
-              line-height: 1.2;
-              word-wrap: break-word;
-              color: white;
-            "
           >
             Allgemeine Geschäftsbedingungen
           </h1>
@@ -116,26 +98,12 @@
     </section>
 
     <!-- Content Section -->
-    <section style="padding: 3rem 0; background: white">
-      <div class="section-container" style="max-width: 900px">
+    <section class="legal-section">
+      <div class="section-container">
         <div
           class="legal-content"
-          style="
-            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
-            padding: clamp(2rem, 5vw, 3rem);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            box-sizing: border-box;
-          "
         >
           <p
-            style="
-              font-weight: 600;
-              margin-bottom: 2rem;
-              color: var(--primary-blue);
-              font-size: clamp(0.95rem, 2vw, 1.1rem);
-              line-height: 1.6;
-            "
           >
             Allgemeine Geschäftsbedingungen (AGB) für das
             Metalltechniker-Gewerbe der Firma G &amp; B Reklamebau, Inh. Göksal
@@ -345,7 +313,6 @@
             Informationen finden Sie in unserer
             <a
               href="datenschutz.html"
-              style="color: var(--primary-blue); text-decoration: underline"
               >Datenschutzerklärung</a
             >.
           </p>
@@ -381,26 +348,14 @@
 
           <!-- Stand -->
           <div
-            style="
-              margin-top: 2rem;
-              padding: 1rem;
-              background: rgba(0, 46, 93, 0.05);
-              border-radius: 12px;
-            "
           >
             <p
-              style="
-                margin: 0;
-                color: var(--text-color);
-                font-size: clamp(0.85rem, 2vw, 0.95rem);
-              "
             >
               <strong>Stand:</strong> Juni 2026 &middot; G &amp; B Reklamebau,
               Inh. Göksal Balikci, Puchstraße 145, Tor 5, A-8055 Graz. Bei
               Fragen zu diesen AGB erreichen Sie uns unter
               <a
                 href="mailto:office@gbreklamebau.com"
-                style="color: var(--primary-blue); text-decoration: underline"
                 >office@gbreklamebau.com</a
               >.
             </p>
@@ -416,5 +371,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
     <script src="assets/js/snow.js" defer></script>
     <script src="assets/js/modern-components.js" defer></script>
+    <script src="assets/js/sticky-cta.js" defer></script>
   </body>
 </html>

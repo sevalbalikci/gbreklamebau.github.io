@@ -45,17 +45,18 @@
       property="og:image:alt"
       content="Tipps für effektive Lichtwerbung – G & B Reklamebau Graz"
     />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="720" />
     <meta property="og:locale" content="de_AT" />
     <meta property="og:site_name" content="G & B Reklamebau" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="article:published_time"
       content="2026-02-09T10:00:00+01:00"
     />
     <meta
       property="article:modified_time"
-      content="2026-06-02T10:00:00+01:00"
+      content="2026-12-23T10:00:00+01:00"
     />
     <meta property="article:author" content="G & B Reklamebau" />
 
@@ -81,25 +82,11 @@
       type="image/icon"
       href="../assets/images/favicon/favicon.ico"
     />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="../apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="../favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="../favicon-16x16.png"
-    />
-    <link rel="manifest" href="../site.webmanifest" />
-    <meta name="theme-color" content="#002E5D" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="../assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0d141c" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -113,85 +100,6 @@
     />
     <link rel="stylesheet" href="../modern-style.css" />
 
-    <style>
-      .blog-article {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 2rem;
-      }
-      .blog-header {
-        text-align: center;
-        margin-bottom: 3rem;
-        padding-top: 120px;
-      }
-      .blog-meta {
-        color: var(--light-text);
-        font-size: 0.95rem;
-        margin-bottom: 2rem;
-        display: flex;
-        gap: 2rem;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .blog-content {
-        font-size: 1.1rem;
-        line-height: 1.8;
-        color: var(--text-color);
-      }
-      .blog-content h2 {
-        color: var(--primary-blue);
-        margin-top: 2.5rem;
-        margin-bottom: 1rem;
-        font-size: 1.8rem;
-      }
-      .blog-content h3 {
-        color: var(--primary-red);
-        margin-top: 2rem;
-        margin-bottom: 0.75rem;
-        font-size: 1.4rem;
-      }
-      .blog-content p {
-        margin-bottom: 1.5rem;
-      }
-      .blog-content ul,
-      .blog-content ol {
-        margin: 1.5rem 0;
-        padding-left: 2rem;
-      }
-      .blog-content li {
-        margin-bottom: 0.75rem;
-      }
-      .blog-image {
-        width: 100%;
-        max-width: 800px;
-        height: auto;
-        border-radius: 15px;
-        margin: 2rem auto;
-        display: block;
-        box-shadow: var(--shadow-lg);
-      }
-      .highlight-box {
-        background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
-        border-left: 4px solid var(--primary-blue);
-        padding: 1.5rem;
-        margin: 2rem 0;
-        border-radius: 8px;
-      }
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        color: var(--primary-blue);
-        text-decoration: none;
-        font-weight: 600;
-        margin-bottom: 2rem;
-        transition: var(--transition);
-      }
-      .back-link:hover {
-        color: var(--primary-red);
-        transform: translateX(-5px);
-      }
-    </style>
   </head>
 
   <body>
@@ -204,16 +112,11 @@
 
       <header class="blog-header">
         <h1
-          style="
-            font-size: clamp(2rem, 5vw, 3rem);
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
-          "
         >
           Tipps für effektive Lichtwerbung
         </h1>
         <div class="blog-meta">
-          <span><i class="fa fa-calendar"></i> 9. Februar 2026</span>
+          <span><i class="fa fa-calendar"></i> <time datetime="2026-12-23">Aktualisiert am 23. Dezember 2026</time></span>
           <span><i class="fa fa-clock"></i> 5 Min. Lesezeit</span>
           <span><i class="fa fa-user"></i> G & B Reklamebau</span>
         </div>
@@ -223,6 +126,10 @@
         src="../assets/images/lichtwerbung.jpg"
         alt="Effektive Lichtwerbung"
         class="blog-image"
+        width="960"
+        height="720"
+        fetchpriority="high"
+        decoding="async"
       />
 
       <div class="blog-content">
@@ -267,7 +174,7 @@
           gelesen werden soll:
         </p>
         <div class="highlight-box">
-          <p style="margin: 0">
+          <p>
             <strong>Faustregel:</strong> Pro Meter Abstand benötigen Sie etwa
             2,5 cm Buchstabenhöhe. Für eine Leseentfernung von 20 Metern sollten
             die Buchstaben also mindestens 50 cm hoch sein.
@@ -340,7 +247,11 @@
           src="../assets/images/einzelbuchstaben.jpg"
           alt="LED Einzelbuchstaben"
           class="blog-image"
-        />
+        width="1416"
+        height="1062"
+        loading="lazy"
+        decoding="async"
+      />
 
         <h2>5. Wartung und Pflege</h2>
         <p>
@@ -379,8 +290,8 @@
         </ul>
 
         <div class="highlight-box">
-          <h3 style="color: var(--primary-blue); margin-top: 0">Unser Tipp:</h3>
-          <p style="margin-bottom: 0">
+          <h3>Unser Tipp:</h3>
+          <p>
             Lassen Sie sich von Profis beraten! Bei G & B Reklamebau
             unterstützen wir Sie von der Planung über die Genehmigung bis zur
             Installation und Wartung. Mit unserer Erfahrung vermeiden Sie
@@ -404,6 +315,21 @@
           Kontaktieren Sie uns für eine kostenlose Beratung!
         </p>
       </div>
+      <aside class="related-posts" aria-labelledby="related-title">
+        <p class="eyebrow" id="related-title">Weiterlesen</p>
+        <ul>
+          <li><a href="led-vs-traditionell.html">LED vs. traditionelle Leuchtreklame</a></li>
+          <li><a href="metalltechnik-trends.html">Metalltechnik Trends 2026</a></li>
+          <li><a href="projekt-fallstudien.html">Erfolgreiche Projekte: Fallstudien</a></li>
+        </ul>
+        <p class="related-services">
+          Leistungen:
+          <a href="../products.html">Lichtwerbung &amp; Schilder</a> ·
+          <a href="../metalltechnik.html">Metalltechnik</a> ·
+          <a href="../faq.html">Häufige Fragen</a> ·
+          <a href="../contact.html">Kontakt</a>
+        </p>
+      </aside>
     </article>
 
     <!-- CTA Section -->
@@ -411,54 +337,44 @@
 
     <div id="modern-footer"></div>
 
+    <script src="../assets/js/sticky-cta.js" defer></script>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../assets/js/snow.js"></script>
+    <script src="../assets/js/modern-components.js"></script>
     <script>
-      // Load header
-      fetch("../components/modern-header.html")
-        .then((response) => response.text())
-        .then((data) => {
-          // Fix asset paths for blog subdirectory
-          data = data.replace(/src="assets\//g, 'src="../assets/');
-          data = data.replace(/href="index.html"/g, 'href="../index.html"');
-          data = data.replace(
-            /href="products.html"/g,
-            'href="../products.html"',
-          );
-          data = data.replace(
-            /href="metalltechnik.html"/g,
-            'href="../metalltechnik.html"',
-          );
-          data = data.replace(/href="blog.html"/g, 'href="../blog.html"');
-          data = data.replace(/href="contact.html"/g, 'href="../contact.html"');
-
-          document.getElementById("modern-header").innerHTML = data;
-          // Initialize mobile menu after header loads
-          const menuToggle = document.querySelector(".mobile-menu-toggle");
-          const navMenu = document.querySelector(".nav-menu");
-          if (menuToggle && navMenu) {
-            menuToggle.addEventListener("click", () =>
-              navMenu.classList.toggle("active"),
-            );
-          }
-        });
-
-      // Load footer
-      fetch("../components/modern-footer.html")
-        .then((response) => response.text())
-        .then(
-          (data) => (document.getElementById("modern-footer").innerHTML = data),
+      // Components are written for the site root: point their relative
+      // links and images one level up for pages in /blog/.
+      function toRoot(html) {
+        return html.replace(
+          /(href|src)="(?!https?:|tel:|mailto:|#|\/|\.\.\/|data:)/g,
+          '$1="../',
         );
+      }
 
-      // Load CTA Section
-      fetch("../components/cta-section.html")
-        .then((response) => response.text())
-        .then((data) => {
-          data = data.replace(
-            /href="contact\.html"/g,
-            'href="../contact.html"',
-          );
-          document.getElementById("cta-placeholder").innerHTML = data;
-        });
+      function load(url, id, done) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        fetch(url)
+          .then(function (r) {
+            if (!r.ok) throw new Error(url + " " + r.status);
+            return r.text();
+          })
+          .then(function (html) {
+            el.innerHTML = toRoot(html);
+            if (done) done();
+          });
+      }
+
+      load("../components/modern-header.html", "modern-header", function () {
+        initMobileMenu();
+        initScrollHeader();
+        if (window.gbSnow) {
+          window.gbSnow.mountToggle(document.getElementById("headerControls"));
+        }
+      });
+      load("../components/modern-footer.html", "modern-footer", initScrollToTop);
+      load("../components/cta-section.html", "cta-placeholder");
     </script>
 
     <script type="application/ld+json">
@@ -481,7 +397,7 @@
           }
         },
         "datePublished": "2026-02-09",
-        "dateModified": "2026-06-02",
+        "dateModified": "2026-12-23",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": "https://gbreklamebau.com/blog/tipps-lichtwerbung.html"

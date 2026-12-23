@@ -19,6 +19,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://gbreklamebau.com/assets/images/privacy.jpg" />
+    <meta property="og:locale" content="de_AT" />
+    <meta property="og:site_name" content="G & B Reklamebau" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="og:url"
       content="https://gbreklamebau.com/datenschutz.html"
@@ -38,11 +42,11 @@
       type="image/icon"
       href="assets/images/favicon/favicon.ico"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#002E5D" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicon/site.webmanifest" />
+    <meta name="theme-color" content="#0d141c" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,37 +84,17 @@
     <div id="header-placeholder"></div>
     <!-- Page Header -->
     <section
-      class="hero-section"
-      style="
-        min-height: 40vh;
-        margin-top: 93px;
-        overflow-x: hidden;
-        width: 100%;
-        background-image: url(&quot;assets/images/privacy.jpg&quot;);
-        background-position: center center;
-      "
+      class="hero-section" style="background-image: url(&quot;assets/images/privacy.jpg&quot;)"
     >
       <div
         class="section-container"
-        style="
-          padding: clamp(2rem, 5vw, 3rem) clamp(0.75rem, 3vw, 1rem);
-          max-width: 100%;
-          box-sizing: border-box;
-        "
       >
         <div
           class="section-header"
-          style="margin-bottom: 1rem; max-width: 100%"
         >
           <span class="section-badge">Legal</span>
           <h1
             class="section-title"
-            style="
-              font-size: clamp(1.75rem, 5vw, 3rem);
-              line-height: 1.2;
-              word-wrap: break-word;
-              color: white;
-            "
           >
             Datenschutzerklärung
           </h1>
@@ -118,17 +102,10 @@
       </div>
     </section>
     <!-- Content Section -->
-    <section style="padding: 3rem 0; background: white">
-      <div class="section-container" style="max-width: 900px">
+    <section class="legal-section">
+      <div class="section-container">
         <div
           class="legal-content"
-          style="
-            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
-            padding: clamp(2rem, 5vw, 3rem);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            box-sizing: border-box;
-          "
         >
           <h2>1. Datenschutz auf einen Blick</h2>
 
@@ -728,5 +705,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
     <script src="assets/js/snow.js" defer></script>
     <script src="assets/js/modern-components.js" defer></script>
+    <script src="assets/js/sticky-cta.js" defer></script>
   </body>
 </html>

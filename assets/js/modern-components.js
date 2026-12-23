@@ -36,7 +36,12 @@ function loadComponent(url, elementId, callback) {
   if (!element) return;
 
   fetch(url)
-    .then((response) => response.text())
+    .then((response) => {
+      // Pages in subfolders (blog/) load components themselves; a relative
+      // path that misses must not paste the server's 404 page into the slot.
+      if (!response.ok) throw new Error(url + " " + response.status);
+      return response.text();
+    })
     .then((data) => {
       element.innerHTML = data;
       if (callback) callback();
