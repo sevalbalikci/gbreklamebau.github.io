@@ -21,6 +21,7 @@ function gbT(de, en) {
 
   ready(function () {
     initMobileMenu();
+    initSubMenus();
     initScrollHeader();
     initScrollToTop();
     initFaq();
@@ -65,6 +66,51 @@ function gbT(de, en) {
         setOpen(false);
         toggle.focus();
       }
+    });
+  }
+
+  // Dropdowns in the main navigation. Desktop opens on hover / keyboard focus
+  // (CSS); the chevron button opens it on touch and in the mobile menu.
+  function initSubMenus() {
+    var items = document.querySelectorAll(".nav-menu .has-sub");
+    if (!items.length) return;
+
+    function close(li) {
+      li.classList.remove("open");
+      var b = li.querySelector(".sub-toggle");
+      if (b) b.setAttribute("aria-expanded", "false");
+    }
+
+    Array.prototype.forEach.call(items, function (li) {
+      var btn = li.querySelector(".sub-toggle");
+      if (!btn) return;
+      // Open by default in the mobile menu on the section you are in
+      if (li.querySelector(".active") && window.matchMedia("(max-width: 1100px)").matches) {
+        li.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = !li.classList.contains("open");
+        Array.prototype.forEach.call(items, close);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && li.classList.contains("open")) {
+          e.stopPropagation();
+          close(li);
+          btn.focus();
+        }
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      // The burger button only opens the panel; leave the fold-outs as they are
+      if (e.target.closest("#mobileMenuToggle")) return;
+      Array.prototype.forEach.call(items, function (li) {
+        if (!li.contains(e.target)) close(li);
+      });
     });
   }
 

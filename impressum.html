@@ -33,11 +33,11 @@
 
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/modern-style.css?v=b36c0b2e" />
+    <link rel="stylesheet" href="/modern-style.css?v=4198129a" />
     <link rel="stylesheet" href="/assets/css/icons.css?v=c1090351" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="/assets/js/snow.js?v=cb80ab2e" defer></script>
-    <script src="/assets/js/modern-components.js?v=5de2f892" defer></script>
+    <script src="/assets/js/modern-components.js?v=9c813065" defer></script>
     <script src="/assets/js/consent.js?v=717db085" defer></script>
 
     <script type="application/ld+json">
@@ -262,9 +262,37 @@
         <nav aria-label="Hauptnavigation">
           <ul class="nav-menu" id="navMenu">
             <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="/werbetechnik" class="nav-link">Werbetechnik</a></li>
-            <li><a href="/metalltechnik" class="nav-link">Metalltechnik</a></li>
-            <li><a href="/dienstleistungen" class="nav-link">Dienstleistungen</a></li>
+            <li class="has-sub">
+              <a href="/werbetechnik" class="nav-link">Werbetechnik</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-werbetechnik" aria-label="Werbetechnik: Untermenü"></button>
+              <ul class="sub-menu" id="sub-werbetechnik">
+                <li><a href="/leuchtbuchstaben" class="subnav-link">Leuchtbuchstaben</a></li>
+                <li><a href="/leuchtkasten" class="subnav-link">Leuchtkästen</a></li>
+                <li><a href="/firmenschilder" class="subnav-link">Firmenschilder &amp; Werbetafeln</a></li>
+                <li><a href="/fensterbeschriftung" class="subnav-link">Fensterbeschriftung</a></li>
+              </ul>
+            </li>
+            <li class="has-sub">
+              <a href="/metalltechnik" class="nav-link">Metalltechnik</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-metalltechnik" aria-label="Metalltechnik: Untermenü"></button>
+              <ul class="sub-menu" id="sub-metalltechnik">
+                <li><a href="/gelaender" class="subnav-link">Geländer nach Maß</a></li>
+                <li><a href="/metalltechnik#leistungen" class="subnav-link">Unsere Metallarbeiten</a></li>
+                <li><a href="/metalltechnik#projekte" class="subnav-link">Projekte</a></li>
+                <li><a href="/metalltechnik#fragen" class="subnav-link">Häufige Fragen</a></li>
+              </ul>
+            </li>
+            <li class="has-sub">
+              <a href="/dienstleistungen" class="nav-link">Dienstleistungen</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-dienstleistungen" aria-label="Dienstleistungen: Untermenü"></button>
+              <ul class="sub-menu" id="sub-dienstleistungen">
+                <li><a href="/dienstleistungen#leistungen" class="subnav-link">Arbeiten für Betriebe</a></li>
+                <li><a href="/dienstleistungen#zielgruppen" class="subnav-link">Für welche Betriebe</a></li>
+                <li><a href="/dienstleistungen#zusammenarbeit" class="subnav-link">Formen der Zusammenarbeit</a></li>
+                <li><a href="/dienstleistungen#projekte" class="subnav-link">Projekte</a></li>
+                <li><a href="/dienstleistungen#fragen" class="subnav-link">Häufige Fragen</a></li>
+              </ul>
+            </li>
             <li><a href="/blog" class="nav-link">Blog</a></li>
             <li><a href="/faq" class="nav-link">FAQ</a></li>
             <li><a href="/kontakt" class="nav-link">Kontakt</a></li>

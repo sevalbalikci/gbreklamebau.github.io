@@ -36,11 +36,11 @@
 
     <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/modern-style.css?v=b36c0b2e" />
+    <link rel="stylesheet" href="/modern-style.css?v=4198129a" />
     <link rel="stylesheet" href="/assets/css/icons.css?v=c1090351" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="/assets/js/snow.js?v=cb80ab2e" defer></script>
-    <script src="/assets/js/modern-components.js?v=5de2f892" defer></script>
+    <script src="/assets/js/modern-components.js?v=9c813065" defer></script>
     <script src="/assets/js/consent.js?v=717db085" defer></script>
 
     <script type="application/ld+json">
@@ -265,9 +265,37 @@
         <nav aria-label="Main navigation">
           <ul class="nav-menu" id="navMenu">
             <li><a href="/en" class="nav-link">Home</a></li>
-            <li><a href="/en/signage" class="nav-link active" aria-current="page">Signage</a></li>
-            <li><a href="/en/metalwork" class="nav-link">Metalwork</a></li>
-            <li><a href="/en/trade-services" class="nav-link">Trade Services</a></li>
+            <li class="has-sub">
+              <a href="/en/signage" class="nav-link active" aria-current="page">Signage</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-signage" aria-label="Signage: submenu"></button>
+              <ul class="sub-menu" id="sub-signage">
+                <li><a href="/en/illuminated-letters" class="subnav-link">Illuminated letters</a></li>
+                <li><a href="/en/light-boxes" class="subnav-link">Light boxes</a></li>
+                <li><a href="/en/business-signs" class="subnav-link">Business signs &amp; boards</a></li>
+                <li><a href="/en/window-graphics" class="subnav-link">Window graphics</a></li>
+              </ul>
+            </li>
+            <li class="has-sub">
+              <a href="/en/metalwork" class="nav-link">Metalwork</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-metalwork" aria-label="Metalwork: submenu"></button>
+              <ul class="sub-menu" id="sub-metalwork">
+                <li><a href="/en/railings" class="subnav-link">Railings made to measure</a></li>
+                <li><a href="/en/metalwork#services" class="subnav-link">Our metalwork</a></li>
+                <li><a href="/en/metalwork#projects" class="subnav-link">Projects</a></li>
+                <li><a href="/en/metalwork#questions" class="subnav-link">Questions</a></li>
+              </ul>
+            </li>
+            <li class="has-sub">
+              <a href="/en/trade-services" class="nav-link">Trade Services</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-trade-services" aria-label="Trade Services: submenu"></button>
+              <ul class="sub-menu" id="sub-trade-services">
+                <li><a href="/en/trade-services#services" class="subnav-link">Work for businesses</a></li>
+                <li><a href="/en/trade-services#who-we-work-for" class="subnav-link">Who we work for</a></li>
+                <li><a href="/en/trade-services#how-we-work" class="subnav-link">How we work together</a></li>
+                <li><a href="/en/trade-services#projects" class="subnav-link">Projects</a></li>
+                <li><a href="/en/trade-services#questions" class="subnav-link">Questions</a></li>
+              </ul>
+            </li>
             <li><a href="/en/blog" class="nav-link">Blog</a></li>
             <li><a href="/en/faq" class="nav-link">FAQ</a></li>
             <li><a href="/en/contact" class="nav-link">Contact</a></li>

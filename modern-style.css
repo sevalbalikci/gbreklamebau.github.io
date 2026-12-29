@@ -350,7 +350,7 @@ img {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  gap: clamp(1rem, 1.6vw, 2rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -359,10 +359,11 @@ img {
 .nav-menu li a {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
   padding: 0.5rem 0;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -388,6 +389,109 @@ img {
 .nav-menu li a:hover::after,
 .nav-menu li a.active::after {
   transform: scaleX(1);
+}
+
+/* Dropdown under a main navigation item (Werbetechnik / Signage) */
+.nav-menu .has-sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sub-toggle::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.has-sub:hover .sub-toggle,
+.has-sub.open .sub-toggle {
+  color: var(--ink);
+}
+
+.has-sub.open .sub-toggle::before {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.sub-menu {
+  position: absolute;
+  top: 100%;
+  left: -1.1rem;
+  z-index: 20;
+  min-width: 250px;
+  margin: 0;
+  padding: 0.85rem 0 0.5rem; /* top padding bridges the hover gap */
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+}
+
+.sub-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem 0 0;
+  z-index: -1;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+  box-shadow: 0 14px 34px rgba(13, 20, 28, 0.12);
+}
+
+@media (hover: hover) and (min-width: 1101px) {
+  .has-sub:hover .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.has-sub:focus-within .sub-menu,
+.has-sub.open .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav-menu .sub-menu a {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nav-menu .sub-menu a::after {
+  display: none;
+}
+
+.nav-menu .sub-menu a:hover,
+.nav-menu .sub-menu a.active {
+  color: var(--red);
+  background: var(--paper);
 }
 
 .header-controls {
@@ -1894,50 +1998,14 @@ img {
    RESPONSIVE
    ================================================ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .header-cta {
     display: none;
   }
 }
 
-@media (max-width: 1024px) {
-  .hero-container,
-  .about-content,
-  .contact-layout {
-    grid-template-columns: 1fr;
-  }
-
-  /* room above the photo for the seasonal snow pile */
-  .hero-container {
-    row-gap: 4rem;
-  }
-
-  .about-content .about-image-container {
-    order: -1;
-  }
-
-  .image-slideshow {
-    aspect-ratio: 3 / 2;
-  }
-
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer-top {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 900px) {
+/* Burger menu below 1100px: seven items with dropdowns need the room */
+@media (max-width: 1100px) {
   .nav-menu {
     position: fixed;
     top: var(--header-h);
@@ -1990,6 +2058,46 @@ img {
   .mobile-menu-toggle {
     display: inline-flex;
   }
+}
+
+@media (max-width: 1024px) {
+  .hero-container,
+  .about-content,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* room above the photo for the seasonal snow pile */
+  .hero-container {
+    row-gap: 4rem;
+  }
+
+  .about-content .about-image-container {
+    order: -1;
+  }
+
+  .image-slideshow {
+    aspect-ratio: 3 / 2;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
 
   .section-head {
     grid-template-columns: 1fr;
@@ -3397,3 +3505,76 @@ img {
 .gallery-section {
   scroll-margin-top: 100px; /* below the sticky header */
 }
+
+/* Dropdown inside the mobile menu: a fold-out list under its item */
+@media (max-width: 1100px) {
+  .nav-menu .has-sub {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .nav-menu .has-sub > .nav-link {
+    flex: 1;
+  }
+
+  .sub-toggle {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line-strong);
+  }
+
+  .sub-toggle::before {
+    width: 9px;
+    height: 9px;
+    border-width: 2px;
+  }
+
+  .sub-menu {
+    position: static;
+    flex-basis: 100%;
+    min-width: 0;
+    padding: 0 0 0.75rem;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .sub-menu::before {
+    display: none;
+  }
+
+  .has-sub.open .sub-menu {
+    display: block;
+  }
+
+  .has-sub:focus-within:not(.open) .sub-menu {
+    display: none;
+  }
+
+  .nav-menu .sub-menu li {
+    border-bottom: 0;
+  }
+
+  .nav-menu .sub-menu a {
+    padding: 0.6rem 0 0.6rem 1rem;
+    font-family: var(--sans);
+    font-size: 1.125rem;
+    border-left: 2px solid var(--line);
+    white-space: normal;
+  }
+
+  .nav-menu .sub-menu a:hover,
+  .nav-menu .sub-menu a.active {
+    background: none;
+    border-left-color: var(--red);
+  }
+}
+
+/* Sections reached from the dropdowns stop below the fixed header */
+main section[id],
+.faq-category[id] {
+  scroll-margin-top: 100px;
+}
+

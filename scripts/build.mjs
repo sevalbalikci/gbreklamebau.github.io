@@ -587,6 +587,15 @@ function head(page) {
 /* Body pieces                                                         */
 /* ------------------------------------------------------------------ */
 
+// "Preise &amp; Angebote" -> "preise-angebote" (anchor for the FAQ dropdown)
+const anchorId = (text) =>
+  String(text)
+    .replace(/&amp;|&/g, " ")
+    .toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 const partial = (name) => read(`${L().partials}/${name}.html`);
 
 function langSwitch(page) {
@@ -630,6 +639,11 @@ function header(page) {
   html = html.replace(
     `<a href="${nav}" class="nav-link">`,
     `<a href="${nav}" class="nav-link active" aria-current="page">`,
+  );
+  // Service page: also mark its entry in the dropdown
+  html = html.replace(
+    `<a href="${page.path}" class="subnav-link">`,
+    `<a href="${page.path}" class="subnav-link active" aria-current="page">`,
   );
   return html.trim();
 }
@@ -694,7 +708,7 @@ function faqList(key, prefix) {
   };
   if (set[0]?.items) {
     return set
-      .map((c) => `<div class="faq-category">\n  <h2 class="faq-category-title">${esc(c.category)}</h2>\n${indent(c.items.map(item).join("\n"), 2)}\n</div>`)
+      .map((c) => `<div class="faq-category" id="${anchorId(c.category)}">\n  <h2 class="faq-category-title">${esc(c.category)}</h2>\n${indent(c.items.map(item).join("\n"), 2)}\n</div>`)
       .join("\n");
   }
   return set.map(item).join("\n");
