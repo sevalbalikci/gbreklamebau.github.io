@@ -58,4 +58,13 @@ export const site = {
   // Starting prices on service pages ("ab € …"). Off until the owner approves
   // real figures: set each service's price in content/pages.mjs, then true.
   showPrices: false,
+
+  // English version (/en/…). Facts above stay the same; only labels change.
+  en: {
+    language: "en",
+    locale: "en_GB",
+    ownerRole: "Owner, qualified sign maker and metalwork technician",
+    hoursLabel: "Mon–Fri, 08:00–17:00",
+    countryName: "Austria",
+  },
 };

@@ -27,12 +27,41 @@ Vercel serves the files as they are; there is no build step on Vercel.
 | Header, footer, CTA, form, sticky bar | `partials/*.html` |
 | Generator | `scripts/build.mjs` |
 
+### English version (`/en/`)
+
+The site is bilingual. German is the main language (`/`, x-default), English
+lives under `/en/` with English URLs (`/en/signage`, `/en/illuminated-letters`,
+`/en/contact` …).
+
+| What | File |
+| --- | --- |
+| English page data (title, description, H1, `de:` = German counterpart) | `content/en/pages.mjs` |
+| English service pages (generated whole into `en/`) | `content/en/services.mjs` |
+| English FAQ sets | `content/en/faqs.mjs` |
+| English alt texts (same slugs as `content/images.json`) | `content/en/images.json` |
+| English header, footer, CTA, form, sticky bar | `partials/en/*.html` |
+| Every string the build itself writes (labels, schema names) | `TEXT` in `scripts/build.mjs` |
+
+The `de:` field of each English page pairs it with its German page. From that
+pairing the build writes the `hreflang` links (de, en, x-default → German),
+`og:locale:alternate`, the sitemap alternates and the language button in the
+header (“English” / “Deutsch”, which leads to the matching page). The build
+warns when a German page has no English version, and fails when an image has
+no English alt text or a page links into the other language by mistake.
+
+The English legal pages (`/en/imprint`, `/en/privacy`, `/en/terms`) are
+convenience translations marked as such; the German versions are binding.
+Change the German text first, then the English one. The scripts
+(`assets/js/*.js`) and the Worker read `<html lang>` / the form's `lang`
+field and answer in English on English pages.
+
 Hand-written pages contain marker blocks: `<!-- @name args -->…<!-- @end -->`.
 The build replaces only what sits between the markers. Everything outside them
 is hand-written and stays untouched. Do not edit inside a marker block by hand.
 
 Generated in full (do not edit): `leuchtbuchstaben.html`, `leuchtkasten.html`,
-`firmenschilder.html`, `fensterbeschriftung.html`, `gelaender.html`,
+`firmenschilder.html`, `fensterbeschriftung.html`, `gelaender.html`, the five
+English service pages in `en/`,
 `sitemap.xml`, `robots.txt`, `llms.txt`.
 
 ## What the build checks

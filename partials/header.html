@@ -1,7 +1,7 @@
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="modern-header" id="mainHeader" data-track-location="header">
   <div class="header-container">
-    <a href="/" class="logo-link" aria-label="G &amp; B Reklamebau, Startseite">
+    <a href="{{homeHref}}" class="logo-link" aria-label="G &amp; B Reklamebau, Startseite">
       <img
         src="/assets/img/logo-46.webp"
         srcset="/assets/img/logo-46.webp 1x, /assets/img/logo-92.webp 2x"
@@ -26,6 +26,7 @@
 
     <!-- Small controls; the seasonal snow toggle is added here by snow.js -->
     <div class="header-controls" id="headerControls">
+      {{langSwitch}}
       <a href="tel:{{phoneE164}}" class="header-cta">
         <i class="fa fa-phone" aria-hidden="true"></i> {{phone}}
       </a>

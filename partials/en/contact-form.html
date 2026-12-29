@@ -1,0 +1,82 @@
+<div class="form-section" id="enquiry" data-track-location="contact_form">
+  <div class="form-container">
+    <div class="form-header">
+      <h3>Send an enquiry</h3>
+      <p>
+        Briefly describe your project. We will get back to you with a free,
+        no-obligation quote.
+      </p>
+    </div>
+
+    <form
+      class="contact-form"
+      id="contact-form"
+      action="https://formspree.io/f/xzdwljqb"
+      data-endpoint="/api/quote"
+      method="POST"
+      novalidate
+    >
+      <!-- Honeypot: invisible to people, filled in by bots. "_gotcha" is also
+           the field Formspree checks, so the fallback filters it too. -->
+      <div class="form-honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" maxlength="120" autocomplete="organization" placeholder="optional" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder="your.email@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" pattern="[0-9+\(\)\/.\- ]{6,40}" placeholder="optional, for follow-up questions" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="interest">What is it about?</label>
+        <select id="interest" name="interest">
+          <option value="">Please choose …</option>
+          <option value="einzelbuchstaben">Illuminated letters / channel letters</option>
+          <option value="leuchtkasten">Light box</option>
+          <option value="lichtwerbung">Illuminated signage in general</option>
+          <option value="schilder">Business sign / sign board</option>
+          <option value="folie">Window &amp; surface graphics</option>
+          <option value="gelaender">Railings</option>
+          <option value="metalltechnik">Metalwork</option>
+          <option value="dienstleistungen">Trade services / subcontracting</option>
+          <option value="beratung">General advice</option>
+          <option value="sonstiges">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" required minlength="5" maxlength="5000" placeholder="What would you like? Dimensions, location, preferred date …"></textarea>
+      </div>
+
+      <input type="hidden" name="lang" value="en" />
+
+      <button type="submit" class="submit-btn">
+        Send enquiry <i class="fa fa-paper-plane" aria-hidden="true"></i>
+      </button>
+
+      <p class="form-fineprint">
+        We will reply as soon as possible. We only use your details to handle
+        your enquiry, see our <a href="/en/privacy">privacy policy</a>.
+      </p>
+    </form>
+  </div>
+</div>

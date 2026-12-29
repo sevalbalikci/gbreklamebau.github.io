@@ -421,6 +421,37 @@ img {
   color: var(--on-ink);
 }
 
+/* Language switch (DE <-> EN), always visible in the header */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.lang-switch i {
+  color: var(--navy);
+  font-size: 0.95em;
+}
+
+.lang-switch:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.lang-switch:hover i {
+  color: inherit;
+}
+
 .mobile-menu-toggle {
   display: none;
   width: 44px;
@@ -1693,6 +1724,26 @@ img {
   color: var(--ink);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
+}
+
+.legal-content .legal-note {
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  border-left: 3px solid var(--navy);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.error-alt {
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.error-alt a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .legal-content .legal-date {

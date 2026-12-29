@@ -1,0 +1,49 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="modern-header" id="mainHeader" data-track-location="header">
+  <div class="header-container">
+    <a href="{{homeHref}}" class="logo-link" aria-label="G &amp; B Reklamebau, home page">
+      <img
+        src="/assets/img/logo-46.webp"
+        srcset="/assets/img/logo-46.webp 1x, /assets/img/logo-92.webp 2x"
+        alt="G &amp; B Reklamebau"
+        class="logo"
+        width="75"
+        height="46"
+      />
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="/en" class="nav-link">Home</a></li>
+        <li><a href="/en/signage" class="nav-link">Signage</a></li>
+        <li><a href="/en/metalwork" class="nav-link">Metalwork</a></li>
+        <li><a href="/en/trade-services" class="nav-link">Trade Services</a></li>
+        <li><a href="/en/blog" class="nav-link">Blog</a></li>
+        <li><a href="/en/faq" class="nav-link">FAQ</a></li>
+        <li><a href="/en/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Small controls; the seasonal snow toggle is added here by snow.js -->
+    <div class="header-controls" id="headerControls">
+      {{langSwitch}}
+      <a href="tel:{{phoneE164}}" class="header-cta">
+        <i class="fa fa-phone" aria-hidden="true"></i> {{phone}}
+      </a>
+      <button
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Open menu"
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <i class="fa fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mu-header-line" aria-hidden="true">
+    <div class="mu-blue-line"></div>
+    <div class="mu-red-line"></div>
+  </div>
+</header>

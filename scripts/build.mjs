@@ -6,29 +6,38 @@
  *   node scripts/build.mjs --check  change nothing; exit 1 if a file is out of date
  *                                   or a check fails (use before every commit)
  *
+ * Languages
+ * ---------
+ * German lives at the root (/werbetechnik), English under /en (/en/signage).
+ * Each language has its own content (content/*.mjs and content/en/*.mjs) and
+ * partials (partials/ and partials/en/). An English entry names its German
+ * counterpart with `de: "/path"` (pages) or `de: "slug"` (services); that
+ * pairing drives the hreflang links, the language switch and the sitemap.
+ * English image alt texts are in content/en/images.json.
+ *
  * How pages work
  * --------------
- * Hand-written pages (index.html, werbetechnik.html, blog/*.html, …) stay
+ * Hand-written pages (index.html, werbetechnik.html, en/signage.html, …) stay
  * normal HTML files that Vercel serves as they are. Inside them, regions
  * between markers are (re)written by this script:
  *
- *   <!-- @head -->…<!-- @end -->           whole <head> from content/pages.mjs
- *   <!-- @header -->…<!-- @end -->         partials/header.html (+ active nav)
- *   <!-- @footer -->…<!-- @end -->         partials/footer.html + mobile CTA bar
- *   <!-- @cta -->…<!-- @end -->            partials/cta.html
- *   <!-- @form -->…<!-- @end -->           partials/contact-form.html
+ *   <!-- @head -->…<!-- @end -->           whole <head> from the page entry
+ *   <!-- @header -->…<!-- @end -->         header partial (+ active nav, language switch)
+ *   <!-- @footer -->…<!-- @end -->         footer partial + mobile CTA bar
+ *   <!-- @cta -->…<!-- @end -->            cta partial
+ *   <!-- @form -->…<!-- @end -->           contact-form partial
  *   <!-- @hero -->…<!-- @end -->           subpage hero: breadcrumbs, eyebrow, H1, lede, photo
  *   <!-- @field h1 -->…<!-- @end -->       one field of the page entry, as HTML
  *   <!-- @img slug sizes="…" class="…" priority -->…<!-- @end -->
- *   <!-- @gallery images="a,b" | group="werbetechnik" -->…<!-- @end -->
+ *   <!-- @gallery images="a,b" | group="werbetechnik" first="a,b" -->…<!-- @end -->
  *   <!-- @faq set="home" -->…<!-- @end -->  visible FAQ (the JSON-LD uses the same data)
  *   <!-- @services group="werbetechnik" -->…<!-- @end -->  service cards
- *   <!-- @blog-list -->…<!-- @end -->      post cards from content/pages.mjs
+ *   <!-- @blog-list -->…<!-- @end -->      post cards
  *   <!-- @post-meta -->…<!-- @end -->      published / updated / reading time
  *   <!-- @post-related -->…<!-- @end -->   links to the matching service pages
  *
  * Edit the text outside the markers freely. Text inside is overwritten.
- * Service pages (content/services.mjs) are generated whole.
+ * Service pages (content/services.mjs, content/en/services.mjs) are generated whole.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -36,13 +45,17 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { site } from "../content/site.mjs";
-import { pages as handPages } from "../content/pages.mjs";
-import { services } from "../content/services.mjs";
-import { faqs } from "../content/faqs.mjs";
+import { pages as pagesDe } from "../content/pages.mjs";
+import { services as servicesDe } from "../content/services.mjs";
+import { faqs as faqsDe } from "../content/faqs.mjs";
+import { pages as pagesEn } from "../content/en/pages.mjs";
+import { services as servicesEn } from "../content/en/services.mjs";
+import { faqs as faqsEn } from "../content/en/faqs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const images = JSON.parse(fs.readFileSync(path.join(ROOT, "content/images.generated.json"), "utf8"));
+const altEn = JSON.parse(fs.readFileSync(path.join(ROOT, "content/en/images.json"), "utf8")).alt;
 
 const problems = [];
 const warnings = [];
@@ -81,9 +94,6 @@ function hash(rel) {
 }
 const asset = (rel) => `/${rel}?v=${hash(rel)}`;
 
-const DATE_DE = new Intl.DateTimeFormat("de-AT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const dateDe = (iso) => DATE_DE.format(new Date(iso + "T00:00:00Z"));
-
 function fill(template, vars) {
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in vars)) fail(`unknown template variable {{${k}}}`);
@@ -92,46 +102,174 @@ function fill(template, vars) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Page list                                                           */
+/* Text the build itself writes, per language                          */
 /* ------------------------------------------------------------------ */
 
-const hubs = Object.fromEntries(handPages.filter((p) => p.schema === "hub").map((p) => [p.group, p]));
+const TEXT = {
+  de: {
+    htmlLang: "de",
+    hreflang: "de",
+    schemaLang: site.language,
+    locale: site.locale,
+    date: new Intl.DateTimeFormat("de-AT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+    home: "Home",
+    breadcrumbLabel: "Brotkrümelnavigation",
+    freeQuote: "Kostenloses Angebot",
+    moreAbout: (x) => `Mehr zu ${x}`,
+    readArticle: (x) => `Artikel lesen: ${x}`,
+    published: "Veröffentlicht am",
+    updated: "Aktualisiert am",
+    readingTime: (n) => `${n} Min. Lesezeit`,
+    guidePrefix: "Ratgeber: ",
+    postRelated: "Passende Leistungen von G &amp; B Reklamebau",
+    priceFrom: "ab",
+    processH2: "So läuft Ihr Projekt ab",
+    faqH2: (s) => `Häufige Fragen zu ${s.navLabel}`,
+    faqAside: "Ihre Frage ist nicht dabei? G &amp; B Reklamebau berät Sie kostenlos, am Telefon oder vor Ort.",
+    askQuestion: "Frage stellen",
+    relatedH2: "Passende Leistungen und Ratgeber",
+    cookieSettings: "Cookie-Einstellungen",
+    ogAlt: "G & B Reklamebau: Leuchtreklame und Metalltechnik aus Graz",
+    blogName: "Ratgeber von G & B Reklamebau",
+    catalogName: "Leistungen von G & B Reklamebau",
+    switchLabel: "Deutsch",
+    switchShort: "DE",
+    switchTitle: "Deutsche Version",
+    formAnchor: "#anfrage",
+    ownerRole: site.ownerRole,
+    hoursLabel: site.hours.label,
+    countryName: site.address.countryName,
+    places: {},
+    process: [
+      { h3: "Beratung", p: "Wir helfen bei der Auswahl der passenden Lösung und bringen eigene Ideen ein, wie Ihre Werbung bei Kunden wirkt." },
+      { h3: "Planung & Design", p: "Sorgfältige Planung und Visualisierung, damit Sie vor der Produktion genau sehen, was Sie bekommen." },
+      { h3: "Umsetzung", p: "Produktion in Graz und Montage vor Ort, mit Präzision und Verantwortung in jedem Arbeitsschritt." },
+      { h3: "Wartung", p: "Auch nach der Montage sind wir für Kontrolle, Wartung und Nachbetreuung Ihrer Anlage da." },
+    ],
+  },
+  en: {
+    htmlLang: "en",
+    hreflang: "en",
+    schemaLang: site.en.language,
+    locale: site.en.locale,
+    date: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+    home: "Home",
+    breadcrumbLabel: "Breadcrumb",
+    freeQuote: "Free quote",
+    moreAbout: (x) => `More about ${x.toLowerCase()}`,
+    readArticle: (x) => `Read the article: ${x}`,
+    published: "Published",
+    updated: "Updated",
+    readingTime: (n) => `${n} min read`,
+    guidePrefix: "Guide: ",
+    postRelated: "Related services from G &amp; B Reklamebau",
+    priceFrom: "from",
+    processH2: "How your project works",
+    faqH2: (s) => s.faqHeading || `Questions about ${s.navLabel.toLowerCase()}`,
+    faqAside: "Your question isn't listed? G &amp; B Reklamebau will advise you free of charge, by phone or on site.",
+    askQuestion: "Ask a question",
+    relatedH2: "Related services and guides",
+    cookieSettings: "Cookie settings",
+    ogAlt: "G & B Reklamebau: illuminated signage and metalwork from Graz",
+    blogName: "Guides from G & B Reklamebau",
+    catalogName: "Services from G & B Reklamebau",
+    switchLabel: "English",
+    switchShort: "EN",
+    switchTitle: "English version",
+    formAnchor: "#enquiry",
+    ownerRole: site.en.ownerRole,
+    hoursLabel: site.en.hoursLabel,
+    countryName: site.en.countryName,
+    places: { Steiermark: "Styria", Österreich: "Austria" },
+    process: [
+      { h3: "Consultation", p: "We help you choose the right solution and bring our own ideas on how your sign will work for your customers." },
+      { h3: "Planning & design", p: "Careful planning and visualisation, so you see exactly what you will get before production starts." },
+      { h3: "Production", p: "Made in our workshop in Graz and installed on site, with precision and care at every step." },
+      { h3: "Maintenance", p: "After installation we are still there for inspections, maintenance and aftercare of your sign." },
+    ],
+  },
+};
 
-for (const s of services) {
-  for (const key of ["slug", "group", "updated", "title", "description", "h1", "lede", "heroImage", "serviceType", "teaser"]) {
-    if (!s[key]) fail(`services.mjs ${s.slug}: missing ${key}`);
+/* ------------------------------------------------------------------ */
+/* Page lists, one per language                                        */
+/* ------------------------------------------------------------------ */
+
+function makeLang(code, { hand, services, faqs, prefix, partials }) {
+  const hubs = Object.fromEntries(hand.filter((p) => p.schema === "hub").map((p) => [p.group, p]));
+  for (const s of services) {
+    const where = `${code} services ${s.slug}`;
+    for (const key of ["slug", "group", "updated", "title", "description", "h1", "lede", "heroImage", "serviceType", "teaser"]) {
+      if (!s[key]) fail(`${where}: missing ${key}`);
+    }
+    if (!s.intro?.paragraphs?.length) fail(`${where}: intro text required`);
+    if (!(s.offer?.items?.length >= 3)) fail(`${where}: at least 3 offer items required`);
+    if (!(s.gallery?.images?.length >= 4)) fail(`${where}: at least 4 gallery photos required`);
+    if (!faqs[s.faq]?.length) fail(`${where}: its own FAQ set is required`);
+    if (!s.related) fail(`${where}: related links required`);
+    if (!hubs[s.group]) fail(`${where}: unknown group ${s.group}`);
   }
-  if (!s.intro?.paragraphs?.length) fail(`services.mjs ${s.slug}: intro text required`);
-  if (!(s.offer?.items?.length >= 3)) fail(`services.mjs ${s.slug}: at least 3 offer items required`);
-  if (!(s.gallery?.images?.length >= 4)) fail(`services.mjs ${s.slug}: at least 4 gallery photos required`);
-  if (!faqs[s.faq]?.length) fail(`services.mjs ${s.slug}: its own FAQ set is required`);
-  if (!s.related) fail(`services.mjs ${s.slug}: related links required`);
-  if (!hubs[s.group]) fail(`services.mjs ${s.slug}: unknown group ${s.group}`);
+  const servicePages = services.map((s) => ({
+    ...s,
+    lang: code,
+    file: `${prefix ? prefix.slice(1) + "/" : ""}${s.slug}.html`,
+    path: `${prefix}/${s.slug}`,
+    schema: "service",
+    generated: true,
+  }));
+  const handPages = hand.map((p) => ({ ...p, lang: code }));
+  const all = [...handPages, ...servicePages];
+  const home = all.find((p) => p.schema === "home");
+  const blog = all.find((p) => p.schema === "blog");
+  const contact = all.find((p) => p.schema === "contact");
+  const posts = handPages
+    .filter((p) => p.schema === "post")
+    .sort((a, b) => (b.published + b.path).localeCompare(a.published + a.path));
+  return { code, prefix, partials, faqs, hubs, handPages, servicePages, all, home, blog, contact, posts, t: TEXT[code] };
 }
 
-const servicePages = services.map((s) => ({
-  ...s,
-  file: `${s.slug}.html`,
-  path: `/${s.slug}`,
-  schema: "service",
-  generated: true,
-  faq: s.faq,
-}));
-const allPages = [...handPages, ...servicePages];
+const LANGS = {
+  de: makeLang("de", { hand: pagesDe, services: servicesDe, faqs: faqsDe, prefix: "", partials: "partials" }),
+  en: makeLang("en", { hand: pagesEn, services: servicesEn, faqs: faqsEn, prefix: "/en", partials: "partials/en" }),
+};
+const allPages = [...LANGS.de.all, ...LANGS.en.all];
 const byPath = Object.fromEntries(allPages.map((p) => [p.path, p]));
-const posts = handPages
-  .filter((p) => p.schema === "post")
-  .sort((a, b) => (b.published + b.path).localeCompare(a.published + a.path));
+
+// The language currently being rendered. Set once per page, read by helpers.
+let CUR = "de";
+const L = () => LANGS[CUR];
+const T = () => TEXT[CUR];
+const servicePath = (code, slug) => `${LANGS[code].prefix}/${slug}`;
+
+// Pair every English page with its German counterpart (and back)
+const counterpart = {};
+for (const p of LANGS.en.all) {
+  if (!p.de) {
+    if (p.schema !== "error") warn(`${p.file}: no German counterpart (set de: …)`);
+    continue;
+  }
+  const dePath = p.schema === "service" ? servicePath("de", p.de) : p.de;
+  if (!byPath[dePath]) {
+    fail(`${p.file}: German counterpart ${dePath} does not exist`);
+    continue;
+  }
+  counterpart[p.path] = dePath;
+  counterpart[dePath] = p.path;
+}
+for (const p of LANGS.de.all) {
+  if (!counterpart[p.path] && !p.noindex && p.schema !== "error") warn(`${p.file}: no English version yet`);
+}
 
 function parentOf(page) {
-  if (page.schema === "service") return hubs[page.group];
-  if (page.schema === "post") return byPath["/blog"];
+  const lang = LANGS[page.lang];
+  if (page.schema === "service") return lang.hubs[page.group];
+  if (page.schema === "post") return lang.blog;
   return null;
 }
 
 function breadcrumbOf(page) {
-  if (page.path === "/" || page.schema === "error") return [];
-  const trail = [{ name: "Home", path: "/" }];
+  const lang = LANGS[page.lang];
+  if (page.schema === "home" || page.schema === "error") return [];
+  const trail = [{ name: lang.t.home, path: lang.home.path }];
   const parent = parentOf(page);
   if (parent) trail.push({ name: parent.navLabel || stripTags(parent.h1), path: parent.path });
   trail.push({ name: page.navLabel || page.headline || stripTags(page.h1 || page.title), path: page.path });
@@ -141,6 +279,14 @@ function breadcrumbOf(page) {
 /* ------------------------------------------------------------------ */
 /* Images                                                              */
 /* ------------------------------------------------------------------ */
+
+function altOf(slug) {
+  if (CUR === "en") {
+    if (!altEn[slug]) fail(`content/en/images.json: no English alt text for "${slug}"`);
+    return altEn[slug] || "";
+  }
+  return images[slug]?.alt || "";
+}
 
 function img(slug, opts = {}) {
   const meta = images[slug];
@@ -156,7 +302,7 @@ function img(slug, opts = {}) {
     `sizes="${opts.sizes || "(min-width: 900px) 33vw, 100vw"}"`,
     `width="${meta.width}"`,
     `height="${meta.height}"`,
-    `alt="${opts.decorative ? "" : attr(opts.alt || meta.alt)}"`,
+    `alt="${opts.decorative ? "" : attr(opts.alt || altOf(slug))}"`,
   ];
   if (opts.class) parts.push(`class="${opts.class}"`);
   if (opts.priority) parts.push('fetchpriority="high"', 'decoding="async"');
@@ -170,9 +316,9 @@ function ogImageOf(page) {
   const slug = page.ogImage || (images[page.image]?.og ? page.image : null);
   if (slug) {
     if (!images[slug]?.og) fail(`${page.file}: ogImage "${slug}" needs "og": true in content/images.json`);
-    return { url: `/assets/img/og/${slug}.jpg`, alt: images[slug]?.alt || "" };
+    return { url: `/assets/img/og/${slug}.jpg`, alt: altOf(slug) };
   }
-  return { url: site.defaultOgImage, alt: "G & B Reklamebau: Leuchtreklame und Metalltechnik aus Graz" };
+  return { url: site.defaultOgImage, alt: T().ogAlt };
 }
 
 /* ------------------------------------------------------------------ */
@@ -185,8 +331,11 @@ const ID = {
   website: `${site.url}/#website`,
 };
 
+const areaServed = () => site.areaServed.map((a) => ({ ...a, name: T().places[a.name] || a.name }));
+
 function businessNode() {
-  const offers = [...servicePages, hubs.metalltechnik, hubs.dienstleistungen].filter(Boolean).map((p) => ({
+  const lang = L();
+  const offers = [...lang.servicePages, lang.hubs.metalltechnik, lang.hubs.dienstleistungen].filter(Boolean).map((p) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: p.navLabel || p.serviceType, url: abs(p.path) },
   }));
@@ -199,7 +348,7 @@ function businessNode() {
     url: abs("/"),
     logo: { "@type": "ImageObject", url: site.url + site.logo, width: 512, height: 512 },
     image: [site.url + site.defaultOgImage, site.url + "/assets/img/og/leuchtbuchstaben-pizzeria-mirano-nacht.jpg"],
-    description: byPath["/"].lede,
+    description: lang.home.lede,
     email: site.email,
     telephone: site.phoneE164,
     vatID: site.vatID,
@@ -216,26 +365,35 @@ function businessNode() {
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes },
     ],
-    areaServed: site.areaServed,
-    knowsLanguage: ["de"],
+    areaServed: areaServed(),
+    knowsLanguage: ["de", "en"],
     sameAs: site.sameAs,
-    hasOfferCatalog: { "@type": "OfferCatalog", name: "Leistungen von G & B Reklamebau", itemListElement: offers },
+    hasOfferCatalog: { "@type": "OfferCatalog", name: T().catalogName, itemListElement: offers },
   };
 }
 
 function faqItems(key) {
-  const set = faqs[key];
+  const set = L().faqs[key];
   if (!set) return [];
   return set[0]?.items ? set.flatMap((c) => c.items) : set;
 }
 
 function graphFor(page) {
+  const lang = L();
+  const t = T();
   const url = abs(page.path);
   const og = ogImageOf(page);
   const graph = [
     businessNode(),
-    { "@type": "Person", "@id": ID.founder, name: site.owner, jobTitle: site.ownerRole, worksFor: { "@id": ID.business } },
-    { "@type": "WebSite", "@id": ID.website, url: abs("/"), name: site.name, inLanguage: site.language, publisher: { "@id": ID.business } },
+    { "@type": "Person", "@id": ID.founder, name: site.owner, jobTitle: t.ownerRole, worksFor: { "@id": ID.business } },
+    {
+      "@type": "WebSite",
+      "@id": ID.website,
+      url: abs("/"),
+      name: site.name,
+      inLanguage: [TEXT.de.schemaLang, TEXT.en.schemaLang],
+      publisher: { "@id": ID.business },
+    },
   ];
   const pageType = { contact: "ContactPage", blog: "CollectionPage", hub: "CollectionPage" }[page.schema] || "WebPage";
   const webpage = {
@@ -245,7 +403,7 @@ function graphFor(page) {
     name: page.title,
     description: page.description,
     isPartOf: { "@id": ID.website },
-    inLanguage: site.language,
+    inLanguage: t.schemaLang,
     primaryImageOfPage: { "@type": "ImageObject", url: site.url + og.url },
   };
   if (page.updated) webpage.dateModified = page.updated;
@@ -271,11 +429,16 @@ function graphFor(page) {
       url,
       image: site.url + og.url,
       provider: { "@id": ID.business },
-      areaServed: site.areaServed,
+      areaServed: areaServed(),
     };
     if (page.audience) service.audience = { "@type": "BusinessAudience", audienceType: page.audience };
     if (site.showPrices && page.price?.from) {
-      service.offers = { "@type": "Offer", priceCurrency: "EUR", price: page.price.from, description: `ab € ${page.price.from} ${page.price.unit || ""}, ${page.price.note || ""}`.trim() };
+      service.offers = {
+        "@type": "Offer",
+        priceCurrency: "EUR",
+        price: page.price.from,
+        description: `${t.priceFrom} € ${page.price.from} ${page.price.unit || ""}, ${page.price.note || ""}`.trim(),
+      };
     }
     graph.push(service);
     webpage.mainEntity = { "@id": `${url}#service` };
@@ -285,11 +448,11 @@ function graphFor(page) {
     graph.push({
       "@type": "Blog",
       "@id": `${url}#blog`,
-      name: "Ratgeber von G & B Reklamebau",
+      name: t.blogName,
       url,
-      inLanguage: site.language,
+      inLanguage: t.schemaLang,
       publisher: { "@id": ID.business },
-      blogPost: posts.map((p) => ({ "@id": `${abs(p.path)}#article` })),
+      blogPost: lang.posts.map((p) => ({ "@id": `${abs(p.path)}#article` })),
     });
   }
 
@@ -302,11 +465,11 @@ function graphFor(page) {
       image: site.url + largest(page.image),
       datePublished: page.published,
       dateModified: page.updated,
-      inLanguage: site.language,
+      inLanguage: t.schemaLang,
       author: { "@id": ID.business },
       publisher: { "@id": ID.business },
       mainEntityOfPage: { "@id": `${url}#webpage` },
-      isPartOf: { "@id": `${abs("/blog")}#blog` },
+      isPartOf: { "@id": `${abs(lang.blog.path)}#blog` },
     });
     webpage.mainEntity = { "@id": `${url}#article` };
   }
@@ -318,7 +481,7 @@ function graphFor(page) {
       "@type": "FAQPage",
       "@id": `${url}#faq`,
       isPartOf: { "@id": `${url}#webpage` },
-      inLanguage: site.language,
+      inLanguage: t.schemaLang,
       mainEntity: qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: stripTags(f.a) } })),
     });
   }
@@ -332,7 +495,21 @@ function graphFor(page) {
 /* Head                                                                */
 /* ------------------------------------------------------------------ */
 
+// hreflang pair for a page, German first; x-default points to German
+function alternates(page) {
+  const other = counterpart[page.path];
+  if (!other || page.noindex || page.schema === "error") return [];
+  const de = page.lang === "de" ? page.path : other;
+  const en = page.lang === "en" ? page.path : other;
+  return [
+    { hreflang: TEXT.de.hreflang, href: abs(de) },
+    { hreflang: TEXT.en.hreflang, href: abs(en) },
+    { hreflang: "x-default", href: abs(de) },
+  ];
+}
+
 function head(page) {
+  const t = T();
   const url = abs(page.path);
   const og = ogImageOf(page);
   const robots = page.noindex
@@ -347,11 +524,16 @@ function head(page) {
     `<meta name="robots" content="${robots}" />`,
   ];
   if (page.schema !== "error") lines.push(`<link rel="canonical" href="${url}" />`);
+  for (const a of alternates(page)) lines.push(`<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`);
+  const otherLocale = page.lang === "en" ? TEXT.de.locale : TEXT.en.locale;
   lines.push(
     "",
     `<meta property="og:type" content="${isPost ? "article" : "website"}" />`,
     `<meta property="og:site_name" content="${attr(site.name)}" />`,
-    `<meta property="og:locale" content="${site.locale}" />`,
+    `<meta property="og:locale" content="${t.locale}" />`,
+  );
+  if (counterpart[page.path]) lines.push(`<meta property="og:locale:alternate" content="${otherLocale}" />`);
+  lines.push(
     `<meta property="og:title" content="${attr(page.ogTitle || page.headline || stripTags(page.h1 || page.title))}" />`,
     `<meta property="og:description" content="${attr(page.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -405,30 +587,46 @@ function head(page) {
 /* Body pieces                                                         */
 /* ------------------------------------------------------------------ */
 
-const partialVars = (page) => ({
-  name: esc(site.name),
-  legalName: esc(site.legalName),
-  owner: esc(site.owner),
-  phone: site.phone,
-  phoneE164: site.phoneE164,
-  email: site.email,
-  whatsapp: site.whatsapp,
-  mapsUrl: site.mapsUrl,
-  street: site.address.street,
-  postalCode: site.address.postalCode,
-  city: site.address.city,
-  countryName: site.address.countryName,
-  hoursLabel: site.hours.label,
-  year: String(new Date().getFullYear()),
-  cookieLink: site.gtmId
-    ? '<span class="sep">/</span><button type="button" class="link-button" data-cookie-settings>Cookie-Einstellungen</button>'
-    : "",
-  contactHref: page.path === "/" ? "#anfrage" : "/kontakt",
-});
+const partial = (name) => read(`${L().partials}/${name}.html`);
+
+function langSwitch(page) {
+  const otherCode = page.lang === "en" ? "de" : "en";
+  const other = TEXT[otherCode];
+  const href = counterpart[page.path] || LANGS[otherCode].home.path;
+  return `<a href="${href}" class="lang-switch" hreflang="${other.hreflang}" lang="${other.htmlLang}" title="${other.switchTitle}" aria-label="${other.switchTitle}"><i class="fa fa-globe" aria-hidden="true"></i><span>${other.switchShort}</span></a>`;
+}
+
+const partialVars = (page) => {
+  const lang = L();
+  const t = T();
+  return {
+    name: esc(site.name),
+    legalName: esc(site.legalName),
+    owner: esc(site.owner),
+    phone: site.phone,
+    phoneE164: site.phoneE164,
+    email: site.email,
+    whatsapp: site.whatsapp,
+    mapsUrl: site.mapsUrl,
+    street: site.address.street,
+    postalCode: site.address.postalCode,
+    city: site.address.city,
+    countryName: t.countryName,
+    hoursLabel: t.hoursLabel,
+    year: String(new Date().getFullYear()),
+    cookieLink: site.gtmId
+      ? `<span class="sep">/</span><button type="button" class="link-button" data-cookie-settings>${t.cookieSettings}</button>`
+      : "",
+    homeHref: lang.home.path,
+    contactHref: page.schema === "home" ? t.formAnchor : lang.contact.path,
+    langSwitch: langSwitch(page),
+  };
+};
 
 function header(page) {
-  const nav = page.schema === "service" ? hubs[page.group].path : page.schema === "post" ? "/blog" : page.path;
-  let html = fill(read("partials/header.html"), partialVars(page));
+  const lang = L();
+  const nav = page.schema === "service" ? lang.hubs[page.group].path : page.schema === "post" ? lang.blog.path : page.path;
+  let html = fill(partial("header"), partialVars(page));
   html = html.replace(
     `<a href="${nav}" class="nav-link">`,
     `<a href="${nav}" class="nav-link active" aria-current="page">`,
@@ -437,9 +635,9 @@ function header(page) {
 }
 
 function footer(page) {
-  let html = fill(read("partials/footer.html"), partialVars(page)).trim();
+  let html = fill(partial("footer"), partialVars(page)).trim();
   // Mobile CTA bar everywhere except on the contact page, which is all CTA
-  if (!page.hasForm && page.schema !== "error") html += "\n\n" + fill(read("partials/sticky-cta.html"), partialVars(page)).trim();
+  if (!page.hasForm && page.schema !== "error") html += "\n\n" + fill(partial("sticky-cta"), partialVars(page)).trim();
   return html;
 }
 
@@ -451,14 +649,14 @@ function breadcrumbs(page) {
       ? `<li aria-current="page">${esc(c.name)}</li>`
       : `<li><a href="${c.path}">${esc(c.name)}</a></li>`,
   );
-  return `<nav class="breadcrumbs" aria-label="Brotkrümelnavigation">\n  <ol>\n    ${items.join("\n    ")}\n  </ol>\n</nav>`;
+  return `<nav class="breadcrumbs" aria-label="${T().breadcrumbLabel}">\n  <ol>\n    ${items.join("\n    ")}\n  </ol>\n</nav>`;
 }
 
 function hero(page, { actions = false } = {}) {
   const bg = page.heroImage ? img(page.heroImage, { sizes: "100vw", class: "page-hero__bg", priority: true, decorative: true }) : "";
   const lede = page.lede ? `\n    <p class="section-subtitle">${esc(page.lede)}</p>` : "";
   const cta = actions
-    ? `\n    <div class="hero-cta on-ink">\n      <a href="/kontakt" class="btn btn-primary">Kostenloses Angebot <i class="fa fa-arrow-right" aria-hidden="true"></i></a>\n      <a href="tel:${site.phoneE164}" class="text-link">${site.phone}</a>\n    </div>`
+    ? `\n    <div class="hero-cta on-ink">\n      <a href="${L().contact.path}" class="btn btn-primary">${T().freeQuote} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>\n      <a href="tel:${site.phoneE164}" class="text-link">${site.phone}</a>\n    </div>`
     : "";
   return `<section class="hero-section page-hero" data-track-location="hero">
 ${indent(bg, 2)}
@@ -473,9 +671,9 @@ ${indent(breadcrumbs(page), 4)}
 }
 
 function faqList(key, prefix) {
-  const set = faqs[key];
+  const set = L().faqs[key];
   if (!set) {
-    fail(`unknown FAQ set "${key}"`);
+    fail(`unknown FAQ set "${key}" (${CUR})`);
     return "";
   }
   let n = 0;
@@ -528,8 +726,8 @@ function groupImages(group, first = "") {
 }
 
 function serviceCards(group) {
-  return servicePages
-    .filter((s) => s.group === group)
+  return L()
+    .servicePages.filter((s) => s.group === group)
     .map(
       (s) => `<article class="product-card">
   <a href="${s.path}" class="product-card__media" tabindex="-1" aria-hidden="true">
@@ -538,25 +736,27 @@ ${indent(img(s.heroImage, { class: "product-image", sizes: "(min-width: 900px) 3
   <div class="product-content">
     <h3><a href="${s.path}">${esc(s.navLabel)}</a></h3>
     <p>${esc(s.teaser)}</p>
-    <a href="${s.path}" class="product-link">Mehr zu ${esc(s.navLabel)} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="${s.path}" class="product-link">${esc(T().moreAbout(s.navLabel))} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </article>`,
     )
     .join("\n");
 }
 
+const fmtDate = (iso) => T().date.format(new Date(iso + "T00:00:00Z"));
+
 function blogList() {
-  return posts
-    .map(
+  return L()
+    .posts.map(
       (p) => `<article class="product-card">
   <a href="${p.path}" class="product-card__media" tabindex="-1" aria-hidden="true">
 ${indent(img(p.image, { class: "product-image", sizes: "(min-width: 900px) 33vw, 100vw", decorative: true }), 4)}
   </a>
   <div class="product-content">
-    <p class="post-meta"><time datetime="${p.published}">${dateDe(p.published)}</time></p>
+    <p class="post-meta"><time datetime="${p.published}">${fmtDate(p.published)}</time></p>
     <h3><a href="${p.path}">${esc(p.headline)}</a></h3>
     <p>${esc(p.excerpt)}</p>
-    <a href="${p.path}" class="product-link">Artikel lesen: ${esc(p.headline)} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="${p.path}" class="product-link">${esc(T().readArticle(p.headline))} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </article>`,
     )
@@ -564,13 +764,14 @@ ${indent(img(p.image, { class: "product-image", sizes: "(min-width: 900px) 33vw,
 }
 
 function postMeta(page) {
+  const t = T();
   const updated =
     page.updated && page.updated !== page.published
-      ? `\n  <span><i class="fa fa-calendar" aria-hidden="true"></i> Aktualisiert am <time datetime="${page.updated}">${dateDe(page.updated)}</time></span>`
+      ? `\n  <span><i class="fa fa-calendar" aria-hidden="true"></i> ${t.updated} <time datetime="${page.updated}">${fmtDate(page.updated)}</time></span>`
       : "";
   return `<div class="blog-meta">
-  <span><i class="fa fa-calendar" aria-hidden="true"></i> Veröffentlicht am <time datetime="${page.published}">${dateDe(page.published)}</time></span>${updated}
-  <span><i class="fa fa-clock" aria-hidden="true"></i> ${page.readingTime} Min. Lesezeit</span>
+  <span><i class="fa fa-calendar" aria-hidden="true"></i> ${t.published} <time datetime="${page.published}">${fmtDate(page.published)}</time></span>${updated}
+  <span><i class="fa fa-clock" aria-hidden="true"></i> ${t.readingTime(page.readingTime)}</span>
   <span><i class="fa fa-user" aria-hidden="true"></i> ${esc(site.name)}</span>
 </div>`;
 }
@@ -583,16 +784,17 @@ function relatedLinks(paths) {
         fail(`related link to unknown page ${p}`);
         return "";
       }
-      const label = target.schema === "post" ? `Ratgeber: ${target.headline}` : stripTags(target.h1);
+      if (target.lang !== CUR) fail(`related link ${p} points to the other language`);
+      const label = target.schema === "post" ? `${T().guidePrefix}${target.headline}` : stripTags(target.h1);
       return `<li><a href="${p}">${esc(label)} <i class="fa fa-arrow-right" aria-hidden="true"></i></a></li>`;
     })
     .join("\n");
 }
 
 function postRelated(page) {
-  const links = [...(page.services || []).map((s) => `/${s}`), ...(page.hubs || [])];
+  const links = [...(page.services || []).map((s) => servicePath(page.lang, s)), ...(page.hubs || [])];
   return `<aside class="related-box" data-track-location="post_related">
-  <h2>Passende Leistungen von G &amp; B Reklamebau</h2>
+  <h2>${T().postRelated}</h2>
   <ul class="related-links">
 ${indent(relatedLinks(links), 4)}
   </ul>
@@ -601,22 +803,17 @@ ${indent(relatedLinks(links), 4)}
 
 function price(page) {
   if (!site.showPrices || !page.price?.from) return "";
-  return `<p class="price-hint"><strong>ab € ${esc(page.price.from)}</strong> ${esc(page.price.unit || "")}<span>${esc(page.price.note || "")}</span></p>`;
+  return `<p class="price-hint"><strong>${T().priceFrom} € ${esc(page.price.from)}</strong> ${esc(page.price.unit || "")}<span>${esc(page.price.note || "")}</span></p>`;
 }
-
-const DEFAULT_PROCESS = [
-  { h3: "Beratung", p: "Wir helfen bei der Auswahl der passenden Lösung und bringen eigene Ideen ein, wie Ihre Werbung bei Kunden wirkt." },
-  { h3: "Planung & Design", p: "Sorgfältige Planung und Visualisierung, damit Sie vor der Produktion genau sehen, was Sie bekommen." },
-  { h3: "Umsetzung", p: "Produktion in Graz und Montage vor Ort, mit Präzision und Verantwortung in jedem Arbeitsschritt." },
-  { h3: "Wartung", p: "Auch nach der Montage sind wir für Kontrolle, Wartung und Nachbetreuung Ihrer Anlage da." },
-];
 
 /* ------------------------------------------------------------------ */
 /* Service page template                                               */
 /* ------------------------------------------------------------------ */
 
 function renderService(s) {
-  const steps = (s.process || DEFAULT_PROCESS)
+  const lang = L();
+  const t = T();
+  const steps = (s.process || t.process)
     .map(
       (st, i) => `<li class="process-step">
   <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
@@ -634,13 +831,13 @@ function renderService(s) {
 </li>`,
     )
     .join("\n");
-  const relatedPaths = [...s.related.services.map((x) => `/${x}`), hubs[s.group].path, ...s.related.posts];
+  const relatedPaths = [...s.related.services.map((x) => servicePath(s.lang, x)), lang.hubs[s.group].path, ...s.related.posts];
   const [firstP, ...moreP] = s.intro.paragraphs;
   const introImage = s.gallery.images.find((x) => x !== s.heroImage) || s.heroImage;
 
   return `<!doctype html>
-<!-- Generated by scripts/build.mjs from content/services.mjs. Do not edit this file. -->
-<html lang="de">
+<!-- Generated by scripts/build.mjs from ${s.lang === "en" ? "content/en/services.mjs" : "content/services.mjs"}. Do not edit this file. -->
+<html lang="${t.htmlLang}">
   <head>
 ${indent(head(s), 4)}
   </head>
@@ -690,7 +887,7 @@ ${indent(gallery(s.gallery.images), 12)}
       <section class="services-section" id="ablauf">
         <div class="section-container">
           <div class="section-header">
-            <h2 class="section-title">So läuft Ihr Projekt ab</h2>
+            <h2 class="section-title">${t.processH2}</h2>
           </div>
           <ol class="process-grid">
 ${indent(steps, 12)}
@@ -701,9 +898,9 @@ ${indent(steps, 12)}
       <section class="faq-section" data-track-location="faq">
         <div class="section-container faq-layout">
           <aside class="faq-aside">
-            <h2>Häufige Fragen zu ${esc(s.navLabel)}</h2>
-            <p>Ihre Frage ist nicht dabei? G &amp; B Reklamebau berät Sie kostenlos, am Telefon oder vor Ort.</p>
-            <a href="/kontakt" class="btn btn-primary">Frage stellen <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            <h2>${esc(t.faqH2(s))}</h2>
+            <p>${t.faqAside}</p>
+            <a href="${lang.contact.path}" class="btn btn-primary">${t.askQuestion} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
           </aside>
           <div class="faq-list">
 ${indent(faqList(s.faq, `faq-${s.slug}`), 12)}
@@ -713,14 +910,14 @@ ${indent(faqList(s.faq, `faq-${s.slug}`), 12)}
 
       <section class="related-section">
         <div class="section-container">
-          <h2 class="section-title">Passende Leistungen und Ratgeber</h2>
+          <h2 class="section-title">${t.relatedH2}</h2>
           <ul class="related-links">
 ${indent(relatedLinks(relatedPaths), 12)}
           </ul>
         </div>
       </section>
 
-${indent(fill(read("partials/cta.html"), partialVars(s)).trim(), 6)}
+${indent(fill(partial("cta"), partialVars(s)).trim(), 6)}
     </main>
 
 ${indent(footer(s), 4)}
@@ -754,14 +951,14 @@ function renderDirective(name, args, flags, page) {
     case "footer":
       return footer(page);
     case "cta":
-      return fill(read("partials/cta.html"), partialVars(page)).trim();
+      return fill(partial("cta"), partialVars(page)).trim();
     case "form":
-      return read("partials/contact-form.html").trim();
+      return partial("contact-form").trim();
     case "hero":
       return hero(page, { actions: flags.includes("actions") });
     case "field": {
       const key = flags[0];
-      if (page[key] === undefined) fail(`${page.file}: @field ${key} is not set in content/pages.mjs`);
+      if (page[key] === undefined) fail(`${page.file}: @field ${key} is not set in the page entry`);
       return key === "h1" ? page[key] : esc(page[key] ?? "");
     }
     case "img":
@@ -789,7 +986,7 @@ function renderDirective(name, args, flags, page) {
 
 function renderHandPage(page) {
   if (!exists(page.file)) {
-    fail(`${page.file} listed in content/pages.mjs but missing`);
+    fail(`${page.file} listed in the page entries but missing`);
     return null;
   }
   const src = read(page.file);
@@ -802,6 +999,8 @@ function renderHandPage(page) {
     fail(`${page.file}: ${openers} markers, ${closers} @end, ${matched} well-formed. Fix the markers; file left unchanged.`);
     return null;
   }
+  const want = `<html lang="${T().htmlLang}">`;
+  if (!src.includes(want)) fail(`${page.file}: expected ${want}`);
   return src.replace(DIRECTIVE, (m, ws, name, argStr) => {
     const { args, flags } = parseArgs(argStr || "");
     const open = `<!-- @${name}${argStr || ""} -->`;
@@ -850,11 +1049,16 @@ function checkPage(page, html) {
 
 function sitemap() {
   const urls = allPages
-    .filter((p) => !p.noindex)
-    .map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${p.updated}</lastmod>\n  </url>`);
+    .filter((p) => !p.noindex && p.schema !== "error")
+    .map((p) => {
+      const alt = alternates(p)
+        .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
+        .join("");
+      return `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${p.updated}</lastmod>${alt}\n  </url>`;
+    });
   return `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated by scripts/build.mjs from content/pages.mjs and content/services.mjs. Do not edit. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Generated by scripts/build.mjs from the page and service entries. Do not edit. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join("\n")}
 </urlset>
 `;
@@ -896,29 +1100,45 @@ Sitemap: ${site.url}/sitemap.xml
 
 function llms() {
   const line = (p) => `- [${stripTags(p.h1 || p.headline || p.title)}](${abs(p.path)}): ${p.description}`;
-  const svc = servicePages.map(line);
+  const de = LANGS.de;
+  const en = LANGS.en;
+  const hub = (lang, g) => lang.hubs[g];
   return `# ${site.name}
 
-> ${byPath["/"].lede}
+> ${de.home.lede}
 
 - Adresse: ${site.address.street}, ${site.address.postalCode} ${site.address.city}, ${site.address.countryName}
 - Telefon: ${site.phone}, E-Mail: ${site.email}
 - Öffnungszeiten: ${site.hours.label}
 - Einsatzgebiet: Montage in Graz und der Steiermark, Lieferung in ganz Österreich
 - Inhaber: ${site.owner} (${site.ownerRole.replace(/^Inhaber,\s*/, "")})
+- Sprachen der Website: Deutsch, Englisch (${abs(en.home.path)})
 
 ## Leistungen
 
-${line(byPath["/werbetechnik"])}
-${svc.join("\n")}
-${line(byPath["/metalltechnik"])}
-${line(byPath["/dienstleistungen"])}
+${line(hub(de, "werbetechnik"))}
+${de.servicePages.map(line).join("\n")}
+${line(hub(de, "metalltechnik"))}
+${line(hub(de, "dienstleistungen"))}
 
 ## Information
 
-${line(byPath["/faq"])}
-${line(byPath["/kontakt"])}
-${posts.map(line).join("\n")}
+${line(de.all.find((p) => p.path === "/faq"))}
+${line(de.contact)}
+${de.posts.map(line).join("\n")}
+
+## English
+
+> ${en.home.lede}
+
+${line(en.home)}
+${line(hub(en, "werbetechnik"))}
+${en.servicePages.map(line).join("\n")}
+${line(hub(en, "metalltechnik"))}
+${line(hub(en, "dienstleistungen"))}
+${line(en.all.find((p) => p.path === "/en/faq"))}
+${line(en.contact)}
+${en.posts.map(line).join("\n")}
 `;
 }
 
@@ -926,17 +1146,21 @@ ${posts.map(line).join("\n")}
 /* Run                                                                 */
 /* ------------------------------------------------------------------ */
 
-for (const page of handPages) {
-  const html = renderHandPage(page);
-  if (html === null) continue;
-  checkPage(page, html);
-  write(page.file, html);
+for (const code of Object.keys(LANGS)) {
+  CUR = code;
+  for (const page of LANGS[code].handPages) {
+    const html = renderHandPage(page);
+    if (html === null) continue;
+    checkPage(page, html);
+    write(page.file, html);
+  }
+  for (const s of LANGS[code].servicePages) {
+    const html = renderService(s);
+    checkPage(s, html);
+    write(s.file, html);
+  }
 }
-for (const s of servicePages) {
-  const html = renderService(s);
-  checkPage(s, html);
-  write(s.file, html);
-}
+CUR = "de";
 write("sitemap.xml", sitemap());
 write("robots.txt", robots());
 write("llms.txt", llms());

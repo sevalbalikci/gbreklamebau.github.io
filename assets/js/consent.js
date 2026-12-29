@@ -88,27 +88,37 @@
   /* ---------------- banner ---------------- */
 
   var banner;
+  var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+  function t(de, en) {
+    return EN ? en : de;
+  }
 
   function buildBanner() {
     banner = document.createElement("div");
     banner.className = "consent-banner";
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-live", "polite");
-    banner.setAttribute("aria-label", "Cookie-Einstellungen");
+    banner.setAttribute("aria-label", t("Cookie-Einstellungen", "Cookie settings"));
     banner.innerHTML =
       '<div class="consent-banner__inner">' +
-      "<p><strong>Ihre Privatsphäre</strong></p>" +
-      "<p>Mit Ihrer Einwilligung nutzen wir Statistik- und Marketingdienste von Google, um zu verstehen, wie unsere Website genutzt wird, und um Werbung zu messen. " +
-      'Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern.</p>' +
+      "<p><strong>" + t("Ihre Privatsphäre", "Your privacy") + "</strong></p>" +
+      "<p>" +
+      t(
+        "Mit Ihrer Einwilligung nutzen wir Statistik- und Marketingdienste von Google, um zu verstehen, wie unsere Website genutzt wird, und um Werbung zu messen. " +
+          'Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern.',
+        "With your consent we use statistics and marketing services from Google to understand how our website is used and to measure advertising. " +
+          'More in our <a href="/en/privacy">privacy policy</a>. You can change your choice at any time via “Cookie settings” in the footer.'
+      ) +
+      "</p>" +
       '<form class="consent-banner__options" hidden>' +
-      '<label><input type="checkbox" checked disabled /> Notwendig</label>' +
-      '<label><input type="checkbox" name="statistics" /> Statistik</label>' +
+      '<label><input type="checkbox" checked disabled /> ' + t("Notwendig", "Necessary") + "</label>" +
+      '<label><input type="checkbox" name="statistics" /> ' + t("Statistik", "Statistics") + "</label>" +
       '<label><input type="checkbox" name="marketing" /> Marketing</label>' +
       "</form>" +
       '<div class="consent-banner__actions">' +
-      '<button type="button" class="btn btn-primary" data-consent="all">Alle akzeptieren</button>' +
-      '<button type="button" class="btn btn-secondary" data-consent="necessary">Nur notwendige</button>' +
-      '<button type="button" class="link-button" data-consent="settings">Einstellungen</button>' +
+      '<button type="button" class="btn btn-primary" data-consent="all">' + t("Alle akzeptieren", "Accept all") + "</button>" +
+      '<button type="button" class="btn btn-secondary" data-consent="necessary">' + t("Nur notwendige", "Necessary only") + "</button>" +
+      '<button type="button" class="link-button" data-consent="settings">' + t("Einstellungen", "Settings") + "</button>" +
       "</div></div>";
     document.body.appendChild(banner);
 
@@ -120,7 +130,7 @@
       if (action === "settings") {
         form.hidden = false;
         btn.setAttribute("data-consent", "save");
-        btn.textContent = "Auswahl speichern";
+        btn.textContent = t("Auswahl speichern", "Save selection");
         btn.className = "btn btn-secondary";
         return;
       }
@@ -192,7 +202,7 @@
       if (/^tel:/i.test(href)) event = "click_phone";
       else if (/^mailto:/i.test(href)) event = "click_email";
       else if (/wa\.me\/|api\.whatsapp\.com/i.test(href)) event = "click_whatsapp";
-      else if (/^\/kontakt(?:[#?]|$)|^#anfrage$/.test(href)) event = "click_quote_cta";
+      else if (/^\/(?:kontakt|en\/contact)(?:[#?]|$)|^#(?:anfrage|enquiry)$/.test(href)) event = "click_quote_cta";
       if (!event) return;
       dataLayer.push({
         event: event,
@@ -214,7 +224,7 @@
     var box = btn.closest("[data-map-src]");
     var iframe = document.createElement("iframe");
     iframe.src = box.getAttribute("data-map-src");
-    iframe.title = box.getAttribute("data-map-title") || "Karte";
+    iframe.title = box.getAttribute("data-map-title") || (document.documentElement.lang === "en" ? "Map" : "Karte");
     iframe.loading = "lazy";
     iframe.referrerPolicy = "no-referrer-when-downgrade";
     iframe.allowFullscreen = true;

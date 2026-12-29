@@ -10,6 +10,9 @@ npm run images   # convert image-originals/ to WebP (Python 3 + Pillow), then bu
 npm run serve    # preview on http://localhost:8000
 ```
 
+The site is German with a full English version under `/en/` (content in
+`content/en/`, markup in `partials/en/`; see `docs/SEO.md`).
+
 Edit content in `content/`, shared markup in `partials/`, then run the build
 and commit the generated HTML. Details:
 

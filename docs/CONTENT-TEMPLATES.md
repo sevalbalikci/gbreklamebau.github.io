@@ -93,3 +93,22 @@ photos and FAQ. Do not create pages that only change a city name.
 `content/faqs.mjs` exports named sets: `{ q, a }` where `a` is HTML (links
 allowed, clean URLs only). The same set drives the visible accordion and the
 FAQPage schema, so they never drift apart.
+
+## English version
+
+Every new German page should get an English twin:
+
+- **Image:** add the English alt text under the same slug in
+  `content/en/images.json` (the build fails without it).
+- **Blog post:** copy the German post to `en/blog/<english-slug>.html`, set
+  `<html lang="en">`, translate the text outside the marker blocks, link to
+  `/en/...` pages only, and add an entry to `content/en/pages.mjs` with
+  `de: "/blog/<german-slug>"`.
+- **Service page:** add an entry to `content/en/services.mjs` with
+  `de: "<german-slug>"`; the gallery can reuse the German list with
+  `photos("<german-slug>")`.
+- **FAQ:** add the translated set under the same key in `content/en/faqs.mjs`.
+
+Run `npm run build`: it warns about German pages that still have no English
+version.
+

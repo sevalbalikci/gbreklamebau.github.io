@@ -97,8 +97,9 @@
   /* Toggle button                                                           */
   /* ---------------------------------------------------------------------- */
 
-  var LABEL_ON = "Schnee einschalten";
-  var LABEL_OFF = "Schnee ausschalten";
+  var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+  var LABEL_ON = EN ? "Turn snow on" : "Schnee einschalten";
+  var LABEL_OFF = EN ? "Turn snow off" : "Schnee ausschalten";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   /** Six-armed snow crystal, drawn with strokes so it scales crisply. */

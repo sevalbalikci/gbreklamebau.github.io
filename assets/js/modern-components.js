@@ -3,6 +3,12 @@
 // nothing here is needed to read the content; it only adds behaviour.
 // G & B Reklamebau 2026
 
+// Language of the page (<html lang>): German by default, English under /en/
+var GB_EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+function gbT(de, en) {
+  return GB_EN ? en : de;
+}
+
 (function () {
   "use strict";
 
@@ -37,7 +43,7 @@
     function setOpen(open) {
       menu.classList.toggle("active", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      toggle.setAttribute("aria-label", open ? gbT("Menü schließen", "Close menu") : gbT("Menü öffnen", "Open menu"));
       var icon = toggle.querySelector(".fa");
       if (icon) {
         icon.classList.toggle("fa-bars", !open);
@@ -139,7 +145,7 @@
       modal.setAttribute("aria-modal", "true");
       modal.setAttribute("aria-label", thumb ? thumb.alt : "Bild");
       modal.innerHTML =
-        '<div class="modal-content"><button type="button" class="modal-close" aria-label="Schließen">&times;</button><img alt="" /></div>';
+        '<div class="modal-content"><button type="button" class="modal-close" aria-label="' + gbT("Schließen", "Close") + '">&times;</button><img alt="" /></div>';
       var big = modal.querySelector("img");
       big.src = link.getAttribute("href");
       big.alt = thumb ? thumb.alt : "";
@@ -201,7 +207,9 @@
       function label() {
         var open = !grid.classList.contains("is-collapsed");
         btn.innerHTML =
-          (open ? "Weniger anzeigen" : "Alle " + total + " Projekte anzeigen") +
+          (open
+            ? gbT("Weniger anzeigen", "Show fewer")
+            : gbT("Alle " + total + " Projekte anzeigen", "Show all " + total + " projects")) +
           ' <i class="fa fa-plus" aria-hidden="true"></i>';
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         // Nothing to fold away when every photo already fits
@@ -305,12 +313,12 @@ var QUOTE = {
   phoneHref: "tel:+436642242907",
   phoneText: "+43 664 22 42 907",
   email: "office@gbreklamebau.com",
-  fields: ["name", "company", "email", "phone", "interest", "message", "_gotcha"],
+  fields: ["name", "company", "email", "phone", "interest", "message", "lang", "_gotcha"],
   messages: {
-    name: "Bitte geben Sie Ihren Namen an.",
-    email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
-    phone: "Bitte prüfen Sie Ihre Telefonnummer.",
-    message: "Bitte beschreiben Sie kurz Ihr Anliegen.",
+    name: gbT("Bitte geben Sie Ihren Namen an.", "Please enter your name."),
+    email: gbT("Bitte geben Sie eine gültige E-Mail-Adresse an.", "Please enter a valid email address."),
+    phone: gbT("Bitte prüfen Sie Ihre Telefonnummer.", "Please check your phone number."),
+    message: gbT("Bitte beschreiben Sie kurz Ihr Anliegen.", "Please briefly describe what you need."),
   },
 };
 
@@ -384,7 +392,7 @@ function submitQuote(form) {
   form.dataset.sending = "true";
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Wird gesendet …';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> ' + gbT("Wird gesendet …", "Sending …");
   }
 
   function done() {
@@ -486,13 +494,17 @@ function showQuoteSuccess(form, payload, result) {
   panel.setAttribute("role", "status");
   panel.setAttribute("tabindex", "-1");
   panel.innerHTML =
-    '<p class="eyebrow">Anfrage erhalten</p>' +
+    '<p class="eyebrow">' + gbT("Anfrage erhalten", "Enquiry received") + "</p>" +
     '<h3 class="form-success__title"></h3>' +
-    "<p>Wir melden uns so bald wie möglich bei Ihnen. Wenn es eilt, rufen Sie uns an: " +
+    "<p>" +
+    gbT(
+      "Wir melden uns so bald wie möglich bei Ihnen. Wenn es eilt, rufen Sie uns an: ",
+      "We will get back to you as soon as possible. If it is urgent, call us: "
+    ) +
     '<a href="' + QUOTE.phoneHref + '">' + QUOTE.phoneText + "</a></p>";
   var firstName = payload.name.trim().split(/\s+/)[0];
   panel.querySelector(".form-success__title").textContent =
-    "Vielen Dank" + (firstName ? ", " + firstName : "") + "!";
+    gbT("Vielen Dank", "Thank you") + (firstName ? ", " + firstName : "") + "!";
 
   form.insertAdjacentElement("afterend", panel);
   panel.focus({ preventScroll: true });
@@ -507,8 +519,12 @@ function showQuoteError(form, message) {
     alert.textContent = message;
   } else {
     alert.innerHTML =
-      "Ihre Anfrage konnte leider nicht gesendet werden. Bitte rufen Sie uns an unter " +
-      '<a href="' + QUOTE.phoneHref + '">' + QUOTE.phoneText + "</a> oder schreiben Sie an " +
+      gbT(
+        "Ihre Anfrage konnte leider nicht gesendet werden. Bitte rufen Sie uns an unter ",
+        "Sorry, your enquiry could not be sent. Please call us on "
+      ) +
+      '<a href="' + QUOTE.phoneHref + '">' + QUOTE.phoneText + "</a>" +
+      gbT(" oder schreiben Sie an ", " or email ") +
       '<a href="mailto:' + QUOTE.email + '">' + QUOTE.email + "</a>.";
   }
   var btn = form.querySelector(".submit-btn");

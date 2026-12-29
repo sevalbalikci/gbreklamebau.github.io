@@ -132,6 +132,7 @@ function sanitize(raw) {
     formId: /^[A-Za-z0-9:_\-]+$/.test(formId) ? formId : "unbekannt",
     fillMs: Number.isFinite(fill) ? fill : null,
     honeypot: clean(raw._gotcha, 200),
+    lang: raw.lang === "en" ? "en" : "de",
   };
 }
 
@@ -159,18 +160,35 @@ function isSpam(lead) {
   return false;
 }
 
+// Messages shown to the visitor, in the language of the page they used
+const MESSAGES = {
+  de: {
+    name: "Bitte geben Sie Ihren Namen an.",
+    email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+    phone: "Bitte prüfen Sie Ihre Telefonnummer.",
+    message: "Bitte beschreiben Sie kurz Ihr Anliegen.",
+  },
+  en: {
+    name: "Please enter your name.",
+    email: "Please enter a valid email address.",
+    phone: "Please check your phone number.",
+    message: "Please briefly describe what you need.",
+  },
+};
+
 function validate(lead) {
-  if (lead.name.length < 2) return "Bitte geben Sie Ihren Namen an.";
+  const m = MESSAGES[lead.lang] || MESSAGES.de;
+  if (lead.name.length < 2) return m.name;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) {
-    return "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+    return m.email;
   }
   if (lead.phone) {
     const digits = lead.phone.replace(/\D/g, "").length;
     if (digits < 6 || digits > 15 || /[^\d\s+()\/.\-]/.test(lead.phone)) {
-      return "Bitte prüfen Sie Ihre Telefonnummer.";
+      return m.phone;
     }
   }
-  if (lead.message.length < 5) return "Bitte beschreiben Sie kurz Ihr Anliegen.";
+  if (lead.message.length < 5) return m.message;
   return null;
 }
 
@@ -195,6 +213,7 @@ function rows(lead) {
     ["Telefon", lead.phone || "–"],
     ["Interesse", lead.service],
     ["Nachricht", lead.message],
+    ["Sprache", lead.lang === "en" ? "Englisch (englische Website)" : "Deutsch"],
     ["Formular", lead.formId],
     ["Seite", "https://gbreklamebau.com" + lead.page],
     ["Eingegangen", lead.received],
