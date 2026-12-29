@@ -1,3 +1,26 @@
+/* Self-hosted fonts (latin subset), see assets/fonts/OFL-Instrument.txt */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
 /* ================================================
    G & B REKLAMEBAU
    Quiet, editorial system: warm paper, deep ink,
@@ -17,7 +40,7 @@
 
   --text: #1b232d;
   --muted: #5a626d;
-  --faint: #8b929b;
+  --faint: #68707a; /* ≥4.5:1 on paper and white (WCAG AA) */
   --on-ink: #f3f0ea;
   --on-ink-muted: rgba(243, 240, 234, 0.62);
 
@@ -856,17 +879,36 @@ img {
   gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 
+/* Exactly four cards: 2 x 2 instead of 3 + 1 orphan */
+@media (min-width: 900px) {
+  .products-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .product-card {
   position: relative;
   display: flex;
   flex-direction: column;
   background: none;
-  opacity: 0;
-  transform: translateY(16px);
 }
 
-.product-card.animate {
-  animation: fadeInUp 0.8s var(--ease) forwards;
+/* Fade-in on scroll: only hidden when JS runs (html.js) and motion is allowed,
+   so cards are never invisible for crawlers, no-JS visitors or reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js .product-card:not(.animate) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .js .gallery-item:not(.animate) {
+    opacity: 0;
+  }
+  .js .product-card.animate {
+    animation: fadeInUp 0.8s var(--ease) both;
+  }
+  .js .gallery-item.animate {
+    animation: fadeIn 1s var(--ease) both;
+  }
 }
 
 .product-card:nth-child(3n + 2) {
@@ -876,7 +918,8 @@ img {
   animation-delay: 0.16s;
 }
 
-.product-card > div:first-child {
+.product-card > div:first-child,
+.product-card__media {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
@@ -966,11 +1009,7 @@ img {
   aspect-ratio: 4 / 3;
   cursor: zoom-in;
   background: var(--paper-2);
-  opacity: 0;
-}
-
-.gallery-item.animate {
-  animation: fadeIn 1s var(--ease) forwards;
+  display: block;
 }
 
 .gallery-item img {
@@ -999,7 +1038,8 @@ img {
   opacity: 1;
 }
 
-.gallery-overlay h4 {
+.gallery-overlay h4,
+.gallery-overlay .gallery-label {
   margin: 0;
   color: var(--on-ink);
   font-size: 0.8125rem;
@@ -1136,7 +1176,8 @@ img {
   margin-bottom: 0.4rem;
 }
 
-.process-step h4 {
+.process-step h4,
+.process-step .process-sub {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -1556,7 +1597,8 @@ img {
   line-height: 1.7;
 }
 
-.footer-section h3 {
+.footer-section h3,
+.footer-section .footer-heading {
   font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1612,6 +1654,9 @@ img {
 
 .footer-bottom a {
   color: var(--on-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 0.2em;
 }
 
 .footer-bottom a:hover {
@@ -2867,8 +2912,8 @@ img {
     border-color: var(--red-dark);
   }
 
-  /* Keep the end of the page clear of the bar */
-  body {
+  /* Keep the end of the page clear of the bar (only where the bar exists) */
+  body:has(.sticky-cta) {
     padding-bottom: 4.5rem;
   }
 
@@ -2882,7 +2927,364 @@ img {
     bottom: calc(4.5rem + 0.75rem + env(safe-area-inset-bottom));
   }
 
-  body .cc-window.cc-bottom {
+  .consent-banner {
     bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
+}
+
+/* ================================================
+   SEO / CONVERSION ADDITIONS (2026-12)
+   ================================================ */
+
+/* Skip link: first focusable element, visible on keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subpage hero: the photo is a real <img> (responsive, high priority) */
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-section:not(.home-hero)::before {
+  z-index: 1;
+}
+.hero-section:not(.home-hero) .section-container {
+  z-index: 2;
+}
+.page-hero .section-badge {
+  margin-bottom: 1rem;
+}
+.page-hero .hero-cta {
+  margin-top: 2rem;
+}
+
+/* Keyword line inside the homepage H1 */
+
+/* Breadcrumbs (also in the structured data) */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 0.35rem;
+  opacity: 0.6;
+}
+.breadcrumbs a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+
+/* Cards: the whole title is a link */
+.product-card__media {
+  display: block;
+}
+.product-content h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.product-content h3 a:hover {
+  color: var(--red);
+}
+
+/* Service pages */
+.service-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.service-intro__grid p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.service-intro__grid .section-lead {
+  font-family: inherit;
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: none;
+  margin: 1.25rem 0 1rem;
+}
+.service-intro__figure {
+  margin: 0;
+}
+.service-intro__figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+@media (max-width: 900px) {
+  .service-intro__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.text-item h3 a {
+  color: inherit;
+}
+.section-note {
+  margin-top: 2rem;
+  color: var(--muted);
+}
+.section-note a,
+.text-item p a,
+.faq-aside p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+/* Starting price (only rendered when content/site.mjs showPrices is true) */
+.price-hint {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.price-hint strong {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.price-hint span {
+  font-size: 0.8125rem;
+  color: var(--faint);
+}
+
+/* Related links (service pages, 404) and the box at the end of posts */
+.related-section {
+  padding: var(--section-y) var(--gutter);
+  background: var(--paper);
+}
+.related-section .section-container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.related-links {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.related-links li {
+  border-bottom: 1px solid var(--line);
+}
+.related-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  min-height: 48px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.related-links a:hover {
+  color: var(--red);
+}
+.related-links .fa {
+  font-size: 0.9rem;
+}
+.related-box {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.related-box h2 {
+  font-size: 0.75rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* FAQ: questions are headings, the button keeps the old look */
+.faq-heading {
+  margin: 0;
+  font: inherit;
+}
+.faq-category-title {
+  font-family: var(--sans);
+}
+
+/* CTA: the low-commitment alternative */
+.cta-alt {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--on-ink-muted);
+}
+.cta-alt a {
+  color: var(--on-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Form: fine print and inline field errors */
+.form-fineprint {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.form-fineprint a {
+  color: inherit;
+  text-decoration: underline;
+}
+.field-error {
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--red-dark);
+}
+.contact-form [aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+/* Google Maps placeholder: nothing loads from Google before the click */
+.map-consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: clamp(260px, 35vw, 380px);
+  padding: 2rem var(--gutter);
+  text-align: center;
+  line-height: 1.6;
+  color: var(--text);
+}
+.map-consent p {
+  margin: 0;
+  max-width: 34rem;
+}
+.map-consent a {
+  color: var(--ink);
+}
+
+/* Text-style button (cookie settings link, banner) */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Consent banner (only shown when a GTM ID is configured) */
+.consent-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1020;
+  max-width: 560px;
+  padding: 1.25rem 1.5rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.consent-banner[hidden] {
+  display: none;
+}
+.consent-banner p {
+  margin: 0 0 0.75rem;
+}
+.consent-banner a {
+  color: var(--on-ink);
+  text-decoration: underline;
+}
+.consent-banner__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.consent-banner__options[hidden] {
+  display: none;
+}
+.consent-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.consent-banner .btn {
+  min-height: 44px;
+}
+
+/* Gallery lightbox (assets/js/modern-components.js) */
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+}
+.gallery-modal .modal-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
+}
+.gallery-modal img {
+  display: block;
+  max-width: 92vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+.modal-close {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
 }

@@ -1,0 +1,14 @@
+# Not part of the public website (Vercel serves the repo root as is)
+image-originals/
+content/
+partials/
+scripts/
+docs/
+prompts/
+worker/
+README.md
+CREDITS.txt
+package.json
+_config.yml
+.claude/
+.DS_Store

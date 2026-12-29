@@ -1,0 +1,13 @@
+{
+  "name": "gbreklamebau-website",
+  "private": true,
+  "description": "Static website for G & B Reklamebau, built with scripts/build.mjs (no dependencies).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "images": "python3 scripts/images.py && node scripts/build.mjs",
+    "serve": "npx --yes serve@14 . -l 8000"
+  },
+  "engines": { "node": ">=18" }
+}

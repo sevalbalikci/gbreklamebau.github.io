@@ -1,15 +1,21 @@
-**Open the website**
+# G & B Reklamebau website
 
-- Simply open `index.html` in your web browser
-- Or use a local server:
+Static site for https://gbreklamebau.com, hosted on Vercel. Plain HTML/CSS/JS,
+generated in place by a zero-dependency Node script.
 
-  ```bash
-  # Python 3
-  python3 -m http.server 8000
-  ```
+```bash
+npm run build    # update pages, sitemap.xml, robots.txt, llms.txt
+npm run check    # verify only (exit 1 on problems)
+npm run images   # convert image-originals/ to WebP (Python 3 + Pillow), then build
+npm run serve    # preview on http://localhost:8000
+```
 
-- Navigate to `http://localhost:8000`
+Edit content in `content/`, shared markup in `partials/`, then run the build
+and commit the generated HTML. Details:
 
-## 📄 License
+- `docs/SEO.md`: structure, checks, structured data, switches, redirects
+- `docs/CONTENT-TEMPLATES.md`: adding posts, service pages and images
+- `docs/TRACKING.md`: GTM, consent, dataLayer events, GA4/Ads setup
+- `worker/`: Cloudflare Worker for the quote form (`/api/quote`)
 
-See the [LICENSE](LICENSE) file for details.
+Folders not deployed are listed in `.vercelignore`.

@@ -33,6 +33,7 @@ const SERVICES = {
   leuchtkasten: "Leuchtkasten",
   schilder: "Schilder",
   folie: "Fenster- & Objektbeklebung",
+  gelaender: "Geländer",
   metalltechnik: "Metalltechnik",
   beratung: "Allgemeine Beratung",
   sonstiges: "Sonstiges",

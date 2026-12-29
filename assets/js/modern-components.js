@@ -1,203 +1,231 @@
-// Modern Component Loader and Interactions
+// Page interactions for gbreklamebau.com. No dependencies.
+// Header, footer and form are real HTML (written by scripts/build.mjs), so
+// nothing here is needed to read the content; it only adds behaviour.
 // G & B Reklamebau 2026
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Load Header Component
-  loadComponent(
-    "components/modern-header.html",
-    "header-placeholder",
-    function () {
-      initMobileMenu();
-      initScrollHeader();
-      setActiveNavLink();
-      // Seasonal snow toggle (snow.js renders nothing outside Dec 1 to Jan 6)
-      if (window.gbSnow) {
-        window.gbSnow.mountToggle(document.getElementById("headerControls"));
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  ready(function () {
+    initMobileMenu();
+    initScrollHeader();
+    initScrollToTop();
+    initFaq();
+    initSlideshow();
+    initLightbox();
+    initReveal();
+    initCounters();
+    // Seasonal snow toggle (snow.js renders nothing outside Dec 1 to Jan 6)
+    if (window.gbSnow) window.gbSnow.mountToggle(document.getElementById("headerControls"));
+  });
+
+  /* ---------------- header ---------------- */
+
+  function initMobileMenu() {
+    var toggle = document.getElementById("mobileMenuToggle");
+    var menu = document.getElementById("navMenu");
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("active", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      var icon = toggle.querySelector(".fa");
+      if (icon) {
+        icon.classList.toggle("fa-bars", !open);
+        icon.classList.toggle("fa-times", open);
       }
-    },
-  );
-
-  // Load Footer Component
-  loadComponent(
-    "components/modern-footer.html",
-    "footer-placeholder",
-    function () {
-      initScrollToTop();
-    },
-  );
-
-  // Load CTA Section Component
-  loadComponent("components/cta-section.html", "cta-placeholder");
-});
-
-// Component Loader Function
-function loadComponent(url, elementId, callback) {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-
-  fetch(url)
-    .then((response) => {
-      // Pages in subfolders (blog/) load components themselves; a relative
-      // path that misses must not paste the server's 404 page into the slot.
-      if (!response.ok) throw new Error(url + " " + response.status);
-      return response.text();
-    })
-    .then((data) => {
-      element.innerHTML = data;
-      if (callback) callback();
-    })
-    .catch((error) => console.error("Error loading component:", error));
-}
-
-// Mobile Menu Toggle
-function initMobileMenu() {
-  const toggle = document.getElementById("mobileMenuToggle");
-  const menu = document.getElementById("navMenu");
-
-  if (!toggle || !menu) return;
-
-  toggle.addEventListener("click", function () {
-    menu.classList.toggle("active");
-    const icon = this.querySelector("i");
-    if (menu.classList.contains("active")) {
-      icon.classList.remove("fa-bars");
-      icon.classList.add("fa-times");
-    } else {
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
     }
-  });
 
-  // Close menu when clicking on a link
-  const navLinks = menu.querySelectorAll("a");
-  navLinks.forEach((link) => {
-    link.addEventListener("click", function () {
-      menu.classList.remove("active");
-      const icon = toggle.querySelector("i");
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
+    toggle.addEventListener("click", function () {
+      setOpen(!menu.classList.contains("active"));
     });
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener("click", function (event) {
-    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-      menu.classList.remove("active");
-      const icon = toggle.querySelector("i");
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
-    }
-  });
-}
-
-// Scroll Header Effect
-function initScrollHeader() {
-  const header = document.getElementById("mainHeader");
-  if (!header) return;
-
-  let lastScroll = 0;
-
-  window.addEventListener("scroll", function () {
-    const currentScroll = window.pageYOffset;
-
-    if (currentScroll > 100) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-
-    lastScroll = currentScroll;
-  });
-}
-
-// Set Active Navigation Link
-function setActiveNavLink() {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  navLinks.forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href === currentPage || (currentPage === "" && href === "index.html")) {
-      link.classList.add("active");
-    }
-  });
-}
-
-// Scroll to Top Button
-function initScrollToTop() {
-  const scrollBtn = document.getElementById("scrollToTop");
-  if (!scrollBtn) return;
-
-  window.addEventListener("scroll", function () {
-    if (window.pageYOffset > 300) {
-      scrollBtn.classList.add("visible");
-    } else {
-      scrollBtn.classList.remove("visible");
-    }
-  });
-
-  scrollBtn.addEventListener("click", function () {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
     });
-  });
-}
+    document.addEventListener("click", function (e) {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("active")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
 
-// Smooth Scroll for Anchor Links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    const href = this.getAttribute("href");
-    if (href === "#") return;
+  function initScrollHeader() {
+    var header = document.getElementById("mainHeader");
+    if (!header) return;
+    var onScroll = function () {
+      header.classList.toggle("scrolled", window.pageYOffset > 100);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
-    e.preventDefault();
-    const target = document.querySelector(href);
+  function initScrollToTop() {
+    var btn = document.getElementById("scrollToTop");
+    if (!btn) return;
+    window.addEventListener(
+      "scroll",
+      function () {
+        btn.classList.toggle("visible", window.pageYOffset > 300);
+      },
+      { passive: true },
+    );
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 
-    if (target) {
-      const headerOffset = 100;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition =
-        elementPosition + window.pageYOffset - headerOffset;
+  /* ---------------- FAQ accordion ---------------- */
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
+  function initFaq() {
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".faq-question");
+      if (!btn) return;
+      var answer = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!answer) return;
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      // one open answer per list
+      var list = btn.closest(".faq-list") || document;
+      list.querySelectorAll('.faq-question[aria-expanded="true"]').forEach(function (other) {
+        if (other === btn) return;
+        other.setAttribute("aria-expanded", "false");
+        var a = document.getElementById(other.getAttribute("aria-controls"));
+        if (a) a.classList.remove("open");
       });
+      btn.setAttribute("aria-expanded", String(open));
+      answer.classList.toggle("open", open);
+    });
+  }
+
+  /* ---------------- homepage slideshow ---------------- */
+
+  function initSlideshow() {
+    var images = document.querySelectorAll(".image-slideshow .slideshow-image");
+    if (images.length < 2 || reduceMotion) return;
+    var current = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      images[current].classList.remove("active");
+      current = (current + 1) % images.length;
+      images[current].classList.add("active");
+    }, 3500);
+  }
+
+  /* ---------------- gallery lightbox ---------------- */
+
+  function initLightbox() {
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("a[data-lightbox]");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var thumb = link.querySelector("img");
+      var opener = document.activeElement;
+
+      var modal = document.createElement("div");
+      modal.className = "gallery-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", thumb ? thumb.alt : "Bild");
+      modal.innerHTML =
+        '<div class="modal-content"><button type="button" class="modal-close" aria-label="Schließen">&times;</button><img alt="" /></div>';
+      var big = modal.querySelector("img");
+      big.src = link.getAttribute("href");
+      big.alt = thumb ? thumb.alt : "";
+      document.body.appendChild(modal);
+      document.body.style.overflow = "hidden";
+      var close = modal.querySelector(".modal-close");
+      close.focus();
+
+      function dismiss() {
+        modal.remove();
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", onKey);
+        if (opener) opener.focus();
+      }
+      function onKey(ev) {
+        if (ev.key === "Escape") dismiss();
+      }
+      close.addEventListener("click", dismiss);
+      modal.addEventListener("click", function (ev) {
+        if (ev.target === modal) dismiss();
+      });
+      document.addEventListener("keydown", onKey);
+    });
+  }
+
+  /* ---------------- reveal on scroll ---------------- */
+
+  // Cards are only hidden by CSS when JS runs and motion is allowed
+  // (html.js, see modern-style.css), so content never depends on this.
+  function initReveal() {
+    var items = document.querySelectorAll(".product-card, .gallery-item");
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      items.forEach(function (el) {
+        el.classList.add("animate");
+      });
+      return;
     }
-  });
-});
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  }
 
-// Intersection Observer for Animations
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -50px 0px",
-};
+  /* ---------------- counters ---------------- */
 
-const observer = new IntersectionObserver(function (entries) {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("animate");
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-    }
-  });
-}, observerOptions);
-
-// Observe elements with animation classes
-document.addEventListener("DOMContentLoaded", function () {
-  const animatedElements = document.querySelectorAll(
-    ".product-card, .feature-item, .timeline-content, .gallery-item, .stat-item",
-  );
-  animatedElements.forEach((el) => {
-    observer.observe(el);
-  });
-});
+  function initCounters() {
+    var counters = document.querySelectorAll(".stat-number[data-target]");
+    if (!counters.length || reduceMotion || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var el = entry.target;
+          var target = parseInt(el.getAttribute("data-target"), 10);
+          var start = performance.now();
+          (function tick(now) {
+            var p = Math.min(1, (now - start) / 1600);
+            el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))) + "+";
+            if (p < 1) requestAnimationFrame(tick);
+          })(start);
+        });
+      },
+      { threshold: 0.5 },
+    );
+    counters.forEach(function (c) {
+      io.observe(c);
+    });
+  }
+})();
 
 // ------------------------------------------------------------------
 // Quote form: one shared handler for every .contact-form on the site.
 // Sends JSON to the site's own endpoint (Cloudflare Worker, see worker/quote.js)
 // and falls back to the form's Formspree action if that endpoint is missing,
 // unreachable, too slow or failing (anything except 200 and 400).
+// Errors are shown inline next to the field, never as pop-ups.
 // ------------------------------------------------------------------
 var QUOTE = {
   timeoutMs: 15000,
@@ -206,6 +234,12 @@ var QUOTE = {
   phoneText: "+43 664 22 42 907",
   email: "office@gbreklamebau.com",
   fields: ["name", "company", "email", "phone", "interest", "message", "_gotcha"],
+  messages: {
+    name: "Bitte geben Sie Ihren Namen an.",
+    email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+    phone: "Bitte prüfen Sie Ihre Telefonnummer.",
+    message: "Bitte beschreiben Sie kurz Ihr Anliegen.",
+  },
 };
 
 document.addEventListener("submit", function (e) {
@@ -213,24 +247,64 @@ document.addEventListener("submit", function (e) {
   if (!form) return;
   e.preventDefault();
   if (form.dataset.sending === "true") return;
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
+  if (!validateQuote(form)) return;
   submitQuote(form);
 });
+
+// Clear a field's error as soon as it is corrected
+document.addEventListener("input", function (e) {
+  var field = e.target;
+  if (!field.closest || !field.closest(".contact-form")) return;
+  if (field.getAttribute("aria-invalid") === "true" && field.checkValidity()) clearFieldError(field);
+});
+
+function validateQuote(form) {
+  var firstInvalid = null;
+  form.querySelectorAll("input, textarea, select").forEach(function (field) {
+    if (field.name === "_gotcha" || !field.willValidate) return;
+    if (field.checkValidity()) {
+      clearFieldError(field);
+    } else {
+      showFieldError(field, QUOTE.messages[field.name] || field.validationMessage);
+      if (!firstInvalid) firstInvalid = field;
+    }
+  });
+  if (firstInvalid) firstInvalid.focus();
+  return !firstInvalid;
+}
+
+function showFieldError(field, message) {
+  var id = field.id + "-error";
+  var el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("p");
+    el.className = "field-error";
+    el.id = id;
+    field.insertAdjacentElement("afterend", el);
+  }
+  el.textContent = message;
+  field.setAttribute("aria-invalid", "true");
+  field.setAttribute("aria-describedby", id);
+}
+
+function clearFieldError(field) {
+  var el = document.getElementById(field.id + "-error");
+  if (el) el.remove();
+  field.removeAttribute("aria-invalid");
+  field.removeAttribute("aria-describedby");
+}
 
 function submitQuote(form) {
   var btn = form.querySelector(".submit-btn");
   var btnHtml = btn ? btn.innerHTML : "";
   var data = new FormData(form);
-  var container = form.closest("[id]:not(form)");
+  var container = form.closest("[data-track-location]");
 
   var payload = {};
   QUOTE.fields.forEach(function (name) {
     payload[name] = String(data.get(name) || "");
   });
-  payload.form_id = form.id + (container ? ":" + container.id : "");
+  payload.form_id = form.id + (container ? ":" + container.getAttribute("data-track-location") : "");
   payload.page = window.location.pathname;
   payload.fill_ms = Math.round(performance.now());
 
@@ -238,7 +312,7 @@ function submitQuote(form) {
   form.dataset.sending = "true";
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Wird gesendet...';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Wird gesendet …';
   }
 
   function done() {
@@ -318,12 +392,15 @@ function clearQuoteMessages(form) {
 }
 
 function showQuoteSuccess(form, payload, result) {
+  // Counted only for real, delivered leads (never for filtered spam)
   if (!result.filtered) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "generate_lead",
       form_id: payload.form_id,
-      form_location: payload.page,
+      form_location: payload.form_id.split(":")[1] || "page",
+      page_path: payload.page,
+      page_language: document.documentElement.lang || "de",
       lead_service: payload.interest || "nicht_angegeben",
       lead_channel: result.channel,
     });
@@ -340,7 +417,7 @@ function showQuoteSuccess(form, payload, result) {
     '<p class="eyebrow">Anfrage erhalten</p>' +
     '<h3 class="form-success__title"></h3>' +
     "<p>Wir melden uns so bald wie möglich bei Ihnen. Wenn es eilt, rufen Sie uns an: " +
-    '<a href="' + QUOTE.phoneHref + '" data-track="call">' + QUOTE.phoneText + "</a></p>";
+    '<a href="' + QUOTE.phoneHref + '">' + QUOTE.phoneText + "</a></p>";
   var firstName = payload.name.trim().split(/\s+/)[0];
   panel.querySelector(".form-success__title").textContent =
     "Vielen Dank" + (firstName ? ", " + firstName : "") + "!";
@@ -365,165 +442,3 @@ function showQuoteError(form, message) {
   var btn = form.querySelector(".submit-btn");
   btn ? btn.insertAdjacentElement("afterend", alert) : form.appendChild(alert);
 }
-
-// Counter Animation
-function animateCounter(element, target, duration = 2000) {
-  let start = 0;
-  const increment = target / (duration / 16);
-
-  const timer = setInterval(() => {
-    start += increment;
-    if (start >= target) {
-      element.textContent = target + "+";
-      clearInterval(timer);
-    } else {
-      element.textContent = Math.floor(start) + "+";
-    }
-  }, 16);
-}
-
-// Initialize counters when they come into view
-const counterObserver = new IntersectionObserver(
-  function (entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !entry.target.classList.contains("counted")) {
-        const target = parseInt(entry.target.getAttribute("data-target"));
-        animateCounter(entry.target, target);
-        entry.target.classList.add("counted");
-      }
-    });
-  },
-  { threshold: 0.5 },
-);
-
-document.querySelectorAll(".stat-number").forEach((counter) => {
-  counterObserver.observe(counter);
-});
-
-// Image Lazy Loading Enhancement
-if ("loading" in HTMLImageElement.prototype) {
-  const images = document.querySelectorAll('img[loading="lazy"]');
-  images.forEach((img) => {
-    img.src = img.dataset.src || img.src;
-  });
-} else {
-  // Fallback for browsers that don't support lazy loading
-  const script = document.createElement("script");
-  script.src =
-    "https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js";
-  document.body.appendChild(script);
-}
-
-// Add parallax effect to hero images
-window.addEventListener("scroll", function () {
-  const scrolled = window.pageYOffset;
-  // Move the grid items, not the images: a photo wrapped in .hero-photo then
-  // takes its seasonal snow pile along. `translate` (not `transform`) leaves
-  // the hover lift working.
-  const parallaxElements = document.querySelectorAll(".hero-image-grid > *");
-
-  parallaxElements.forEach((element, index) => {
-    const speed = 0.5 + index * 0.1;
-    element.style.translate = `0 ${scrolled * speed * 0.1}px`;
-  });
-});
-
-// Gallery Modal Functionality
-function initGalleryModal() {
-  const galleryItems = document.querySelectorAll(".gallery-item");
-
-  galleryItems.forEach((item) => {
-    item.addEventListener("click", function () {
-      const img = this.querySelector("img");
-      if (!img) return;
-
-      // Create modal
-      const modal = document.createElement("div");
-      modal.className = "gallery-modal";
-      modal.innerHTML = `
-                <div class="modal-content">
-                    <span class="modal-close">&times;</span>
-                    <img src="${img.src}" alt="${img.alt}">
-                </div>
-            `;
-
-      document.body.appendChild(modal);
-      document.body.style.overflow = "hidden";
-
-      // Close modal
-      const closeBtn = modal.querySelector(".modal-close");
-      closeBtn.addEventListener("click", () => {
-        modal.remove();
-        document.body.style.overflow = "auto";
-      });
-
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-          modal.remove();
-          document.body.style.overflow = "auto";
-        }
-      });
-    });
-  });
-}
-
-// Initialize gallery on page load
-window.addEventListener("load", initGalleryModal);
-
-// Add CSS for gallery modal
-const modalStyles = document.createElement("style");
-modalStyles.textContent = `
-    .gallery-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.95);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        animation: fadeIn 0.3s ease;
-    }
-    
-    .gallery-modal .modal-content {
-        position: relative;
-        max-width: 90%;
-        max-height: 90%;
-        animation: scaleIn 0.3s ease;
-    }
-    
-    .gallery-modal img {
-        max-width: 100%;
-        max-height: 90vh;
-        object-fit: contain;
-        border-radius: 10px;
-    }
-    
-    .modal-close {
-        position: absolute;
-        top: -40px;
-        right: 0;
-        color: white;
-        font-size: 40px;
-        font-weight: bold;
-        cursor: pointer;
-        transition: transform 0.3s ease;
-    }
-    
-    .modal-close:hover {
-        transform: scale(1.2);
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-    
-    @keyframes scaleIn {
-        from { transform: scale(0.8); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-    }
-`;
-document.head.appendChild(modalStyles);

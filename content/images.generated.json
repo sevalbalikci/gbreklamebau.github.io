@@ -1,0 +1,966 @@
+{
+ "3d-buchstaben-ak-creativ-malerbetrieb": {
+  "alt": "3D-Einzelbuchstaben „AK Creativ-Malerbetrieb“ an einer grauen Fassade",
+  "height": 900,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "apotheken-a-leuchtbuchstaben-st-josef": {
+  "alt": "Rotes Apotheken-A und Leuchtbuchstaben „St. Josef Apotheke“ an einer Glasfassade",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "apotheken-a-leuchtreklame-st-josef-nacht": {
+  "alt": "Leuchtendes Apotheken-A und Schriftzug der St. Josef Apotheke bei Nacht",
+  "height": 903,
+  "og": false,
+  "width": 1440,
+  "widths": [
+   640,
+   960,
+   1440
+  ]
+ },
+ "aussenstiege-gelaender-wohnhaus": {
+  "alt": "Außenstiege mit Glasgeländer an einem Wohnhaus",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "aussenstiege-stahl-ueberdachung": {
+  "alt": "Außenstiege aus Stahl mit Geländer und Überdachung an einem Wohnhaus",
+  "height": 1119,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "balkongelaender-anthrazit-wohnhaus": {
+  "alt": "Balkongeländer mit dunklen Glasfüllungen an einem Wohnhaus",
+  "height": 760,
+  "og": false,
+  "width": 996,
+  "widths": [
+   640,
+   960,
+   996
+  ]
+ },
+ "balkongelaender-glas-edelstahl": {
+  "alt": "Balkongeländer aus Glas mit Edelstahlpfosten über einer Terrasse",
+  "height": 1045,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "balkongelaender-glas-wohnhaus": {
+  "alt": "Balkongeländer aus Glas an einem modernen Wohnhaus",
+  "height": 1137,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "deckengitter-metall-gastronomie": {
+  "alt": "Metall-Deckengitter mit Pendelleuchten in einem Restaurant",
+  "height": 1135,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "einzelbuchstaben-asm-auto-service-tag": {
+  "alt": "Einzelbuchstaben „ASM Auto Service Mariatrost“ über einer Werkstatteinfahrt bei Tag",
+  "height": 850,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "einzelbuchstaben-blue-box-fassade": {
+  "alt": "LED-Einzelbuchstaben „Blue Box“ über einem Restaurant",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "einzelbuchstaben-derman-supermarkt": {
+  "alt": "Rote Einzelbuchstaben „Derman Supermarkt“ über einem rot eingefassten Eingang",
+  "height": 970,
+  "og": false,
+  "width": 1292,
+  "widths": [
+   640,
+   960,
+   1292
+  ]
+ },
+ "einzelbuchstaben-extensions-toupets": {
+  "alt": "Metallische Einzelbuchstaben „Extensions & Toupets“ über einem Geschäftsportal",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "einzelbuchstaben-gabbiani-altstadt": {
+  "alt": "Geschäftsportal „Gabbiani“ mit Einzelbuchstaben in einer Altstadtgasse",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "einzelbuchstaben-gabbiani-geschaeft": {
+  "alt": "Einzelbuchstaben „Gabbiani“ über einem Modegeschäft in der Altstadt",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "einzelbuchstaben-gabbiani-portal": {
+  "alt": "Einzelbuchstaben „Gabbiani“ über einem Geschäftsportal mit zwei Schaufenstern",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "einzelbuchstaben-succi": {
+  "alt": "Einzelbuchstaben „Succi“ über einem Geschäft mit beklebtem Schaufenster",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "einzelbuchstaben-velo-food-market": {
+  "alt": "Grüne Einzelbuchstaben „velo food market“ über einem Geschäftslokal",
+  "height": 861,
+  "og": false,
+  "width": 1420,
+  "widths": [
+   640,
+   960,
+   1420
+  ]
+ },
+ "fassadenbeschriftung-curry-hawi": {
+  "alt": "Fassadenbeschriftung und Logo-Schild des Restaurants Curry Hawi an einer Altbaufassade",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "fassadenbeschriftung-derman-fleischmarkt": {
+  "alt": "Fassadenschilder und Fensterbeklebung von Derman Fleischmarkt und Supermarkt",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "fassadenschild-martinas-friseurstuebchen": {
+  "alt": "Fassadenschild „Martina's Friseurstübchen“ über einem Geschäftseingang bei Tag",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "fassadenschild-pizzeria-due-amici": {
+  "alt": "Schriftzug „Pizzeria Ristorante Due Amici“ über einem Hauseingang",
+  "height": 1080,
+  "og": false,
+  "width": 1440,
+  "widths": [
+   640,
+   960,
+   1440
+  ]
+ },
+ "fassadenschilder-ekono-hotel": {
+  "alt": "Fassadenschilder und Schriftzug am Eingang des Hotels Ekono",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "firmenschild-auto-rieger": {
+  "alt": "Firmenschild „Auto Rieger“ an einer grauen Gebäudefassade",
+  "height": 1024,
+  "og": true,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "firmenschild-vigo": {
+  "alt": "Schwarzes Firmenschild mit dem weißen Logo „Vigo“",
+  "height": 850,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "flaschenregal-stahl-bar": {
+  "alt": "Flaschenregal aus Stahl hinter einer Bar",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "gelaender-lochblech-anthrazit": {
+  "alt": "Anthrazitfarbenes Geländer mit Lochblechfüllung auf einer Terrasse",
+  "height": 943,
+  "og": false,
+  "width": 1080,
+  "widths": [
+   640,
+   960,
+   1080
+  ]
+ },
+ "glasdekor-folie-wc-beschriftung": {
+  "alt": "Milchglasfolie mit dem Schriftzug „hier geht's zum stillen Örtchen“",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "glasgelaender-edelstahl-eingang": {
+  "alt": "Glasgeländer mit Edelstahlhandlauf an einem Hauseingang",
+  "height": 1173,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "glasgelaender-milchglas": {
+  "alt": "Milchglas-Element mit Edelstahlrahmen neben einer Hauswand",
+  "height": 1267,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "hinterleuchtete-buchstaben-martinas-friseurstuebchen": {
+  "alt": "Hinterleuchtete Buchstaben „Martina's Friseurstübchen“ mit Lichthof bei Nacht",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "innenschild-pizzeria-mirano": {
+  "alt": "Beleuchtetes Logo-Schild „Mirano“ im Gastraum über dem Pizzaofen",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "led-neon-schriftzug-friddas-garden": {
+  "alt": "Pinker LED-Neon-Schriftzug „fridda's Garden“ an einer begrünten Wand",
+  "height": 900,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "led-neon-schriftzug-welcome-istanbul": {
+  "alt": "LED-Neon-Schriftzug „Welcome Istanbul“ in Rot und Gelb an einer Marmorwand",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-asm-auto-service-nacht": {
+  "alt": "Weiß leuchtende Einzelbuchstaben „ASM Auto Service Mariatrost“ bei Nacht",
+  "height": 850,
+  "og": true,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "leuchtbuchstaben-beyti-fassadenblende": {
+  "alt": "Schriftzug „Beyti“ auf einer Fassadenblende, von unten fotografiert",
+  "height": 1062,
+  "og": false,
+  "width": 1416,
+  "widths": [
+   640,
+   960,
+   1416
+  ]
+ },
+ "leuchtbuchstaben-beyti-restaurant": {
+  "alt": "Rote Einzelbuchstaben „Beyti“ auf einer geschwungenen Fassadenblende",
+  "height": 1062,
+  "og": true,
+  "width": 1416,
+  "widths": [
+   640,
+   960,
+   1416
+  ]
+ },
+ "leuchtbuchstaben-blue-box-pizza-kebap": {
+  "alt": "Blaue Einzelbuchstaben „Blue Box Pizza & Kebap Haus“ über dem Eingang",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-einrichtungsstudio-enderle": {
+  "alt": "Grün leuchtende Einzelbuchstaben „Einrichtungsstudio Enderle“ an einer Gewerbefassade",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-ekono-dach": {
+  "alt": "Große Einzelbuchstaben „Ekono“ auf einem Vordach",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "leuchtbuchstaben-griffen-kebaphaus-pizza": {
+  "alt": "Rote Leuchtbuchstaben „Griffen Kebaphaus Pizza“ an einer Hausfassade",
+  "height": 1062,
+  "og": false,
+  "width": 1416,
+  "widths": [
+   640,
+   960,
+   1416
+  ]
+ },
+ "leuchtbuchstaben-mammamia-eingang": {
+  "alt": "Leuchtbuchstaben „mammamia Gastromöbel“ über dem Eingang in der Dämmerung",
+  "height": 480,
+  "og": false,
+  "width": 360,
+  "widths": [
+   360
+  ]
+ },
+ "leuchtbuchstaben-mammamia-gastromoebel": {
+  "alt": "Leuchtbuchstaben „mammamia Gastromöbel“ an einer Eckfassade",
+  "height": 360,
+  "og": false,
+  "width": 480,
+  "widths": [
+   480
+  ]
+ },
+ "leuchtbuchstaben-pizzeria-mirano-nacht": {
+  "alt": "Beleuchtete Einzelbuchstaben der Pizzeria Mirano bei Nacht",
+  "height": 1200,
+  "og": true,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-pizzeria-mirano-tag": {
+  "alt": "Einzelbuchstaben „Pizzeria Mirano“ über einer Glasfront bei Tag",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-pizzeria-sinabel-dach": {
+  "alt": "Leuchtbuchstaben „Pizzeria Sinabel“ auf einem Hausdach bei Nacht",
+  "height": 746,
+  "og": false,
+  "width": 899,
+  "widths": [
+   640,
+   899
+  ]
+ },
+ "leuchtbuchstaben-putzengel-blau": {
+  "alt": "Blau leuchtende Buchstaben „Putzengel“ bei Nacht",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtbuchstaben-putzengel-nacht": {
+  "alt": "Leuchtbuchstaben „Putzengel“ in Blau an einer Fassade bei Nacht",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "leuchtbuchstaben-star-reisen-nacht": {
+  "alt": "Leuchtbuchstaben „Star Reisen-Mobile“ an einer Altbaufassade bei Nacht",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtkasten-asm-auto-service": {
+  "alt": "Beleuchteter Leuchtkasten mit der Leistungsübersicht von ASM Auto Service Mariatrost",
+  "height": 850,
+  "og": true,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "leuchtkasten-ekono-hotel-nacht": {
+  "alt": "Leuchtkästen am Eingang des Hotels Ekono in der Dämmerung",
+  "height": 1182,
+  "og": false,
+  "width": 665,
+  "widths": [
+   640,
+   665
+  ]
+ },
+ "leuchtkasten-go-west-herrenfriseur": {
+  "alt": "Beleuchteter Leuchtkasten „Go West Herrenfriseur“ über einem Geschäft bei Nacht",
+  "height": 850,
+  "og": true,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "leuchtkasten-s-oliver-fassade": {
+  "alt": "Großer Leuchtkasten mit dem s.Oliver-Logo an einer Gebäudefassade",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtreklame-pizzeria-mirano-fassade-nacht": {
+  "alt": "Leuchtreklame der Pizzeria Mirano an der Fassade bei Nacht",
+  "height": 908,
+  "og": true,
+  "width": 1152,
+  "widths": [
+   640,
+   960,
+   1152
+  ]
+ },
+ "leuchtschild-frozen-yogurt-acai-bowl": {
+  "alt": "Leuchtschild „Frozen Yogurt & Acai Bowl“ über einer Verkaufstheke",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtschild-martinas-friseurstuebchen-nacht": {
+  "alt": "Beleuchtetes Schild „Martina's Friseurstübchen“ bei Nacht",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "leuchtschrift-atombody-flachdach": {
+  "alt": "Leuchtschrift „Atombody“ auf einem Flachdach",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "leuchtschrift-caffe-theke": {
+  "alt": "Leuchtschrift „Caffe“ mit Logo über einer Kaffeetheke",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "leuchtschrift-friseurkunst-nina-roschitz-nacht": {
+  "alt": "Leuchtschrift „Friseurkunst by Nina Roschitz“ über einem Eingang bei Nacht",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "montage-einzelbuchstaben-werkstatt": {
+  "alt": "Mitarbeiter von G & B Reklamebau verschraubt einen Einzelbuchstaben in der Werkstatt",
+  "height": 1221,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "montage-stahlkonstruktion-dach": {
+  "alt": "Mitarbeiter von G & B montiert eine Stahlkonstruktion auf einem Flachdach",
+  "height": 1145,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "nasenschild-ekono-hotel": {
+  "alt": "Rotes Nasenschild „Ekono“ an einer Natursteinfassade",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "nasenschild-galliano-altbaufassade": {
+  "alt": "Nasenschild Galliano an einer Altbaufassade",
+  "height": 2048,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "nasenschild-galliano-ristorante": {
+  "alt": "Rundes Nasenschild „Galliano Ristorante Pizzeria“ an einem schmiedeeisernen Ausleger",
+  "height": 949,
+  "og": true,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "nasenschild-trenta-ecke": {
+  "alt": "Nasenschild „trenta“ an einer Hausecke über dem Gastgarten",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "nasenschild-trenta-restaurant": {
+  "alt": "Quadratisches Nasenschild „trenta“ an der Fassade eines Restaurants",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "portalbeschriftung-derman-grill-house": {
+  "alt": "Fassadenblende mit Einzelbuchstaben über dem Derman Grill House",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "raumteiler-stahlrahmen-restaurant": {
+  "alt": "Raumteiler aus Stahlrahmen in einem Restaurant mit Ziegelwand",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "schaufensterbeschriftung-fm": {
+  "alt": "Schaufensterbeschriftung mit dem Logo „f&m“ auf einer Glasfront",
+  "height": 774,
+  "og": true,
+  "width": 1036,
+  "widths": [
+   640,
+   960,
+   1036
+  ]
+ },
+ "schaufensterbeschriftung-fridda-maxx": {
+  "alt": "Schaufensterbeschriftung „fridda & maxx“ auf einer hohen Glasfront",
+  "height": 1113,
+  "og": false,
+  "width": 1335,
+  "widths": [
+   640,
+   960,
+   1335
+  ]
+ },
+ "schriftzug-friseurkunst-nina-roschitz-tag": {
+  "alt": "Schriftzug „Friseurkunst by Nina Roschitz“ über dem Eingang bei Tag",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "schriftzug-mad-maxx-kitchen": {
+  "alt": "Schriftzug „mad maxx Kitchen“ über einer offenen Gastronomieküche",
+  "height": 965,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "sichtschutz-metallrahmen": {
+  "alt": "Sichtschutzwand im Metallrahmen an einer Hausfassade",
+  "height": 934,
+  "og": false,
+  "width": 1500,
+  "widths": [
+   640,
+   960,
+   1500
+  ]
+ },
+ "stiegengelaender-glas-edelstahl": {
+  "alt": "Stiegengeländer aus Milchglas mit Edelstahlhandlauf in einem Stiegenhaus",
+  "height": 1101,
+  "og": true,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "trennwand-metallrahmen-innenraum": {
+  "alt": "Trennwand mit schwarzem Metallrahmen in einem Gastraum",
+  "height": 995,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "tuerschild-fridda-maxx-logo": {
+  "alt": "Quadratisches Türschild mit Logo auf einer Holztür",
+  "height": 747,
+  "og": false,
+  "width": 1013,
+  "widths": [
+   640,
+   960,
+   1013
+  ]
+ },
+ "tuerschild-fridda-maxx-private-rooms": {
+  "alt": "Schwarzes Türschild „fridda & maxx Private Rooms“ auf einer Holztür",
+  "height": 923,
+  "og": false,
+  "width": 1222,
+  "widths": [
+   640,
+   960,
+   1222
+  ]
+ },
+ "vordach-gelaender-supermarkt": {
+  "alt": "Vordach und Stahlgeländer am Eingang eines Supermarkts",
+  "height": 841,
+  "og": false,
+  "width": 1080,
+  "widths": [
+   640,
+   960,
+   1080
+  ]
+ },
+ "wandbeschriftung-derman-fleischmarkt": {
+  "alt": "Wandbeschriftung „Derman Fleischmarkt“ mit Tiersymbolen über der Fleischtheke",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "wandbeschriftung-muki-baeckerei": {
+  "alt": "Wandbeschriftung „Muki 2 Bäckerei & Konditorei“ über der Brottheke",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "wandschild-trenta-innenraum": {
+  "alt": "Wandschild „trenta“ an einer Betonwand im Gastraum",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "wandschild-trenta-restaurant": {
+  "alt": "Wandschild „trenta“ über einer Sitzbank im Restaurant",
+  "height": 768,
+  "og": false,
+  "width": 1024,
+  "widths": [
+   640,
+   960,
+   1024
+  ]
+ },
+ "weinregal-stahl-gastronomie": {
+  "alt": "Weinregal aus schwarzem Stahl über einer Sitzecke im Restaurant",
+  "height": 900,
+  "og": true,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "werbepylon-chili-cafe-burger-bar": {
+  "alt": "Werbepylon „Chili Café Burger Bar“ mit Wegweisern neben einer Straße",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "werbepylon-derman-grillhouse": {
+  "alt": "Beleuchtete Werbestele „Derman Grillhouse“ in einem Einkaufszentrum",
+  "height": 1278,
+  "og": false,
+  "width": 1536,
+  "widths": [
+   640,
+   960,
+   1536
+  ]
+ },
+ "werbepylon-gewerbepark": {
+  "alt": "Werbepylon mit den Firmenschildern mehrerer Betriebe vor einem Gewerbepark",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "werbetafel-fassade-bargeld": {
+  "alt": "Großformatige Werbetafel „Schnell. Einfach. Bargeld.“ an einer Hausfassade",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ },
+ "werbetafel-unterkonstruktion-metall": {
+  "alt": "Metall-Unterkonstruktion mit Tafeln für eine große Werbefläche auf einer Mauer",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "werbetafeln-pfandhaus-fassade": {
+  "alt": "Zwei großformatige Werbetafeln eines Pfandhauses an einer Hausfassade",
+  "height": 1024,
+  "og": false,
+  "width": 768,
+  "widths": [
+   640,
+   768
+  ]
+ }
+}
