@@ -87,6 +87,50 @@
    1600
   ]
  },
+ "burger-studio-fassadenschild-kapfenberg": {
+  "alt": "Quadratisches Fassadenschild von Burger Studio Austria an einer Glasfassade in Kapfenberg",
+  "height": 1600,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "burger-studio-glastuer-folie": {
+  "alt": "Glastüren mit Logo-Folierung von Burger Studio Austria im Stiegenhaus",
+  "height": 1600,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "burger-studio-hinweisschild": {
+  "alt": "Schwarzes Hinweisschild von Burger Studio Austria mit Pfeil und Aufschrift 2. Stock",
+  "height": 1600,
+  "og": false,
+  "width": 1200,
+  "widths": [
+   640,
+   960,
+   1200
+  ]
+ },
+ "burger-studio-werbetafel-kapfenberg": {
+  "alt": "Großformatige Werbetafel von Burger Studio Austria an einer Gebäudefassade in Kapfenberg",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
  "deckengitter-metall-gastronomie": {
   "alt": "Metall-Deckengitter mit Pendelleuchten in einem Restaurant",
   "height": 1135,
@@ -253,12 +297,13 @@
  },
  "firmenschild-auto-rieger": {
   "alt": "Firmenschild „Auto Rieger“ an einer grauen Gebäudefassade",
-  "height": 1024,
+  "height": 2000,
   "og": true,
-  "width": 768,
+  "width": 1500,
   "widths": [
    640,
-   768
+   960,
+   1500
   ]
  },
  "firmenschild-vigo": {
@@ -325,6 +370,72 @@
    640,
    960,
    1536
+  ]
+ },
+ "gruber-reisebuero-leuchtbuchstaben-nacht": {
+  "alt": "Leuchtbuchstaben Reisebüro in Blau über dem Eingang von Gruber Reisen bei Nacht",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "gruber-reisen-fassade-nacht": {
+  "alt": "Fassade von Gruber Reisen bei Nacht mit beleuchteten Schriftzügen Reisebüro und Gruber",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "gruber-reisen-fassadenbeschriftung-tag": {
+  "alt": "Fassadenbeschriftung von Gruber Reisen mit Einzelbuchstaben und weißen Buchstabenpaneelen über dem Schaufenster",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "gruber-reisen-leuchtbuchstaben-nacht": {
+  "alt": "Blau leuchtende Einzelbuchstaben von Gruber Reisen mit gelbem Schriftband bei Nacht",
+  "height": 1200,
+  "og": true,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "gruber-reisen-leuchtbuchstaben-tag": {
+  "alt": "Einzelbuchstaben Gruber mit Schriftband reisen statt verreisen und Buchstabenpaneele an der Fassade bei Tag",
+  "height": 1200,
+  "og": false,
+  "width": 1600,
+  "widths": [
+   640,
+   960,
+   1600
+  ]
+ },
+ "handyhouse-portalschild": {
+  "alt": "Portalschild von Handyhouse über dem Geschäftseingang an einer Altbaufassade",
+  "height": 2000,
+  "og": false,
+  "width": 1500,
+  "widths": [
+   640,
+   960,
+   1500
   ]
  },
  "hinterleuchtete-buchstaben-martinas-friseurstuebchen": {
@@ -654,7 +765,7 @@
  "montage-stahlkonstruktion-dach": {
   "alt": "Mitarbeiter von G & B montiert eine Stahlkonstruktion auf einem Flachdach",
   "height": 1145,
-  "og": false,
+  "og": true,
   "width": 1536,
   "widths": [
    640,
@@ -930,6 +1041,17 @@
   "widths": [
    640,
    768
+  ]
+ },
+ "werbepylon-gewerbepark-nacht": {
+  "alt": "Beleuchteter Werbepylon mit Mieterschildern in einem Gewerbepark bei Nacht",
+  "height": 2000,
+  "og": false,
+  "width": 1500,
+  "widths": [
+   640,
+   960,
+   1500
   ]
  },
  "werbetafel-fassade-bargeld": {

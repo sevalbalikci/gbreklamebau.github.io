@@ -9,6 +9,8 @@ export const site = {
   // http:// already 308-redirect here (Vercel + Cloudflare).
   url: "https://gbreklamebau.com",
   name: "G & B Reklamebau",
+  // Sole trader, not in the Firmenbuch (no "e.U."): per the owner's letterhead
+  legalName: "G & B Reklamebau",
   alternateName: "G&B Reklamebau",
   owner: "Göksal Balikci",
   ownerRole: "Inhaber, Werbe- und Metalltechniker",

@@ -186,7 +186,7 @@ const ID = {
 };
 
 function businessNode() {
-  const offers = [...servicePages, hubs.metalltechnik].map((p) => ({
+  const offers = [...servicePages, hubs.metalltechnik, hubs.dienstleistungen].filter(Boolean).map((p) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: p.navLabel || p.serviceType, url: abs(p.path) },
   }));
@@ -194,6 +194,7 @@ function businessNode() {
     "@type": "LocalBusiness",
     "@id": ID.business,
     name: site.name,
+    legalName: site.legalName !== site.name ? site.legalName : undefined,
     alternateName: site.alternateName,
     url: abs("/"),
     logo: { "@type": "ImageObject", url: site.url + site.logo, width: 512, height: 512 },
@@ -272,6 +273,7 @@ function graphFor(page) {
       provider: { "@id": ID.business },
       areaServed: site.areaServed,
     };
+    if (page.audience) service.audience = { "@type": "BusinessAudience", audienceType: page.audience };
     if (site.showPrices && page.price?.from) {
       service.offers = { "@type": "Offer", priceCurrency: "EUR", price: page.price.from, description: `ab € ${page.price.from} ${page.price.unit || ""}, ${page.price.note || ""}`.trim() };
     }
@@ -405,6 +407,8 @@ function head(page) {
 
 const partialVars = (page) => ({
   name: esc(site.name),
+  legalName: esc(site.legalName),
+  owner: esc(site.owner),
   phone: site.phone,
   phoneE164: site.phoneE164,
   email: site.email,
@@ -512,10 +516,15 @@ ${indent(img(slug, { sizes: sizes || "(min-width: 1100px) 400px, (min-width: 600
 // Every photo of a group, in content/images.json order. Metal photos are the
 // ones whose original lives in image-originals/metalltechnik/.
 const imageEntries = JSON.parse(read("content/images.json")).images;
-function groupImages(group) {
-  return imageEntries
+// first="a,b,c" puts those photos at the front (the ones a collapsed gallery
+// shows), the rest follow in images.json order.
+function groupImages(group, first = "") {
+  const all = imageEntries
     .filter((i) => i.src.startsWith("metalltechnik/") === (group === "metalltechnik"))
     .map((i) => i.slug);
+  const lead = first.split(",").map((x) => x.trim()).filter(Boolean);
+  for (const slug of lead) if (!all.includes(slug)) fail(`gallery first=: "${slug}" is not in group ${group}`);
+  return [...lead, ...all.filter((slug) => !lead.includes(slug))];
 }
 
 function serviceCards(group) {
@@ -758,7 +767,7 @@ function renderDirective(name, args, flags, page) {
     case "img":
       return img(flags[0], { sizes: args.sizes, class: args.class, alt: args.alt, priority: flags.includes("priority"), decorative: flags.includes("decorative") });
     case "gallery":
-      return gallery(args.images ? args.images.split(",").map((x) => x.trim()) : groupImages(args.group), {
+      return gallery(args.images ? args.images.split(",").map((x) => x.trim()) : groupImages(args.group, args.first), {
         labels: args.labels ? args.labels.split(",").map((x) => x.trim()) : [],
         sizes: args.sizes,
       });
@@ -896,13 +905,14 @@ function llms() {
 - Telefon: ${site.phone}, E-Mail: ${site.email}
 - Öffnungszeiten: ${site.hours.label}
 - Einsatzgebiet: Montage in Graz und der Steiermark, Lieferung in ganz Österreich
-- Inhaber: ${site.owner}, ${site.ownerRole}
+- Inhaber: ${site.owner} (${site.ownerRole.replace(/^Inhaber,\s*/, "")})
 
 ## Leistungen
 
 ${line(byPath["/werbetechnik"])}
 ${svc.join("\n")}
 ${line(byPath["/metalltechnik"])}
+${line(byPath["/dienstleistungen"])}
 
 ## Information
 

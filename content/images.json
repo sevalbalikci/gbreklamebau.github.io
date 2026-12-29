@@ -54,7 +54,7 @@
     { "slug": "werbepylon-chili-cafe-burger-bar", "src": "reklamebau/product51.jpeg", "alt": "Werbepylon „Chili Café Burger Bar“ mit Wegweisern neben einer Straße" },
     { "slug": "werbetafel-fassade-bargeld", "src": "reklamebau/product52.jpeg", "alt": "Großformatige Werbetafel „Schnell. Einfach. Bargeld.“ an einer Hausfassade" },
     { "slug": "leuchtbuchstaben-mammamia-gastromoebel", "src": "reklamebau/product53.jpeg", "alt": "Leuchtbuchstaben „mammamia Gastromöbel“ an einer Eckfassade" },
-    { "slug": "firmenschild-auto-rieger", "src": "reklamebau/product54.jpeg", "alt": "Firmenschild „Auto Rieger“ an einer grauen Gebäudefassade", "og": true },
+    { "slug": "firmenschild-auto-rieger", "src": "reklamebau/auto-rieger-firmenschild.jpeg", "alt": "Firmenschild „Auto Rieger“ an einer grauen Gebäudefassade", "og": true },
     { "slug": "wandschild-trenta-innenraum", "src": "reklamebau/product55.jpeg", "alt": "Wandschild „trenta“ an einer Betonwand im Gastraum" },
     { "slug": "werbetafeln-pfandhaus-fassade", "src": "reklamebau/product56.jpeg", "alt": "Zwei großformatige Werbetafeln eines Pfandhauses an einer Hausfassade" },
     { "slug": "fassadenschild-martinas-friseurstuebchen", "src": "reklamebau/product57.jpeg", "alt": "Fassadenschild „Martina's Friseurstübchen“ über einem Geschäftseingang bei Tag" },
@@ -82,7 +82,7 @@
     { "slug": "aussenstiege-gelaender-wohnhaus", "src": "metalltechnik/product5.jpg", "alt": "Außenstiege mit Glasgeländer an einem Wohnhaus" },
     { "slug": "glasgelaender-edelstahl-eingang", "src": "metalltechnik/product6.jpg", "alt": "Glasgeländer mit Edelstahlhandlauf an einem Hauseingang" },
     { "slug": "trennwand-metallrahmen-innenraum", "src": "metalltechnik/product7.jpg", "alt": "Trennwand mit schwarzem Metallrahmen in einem Gastraum" },
-    { "slug": "montage-stahlkonstruktion-dach", "src": "metalltechnik/product8.jpg", "alt": "Mitarbeiter von G & B montiert eine Stahlkonstruktion auf einem Flachdach" },
+    { "slug": "montage-stahlkonstruktion-dach", "src": "metalltechnik/product8.jpg", "alt": "Mitarbeiter von G & B montiert eine Stahlkonstruktion auf einem Flachdach", "og": true },
     { "slug": "vordach-gelaender-supermarkt", "src": "metalltechnik/product9.jpg", "alt": "Vordach und Stahlgeländer am Eingang eines Supermarkts" },
     { "slug": "stiegengelaender-glas-edelstahl", "src": "metalltechnik/product10.jpg", "alt": "Stiegengeländer aus Milchglas mit Edelstahlhandlauf in einem Stiegenhaus", "og": true },
     { "slug": "balkongelaender-glas-edelstahl", "src": "metalltechnik/product11.jpg", "alt": "Balkongeländer aus Glas mit Edelstahlpfosten über einer Terrasse" },
@@ -91,6 +91,17 @@
     { "slug": "aussenstiege-stahl-ueberdachung", "src": "metalltechnik/product14.jpg", "alt": "Außenstiege aus Stahl mit Geländer und Überdachung an einem Wohnhaus" },
     { "slug": "raumteiler-stahlrahmen-restaurant", "src": "metalltechnik/product16.jpg", "alt": "Raumteiler aus Stahlrahmen in einem Restaurant mit Ziegelwand" },
     { "slug": "balkongelaender-glas-wohnhaus", "src": "metalltechnik/product17.jpg", "alt": "Balkongeländer aus Glas an einem modernen Wohnhaus" },
-    { "slug": "balkongelaender-anthrazit-wohnhaus", "src": "metalltechnik/product18.jpg", "alt": "Balkongeländer mit dunklen Glasfüllungen an einem Wohnhaus" }
+    { "slug": "balkongelaender-anthrazit-wohnhaus", "src": "metalltechnik/product18.jpg", "alt": "Balkongeländer mit dunklen Glasfüllungen an einem Wohnhaus" },
+    { "slug": "gruber-reisen-leuchtbuchstaben-nacht", "src": "reklamebau/gruber-reisen-leuchtbuchstaben-nacht.jpeg", "alt": "Blau leuchtende Einzelbuchstaben von Gruber Reisen mit gelbem Schriftband bei Nacht", "og": true },
+    { "slug": "gruber-reisen-fassade-nacht", "src": "reklamebau/gruber-reisen-fassade-nacht.jpeg", "alt": "Fassade von Gruber Reisen bei Nacht mit beleuchteten Schriftzügen Reisebüro und Gruber" },
+    { "slug": "gruber-reisebuero-leuchtbuchstaben-nacht", "src": "reklamebau/gruber-reisebuero-leuchtbuchstaben-nacht.jpeg", "alt": "Leuchtbuchstaben Reisebüro in Blau über dem Eingang von Gruber Reisen bei Nacht" },
+    { "slug": "gruber-reisen-leuchtbuchstaben-tag", "src": "reklamebau/gruber-reisen-leuchtbuchstaben-tag.jpeg", "alt": "Einzelbuchstaben Gruber mit Schriftband reisen statt verreisen und Buchstabenpaneele an der Fassade bei Tag" },
+    { "slug": "gruber-reisen-fassadenbeschriftung-tag", "src": "reklamebau/gruber-reisen-fassadenbeschriftung-tag.jpeg", "alt": "Fassadenbeschriftung von Gruber Reisen mit Einzelbuchstaben und weißen Buchstabenpaneelen über dem Schaufenster" },
+    { "slug": "burger-studio-hinweisschild", "src": "reklamebau/burger-studio-hinweisschild.jpeg", "alt": "Schwarzes Hinweisschild von Burger Studio Austria mit Pfeil und Aufschrift 2. Stock" },
+    { "slug": "burger-studio-fassadenschild-kapfenberg", "src": "reklamebau/burger-studio-fassadenschild-kapfenberg.jpeg", "alt": "Quadratisches Fassadenschild von Burger Studio Austria an einer Glasfassade in Kapfenberg" },
+    { "slug": "burger-studio-werbetafel-kapfenberg", "src": "reklamebau/burger-studio-werbetafel-kapfenberg.jpeg", "alt": "Großformatige Werbetafel von Burger Studio Austria an einer Gebäudefassade in Kapfenberg" },
+    { "slug": "burger-studio-glastuer-folie", "src": "reklamebau/burger-studio-glastuer-folie.jpeg", "alt": "Glastüren mit Logo-Folierung von Burger Studio Austria im Stiegenhaus" },
+    { "slug": "handyhouse-portalschild", "src": "reklamebau/handyhouse-portalschild.jpeg", "alt": "Portalschild von Handyhouse über dem Geschäftseingang an einer Altbaufassade" },
+    { "slug": "werbepylon-gewerbepark-nacht", "src": "reklamebau/werbepylon-gewerbepark-nacht.jpeg", "alt": "Beleuchteter Werbepylon mit Mieterschildern in einem Gewerbepark bei Nacht" }
   ]
 }

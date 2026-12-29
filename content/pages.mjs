@@ -71,6 +71,26 @@ export const pages = [
     serviceType: "Metalltechnik und Schlosserarbeiten",
   },
   {
+    file: "dienstleistungen.html",
+    path: "/dienstleistungen",
+    schema: "hub",
+    group: "dienstleistungen",
+    updated: "2026-12-28",
+    navLabel: "Dienstleistungen",
+    title: "Subunternehmer & Auftragsfertigung Metall Graz | G & B",
+    description:
+      "Dienstleistungen für Handwerk, Metallbau und Industrie in Graz: Auftragsfertigung nach Vorgaben, Projektunterstützung und Einsätze als Subunternehmer.",
+    eyebrow: "Dienstleistungen für Handwerk, Gewerbe und Industrie",
+    h1: "Dienstleistungen für Betriebe: Subunternehmer und Auftragsfertigung aus Graz",
+    lede:
+      "G & B Reklamebau unterstützt Handwerks-, Metallbau- und Industriebetriebe in Graz und der Steiermark als Subunternehmer und mit Auftragsfertigung nach Ihren Vorgaben. Abgerechnet wird auf Stundenbasis oder nach Vereinbarung.",
+    heroImage: "werbetafel-unterkonstruktion-metall",
+    ogImage: "montage-stahlkonstruktion-dach",
+    faq: "dienstleistungen",
+    serviceType: "Subunternehmerleistungen und Auftragsfertigung in der Metall- und Werbetechnik",
+    audience: "Handwerks-, Schlosserei-, Metallbau-, Stahlbau-, Anlagenbau-, Maschinenbau-, Industrie- und Produktionsbetriebe",
+  },
+  {
     file: "kontakt.html",
     path: "/kontakt",
     schema: "contact",

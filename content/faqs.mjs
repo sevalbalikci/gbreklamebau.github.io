@@ -254,4 +254,30 @@ export const faqs = {
       a: "Ja. In Österreich legen die Bauordnungen und die OIB-Richtlinie 4 unter anderem Mindesthöhen und die Gestaltung von Füllungen fest, damit niemand durchfallen oder hochklettern kann. G & B Reklamebau plant Ihr Geländer so, dass es diese Vorgaben erfüllt.",
     },
   ],
+  dienstleistungen: [
+    {
+      q: "Arbeitet G & B Reklamebau als Subunternehmer?",
+      a: "Ja. Wir unterstützen Handwerks-, Schlosserei-, Metallbau-, Stahlbau-, Anlagenbau- und Maschinenbaubetriebe sowie Industrie- und Produktionsbetriebe als Subunternehmer, projektbezogen oder in einer längerfristigen Kooperation.",
+    },
+    {
+      q: "Fertigen Sie nach unseren Vorgaben?",
+      a: "Ja, Auftragsfertigung nach Kundenvorgaben gehört zu unseren Dienstleistungen. Schicken Sie uns Zeichnungen, Maße und Anforderungen, dann erhalten Sie ein unverbindliches Angebot.",
+    },
+    {
+      q: "Welche Metallarbeiten übernehmen Sie für Betriebe?",
+      a: `Schweißen (MIG/MAG, WIG), Schleifen, Biegen und Bohren sowie die Fertigung individueller Metallkonstruktionen und -teile aus Stahl, Edelstahl und Aluminium. Mehr dazu auf der Seite <a href="/metalltechnik">Metalltechnik</a>.`,
+    },
+    {
+      q: "Wie wird abgerechnet?",
+      a: "Je nach Auftrag auf Stundenbasis oder nach individueller Vereinbarung. Die Abrechnungsart legen wir vor Beginn der Arbeiten gemeinsam mit Ihnen fest.",
+    },
+    {
+      q: "Übernehmen Sie auch einzelne Aufträge?",
+      a: "Ja. Ob Einzelauftrag, projektbezogene Zusammenarbeit oder langfristige Partnerschaft: Wir richten uns nach Ihren Anforderungen.",
+    },
+    {
+      q: "Für welche Region arbeiten Sie?",
+      a: "Unser Betrieb liegt in Graz, Puchstraße 145. Wir arbeiten für Unternehmen in Graz und der ganzen Steiermark, Lieferungen sind in ganz Österreich möglich.",
+    },
+  ],
 };

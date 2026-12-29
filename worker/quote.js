@@ -35,6 +35,7 @@ const SERVICES = {
   folie: "Fenster- & Objektbeklebung",
   gelaender: "Geländer",
   metalltechnik: "Metalltechnik",
+  dienstleistungen: "Dienstleistungen / Subunternehmer",
   beratung: "Allgemeine Beratung",
   sonstiges: "Sonstiges",
 };

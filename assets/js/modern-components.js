@@ -20,6 +20,7 @@
     initFaq();
     initSlideshow();
     initLightbox();
+    initGalleryToggle();
     initReveal();
     initCounters();
     // Seasonal snow toggle (snow.js renders nothing outside Dec 1 to Jan 6)
@@ -161,6 +162,77 @@
         if (ev.target === modal) dismiss();
       });
       document.addEventListener("keydown", onKey);
+    });
+  }
+
+  /* ---------------- collapsible galleries ---------------- */
+
+  // Long reference galleries show their first rows and a button for the rest.
+  // All photos stay in the HTML (search engines and no-JS visitors see them);
+  // CSS hides the extra ones while .is-collapsed is set. Hidden images are
+  // lazy, so they are not downloaded until the gallery is opened.
+  // Visible counts must match the CSS in modern-style.css (4 / 6 / 8).
+  function initGalleryToggle() {
+    var grids = document.querySelectorAll(".gallery-grid:not(.gallery-grid--feature)");
+    if (!grids.length) return;
+    var mqDesktop = window.matchMedia("(min-width: 1100px)");
+    var mqTablet = window.matchMedia("(min-width: 600px)");
+    function visibleCount() {
+      return mqDesktop.matches ? 8 : mqTablet.matches ? 6 : 4;
+    }
+
+    var toggles = [];
+    Array.prototype.forEach.call(grids, function (grid, i) {
+      var total = grid.querySelectorAll(".gallery-item").length;
+      if (total <= 4) return;
+      if (!grid.id) grid.id = "galerie-" + (i + 1);
+      grid.classList.add("is-collapsible", "is-collapsed");
+
+      var wrap = document.createElement("div");
+      wrap.className = "gallery-more";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-secondary gallery-toggle";
+      btn.setAttribute("aria-controls", grid.id);
+      btn.setAttribute("aria-expanded", "false");
+      wrap.appendChild(btn);
+      grid.parentNode.insertBefore(wrap, grid.nextSibling);
+
+      function label() {
+        var open = !grid.classList.contains("is-collapsed");
+        btn.innerHTML =
+          (open ? "Weniger anzeigen" : "Alle " + total + " Projekte anzeigen") +
+          ' <i class="fa fa-plus" aria-hidden="true"></i>';
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        // Nothing to fold away when every photo already fits
+        wrap.hidden = total <= visibleCount();
+      }
+
+      btn.addEventListener("click", function () {
+        var opening = grid.classList.contains("is-collapsed");
+        grid.classList.toggle("is-collapsed", !opening);
+        label();
+        if (!opening) {
+          // Folding up from far below: bring the gallery start back into view
+          var section = grid.closest("section") || grid;
+          if (section.getBoundingClientRect().top < 0) {
+            section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          }
+        }
+      });
+
+      label();
+      toggles.push(label);
+    });
+
+    function relabel() {
+      toggles.forEach(function (fn) {
+        fn();
+      });
+    }
+    [mqDesktop, mqTablet].forEach(function (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", relabel);
+      else if (mq.addListener) mq.addListener(relabel);
     });
   }
 
