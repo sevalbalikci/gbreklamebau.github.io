@@ -270,10 +270,9 @@ const CONFIRMATIONS = {
       "Guten Tag,",
       "vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen und wir melden uns so schnell wie möglich bei Ihnen.",
       "Möchten Sie etwas ergänzen, zum Beispiel Fotos oder Maße? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 664 22 42 907 (Mo–Fr, 08:00–17:00).",
-      "Freundliche Grüße\nG & B Reklamebau",
+      "Mit freundlichen Grüßen",
     ],
-    footer:
-      "G & B Reklamebau · Puchstraße 145, Tor 5 · 8055 Graz · gbreklamebau.com\n" +
+    reason:
       "Sie erhalten diese E-Mail, weil Ihre Adresse im Kontaktformular auf gbreklamebau.com angegeben wurde. Waren Sie das nicht, können Sie sie ignorieren.",
   },
   en: {
@@ -282,13 +281,40 @@ const CONFIRMATIONS = {
       "Hello,",
       "Thank you for your enquiry. We have received it and will get back to you as soon as possible.",
       "Would you like to add anything, such as photos or measurements? Just reply to this email or call us: +43 664 22 42 907 (Mon–Fri, 08:00–17:00).",
-      "Kind regards\nG & B Reklamebau",
+      "Kind regards",
     ],
-    footer:
-      "G & B Reklamebau · Puchstraße 145, Tor 5 · 8055 Graz, Austria · gbreklamebau.com\n" +
+    reason:
       "You are receiving this email because your address was entered in the contact form on gbreklamebau.com. If this wasn’t you, you can ignore it.",
   },
 };
+
+// The owner's email signature, word for word. Used below both languages.
+const SIGNATURE = {
+  name: "Göksal Balikci",
+  role: "Geschäftsführer",
+  // PNG, because Outlook does not show WebP. Must be live on the website.
+  logo: { src: "https://gbreklamebau.com/assets/images/email-logo.png", alt: "G & B Reklamebau Graz", width: 200, height: 116 },
+  contact: [
+    "Lichtwerbung | Leuchtkasten | LED-Buchstaben | Metallbau | Service | Montage",
+    "G & B Reklamebau e.u Graz",
+    "G & B Metallbau e.u Graz\nInh. Göksal Balikci\nPuchstrasse 145 T.5\nA-8055 Graz",
+    "Tel.: +43 664 22 42 907\nEmail: office@gbreklamebau.com\nWeb: www.gbreklamebau.com\nFB: www.facebook.com/gbreklamebau/",
+  ],
+  legal: [
+    "G & B Reklamebau Graz Inh. Göksal Balikci | UID-Nr.: ATU75610778 | GISA Handelsgewerbe: 31434096 | GISA Metallgewerbe: 35241133 | Gerichtsstand: Österreich-Graz\nAbfrage GISA: www.gisa.gv.at/",
+    "WICHTIGER HINWEIS:\nDieses E-Mail enthält vertrauliche und/oder rechtlich geschützte Informationen. Wenn Sie nicht der richtige Adressat sind oder dieses E-Mail irrtümlich erhalten haben, informieren Sie bitte sofort den Absender und vernichten Sie dieses E-Mail. Das unerlaubte Kopieren sowie die unbefugte Weitergabe dieses E-Mails sind nicht gestattet.",
+    "RISIKOHINWEISE:\nDie angegebenen Informationen dienen ausschließlich zu Informationszwecken und stellen weder eine Aufforderung, ein Anbot noch eine Annahme zum Abschluss eines Vertrages oder sonstigen Rechtsgeschäftes dar. Die G & B Reklamebau (Inh. Göksal Balikci) kann trotz sorgfältigster Recherche keinerlei Haftung für die Richtigkeit der angegebenen Daten und Informationen übernehmen.",
+  ],
+};
+
+// Fixed text → HTML, with phone numbers, emails and www addresses as links
+function toHtml(s) {
+  return escapeHtml(s)
+    .replace(/\+[\d ]{8,}\d/g, (m) => `<a href="tel:${m.replace(/ /g, "")}" style="color:inherit">${m}</a>`)
+    .replace(/[\w.-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `<a href="mailto:${m}" style="color:inherit">${m}</a>`)
+    .replace(/\bwww\.[\w-]+(?:\.[\w-]+)+[\w/-]*/g, (m) => `<a href="https://${m}" style="color:inherit">${m}</a>`)
+    .replace(/\n/g, "<br>");
+}
 
 async function sendConfirmation(lead, ip, env) {
   if (env.CONFIRM_LIMIT) {
@@ -302,12 +328,20 @@ async function sendConfirmation(lead, ip, env) {
   }
 
   const c = CONFIRMATIONS[lead.lang] || CONFIRMATIONS.de;
-  const toHtml = (s) => escapeHtml(s).replace(/\n/g, "<br>");
-  const text = [...c.paragraphs, "--\n" + c.footer].join("\n\n");
+  const sig = SIGNATURE;
+  const small = [...sig.legal, c.reason];
+  const text = [...c.paragraphs, `${sig.name}\n${sig.role}`, ...sig.contact, ...small].join("\n\n");
+  const paras = (items, style) => items.map((p) => `<p style="margin:0 0 16px${style || ""}">${toHtml(p)}</p>`).join("");
   const html =
-    `<div lang="${lead.lang}" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#0d141c;max-width:560px">` +
-    c.paragraphs.map((p) => `<p style="margin:0 0 16px">${toHtml(p)}</p>`).join("") +
-    `<p style="margin:24px 0 0;color:#6b7280;font-size:13px">${toHtml(c.footer)}</p>` +
+    `<div lang="${lead.lang}" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#0d141c;max-width:600px">` +
+    paras(c.paragraphs) +
+    `<div lang="de">` +
+    `<p style="margin:0 0 16px"><strong>${escapeHtml(sig.name)}</strong><br>${escapeHtml(sig.role)}</p>` +
+    `<p style="margin:0 0 16px"><img src="${sig.logo.src}" alt="${escapeHtml(sig.logo.alt)}" width="${sig.logo.width}" height="${sig.logo.height}" style="display:block;border:0"></p>` +
+    paras(sig.contact, ";font-size:14px") +
+    paras(sig.legal, ";font-size:11px;color:#6b7280") +
+    `</div>` +
+    paras([c.reason], ";font-size:11px;color:#6b7280") +
     `</div>`;
 
   await postToResend(
