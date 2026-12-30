@@ -78,7 +78,7 @@ Add an object to `content/services.mjs` (copy an existing one). Required:
 | `serviceType` | schema.org `serviceType` text |
 | `intro` | `{ h2, paragraphs: [ … ] }`, first paragraph = direct answer |
 | `offer` | `{ h2, items: [{ title, text }, …] }` |
-| `gallery` | `{ h2, images: [slugs] }`, at least 3 own project photos |
+| `gallery` | `{ h2, images: [slugs] }`, at least 4 own project photos |
 | `faq` | key of a set in `content/faqs.mjs` (create one, 4–6 questions) |
 | `related` | `{ services: [slugs], posts: [paths] }` |
 | `price` | `{ from: null, unit, note }`; leave `from: null` until approved |

@@ -5,6 +5,8 @@
   "redirects": [
     { "source": "/products", "destination": "/werbetechnik", "permanent": true },
     { "source": "/products.html", "destination": "/werbetechnik", "permanent": true },
+    { "source": "/services", "destination": "/werbetechnik", "permanent": true },
+    { "source": "/services.html", "destination": "/werbetechnik", "permanent": true },
     { "source": "/contact", "destination": "/kontakt", "permanent": true },
     { "source": "/contact.html", "destination": "/kontakt", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true },

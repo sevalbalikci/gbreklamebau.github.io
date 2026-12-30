@@ -1,16 +1,15 @@
 # Tracking: GTM, GA4 and Google Ads
 
-Nothing is tracked while `gtmId` in `content/site.mjs` is empty (the current
-state). There is no consent banner and no Google request until it is set.
+`gtmId` in `content/site.mjs` is set to `GTM-PH89659S` (29 December 2026).
+Visitors see the consent banner, and GTM loads only after they agree. An empty
+`gtmId` switches the banner and GTM off again.
 
-## Before you switch it on
+**The container had no tags on 29 December 2026, so nothing is recorded until
+the tags under "GTM setup" are created and published.**
 
-1. Update `datenschutz.html`, section 4: name the GA4 property, Google Ads
-   (if used), retention period, and the consent-based legal basis. The
-   paragraph there already describes consent-only loading; check it matches
-   the tags you add.
-2. Create a GTM web container. Put its ID in `content/site.mjs`
-   (`gtmId: "GTM-XXXXXXX"`), run `npm run build`, deploy.
+The privacy policy (`datenschutz.html` and `en/privacy.html`, section 4) covers
+Tag Manager, GA4 and Google Ads conversion measurement. Before adding any other
+tool, add it there first.
 
 ## How consent works (`assets/js/consent.js`)
 
@@ -54,6 +53,9 @@ Triggers (Custom Event): one per event name above, or one regex trigger
 Tags:
 
 - **Google tag** (GA4 measurement ID), trigger: Initialization – All Pages.
+- In every GA4 tag, under Consent Settings, require `analytics_storage`; in every
+  Google Ads tag, require `ad_storage`. Otherwise a visitor who allowed only one
+  of the two would still trigger the other service.
 - **GA4 Event** `{{Event}}` on the custom-event triggers, passing the
   variables above as event parameters.
 - **Google Ads Conversion** (optional) on `generate_lead` (primary) and

@@ -53,7 +53,7 @@ export const site = {
 
   // Google Tag Manager container ID, e.g. "GTM-ABC1234". While empty, no
   // tracking code and no cookie banner are output at all. See docs/TRACKING.md.
-  gtmId: "",
+  gtmId: "GTM-PH89659S",
 
   // Starting prices on service pages ("ab € …"). Off until the owner approves
   // real figures: set each service's price in content/pages.mjs, then true.

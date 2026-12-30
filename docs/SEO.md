@@ -78,13 +78,13 @@ English service pages in `en/`,
 
 One JSON-LD `@graph` per page, connected by `@id`:
 
-- `#business` LocalBusiness (+ HomeAndConstructionBusiness): NAP, geo, hours,
+- `#business` LocalBusiness: NAP, geo, hours,
   areaServed, sameAs, founder → `#founder` Person
 - `#website` WebSite, publisher `#business`
 - Per page: WebPage / CollectionPage / ContactPage / FAQPage, BreadcrumbList
 - Service pages: Service with provider `#business`
 - FAQ sets: FAQPage, built from the same data as the visible FAQ
-- Blog: Blog + BlogPosting (author `#founder`, datePublished, dateModified)
+- Blog: Blog + BlogPosting (author and publisher `#business`, datePublished, dateModified)
 
 No ratings, reviews or prices are marked up. Prices appear (as text and in
 `Offer`) only when `site.showPrices` is `true` **and** a service has
@@ -101,7 +101,9 @@ No ratings, reviews or prices are marked up. Prices appear (as text and in
 
 ## Redirects (vercel.json)
 
-301: `/products(.html)` → `/werbetechnik`, `/contact(.html)` → `/kontakt`,
+301: `/products(.html)` → `/werbetechnik`, `/services(.html)` → `/werbetechnik`
+(the old "Leistungen" page covered planning and installing signs),
+`/contact(.html)` → `/kontakt`,
 `/index(.html)` → `/`. Vercel's `cleanUrls` sends every other `*.html` URL to
 its clean form.
 

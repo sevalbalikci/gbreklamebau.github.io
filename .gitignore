@@ -4,3 +4,6 @@ node_modules/
 # local Claude settings
 .claude/settings.local.json
 docs/.claude/
+docs/
+# Wrangler (Cloudflare) local cache and state
+.wrangler/

@@ -226,7 +226,7 @@ export const pages = [
     de: "/datenschutz",
     schema: "legal",
     noindex: true,
-    updated: "2026-12-28",
+    updated: "2026-12-29",
     title: "Privacy Policy | G & B Reklamebau Graz",
     description:
       "Privacy policy of G & B Reklamebau under the GDPR: which data we process, for what purpose, for how long, and what rights you have.",

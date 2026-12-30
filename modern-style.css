@@ -3086,7 +3086,8 @@ img {
     bottom: calc(4.5rem + 0.75rem + env(safe-area-inset-bottom));
   }
 
-  .consent-banner {
+  /* body: must win over the base .consent-banner rule further down */
+  body .consent-banner {
     bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 }
@@ -3408,6 +3409,14 @@ img {
 }
 .consent-banner .btn {
   min-height: 44px;
+}
+.consent-banner .btn-secondary {
+  color: var(--on-ink);
+  border-color: var(--on-ink);
+}
+.consent-banner .btn-secondary:hover {
+  background: var(--on-ink);
+  color: var(--ink);
 }
 
 /* Gallery lightbox (assets/js/modern-components.js) */

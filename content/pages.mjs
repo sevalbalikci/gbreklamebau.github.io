@@ -227,7 +227,7 @@ export const pages = [
     path: "/datenschutz",
     schema: "legal",
     noindex: true,
-    updated: "2026-12-23",
+    updated: "2026-12-29",
     title: "Datenschutzerklärung | G & B Reklamebau Graz",
     description:
       "Datenschutzerklärung von G & B Reklamebau gemäß DSGVO: welche Daten wir verarbeiten, wofür, wie lange, und welche Rechte Sie haben.",
