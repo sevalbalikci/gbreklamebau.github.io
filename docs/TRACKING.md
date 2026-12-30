@@ -4,8 +4,9 @@
 Visitors see the consent banner, and GTM loads only after they agree. An empty
 `gtmId` switches the banner and GTM off again.
 
-**The container had no tags on 29 December 2026, so nothing is recorded until
-the tags under "GTM setup" are created and published.**
+Container version 2 "GA4 setup" was published on 29 December 2026: Google tag and
+GA4 event tag for `G-RLY2EECRZM`, both requiring `analytics_storage`. No Google
+Ads tags yet.
 
 The privacy policy (`datenschutz.html` and `en/privacy.html`, section 4) covers
 Tag Manager, GA4 and Google Ads conversion measurement. Before adding any other

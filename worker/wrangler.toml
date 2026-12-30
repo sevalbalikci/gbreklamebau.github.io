@@ -20,3 +20,13 @@ routes = [
 [vars]
 LEAD_TO = "office@gbreklamebau.com"
 LEAD_FROM = "G & B Anfragen <anfragen@gbreklamebau.com>"
+# Confirmation email to the visitor. Remove CONFIRM_FROM to switch it off.
+CONFIRM_FROM = "G & B Reklamebau <anfragen@gbreklamebau.com>"
+CONFIRM_REPLY_TO = "office@gbreklamebau.com"
+
+# At most 2 confirmations per minute per visitor IP and per recipient address.
+# Leads themselves are never limited.
+[[ratelimits]]
+name = "CONFIRM_LIMIT"
+namespace_id = "1001"
+simple = { limit = 2, period = 60 }

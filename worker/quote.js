@@ -12,6 +12,11 @@
  *                                 e.g. "office@gbreklamebau.com"
  *   LEAD_FROM           required  Verified sender, e.g.
  *                                 "G & B Website <anfragen@gbreklamebau.com>"
+ *   CONFIRM_FROM        optional  Verified sender of the confirmation email to the
+ *                                 visitor, e.g. "G & B Reklamebau <anfragen@…>".
+ *                                 Remove it to switch confirmations off.
+ *   CONFIRM_REPLY_TO    optional  Where the visitor's reply goes (default: LEAD_TO)
+ *   CONFIRM_LIMIT       optional  Rate limit binding, see wrangler.toml
  *   TELEGRAM_BOT_TOKEN  optional  Free phone alert via a Telegram bot
  *   TELEGRAM_CHAT_ID    optional  Chat id(s) to alert, comma-separated
  *
@@ -88,6 +93,15 @@ export default {
     } catch (err) {
       console.error("Email delivery failed:", err && err.message);
       return json({ ok: false, error: "Zustellung fehlgeschlagen." }, 502);
+    }
+
+    // Optional confirmation to the visitor: never blocks or fails the request
+    if (env.CONFIRM_FROM) {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const confirmation = sendConfirmation(lead, ip, env).catch((err) =>
+        console.error("Confirmation email failed:", err && err.message),
+      );
+      if (ctx && ctx.waitUntil) ctx.waitUntil(confirmation);
     }
 
     // Optional phone alert: never blocks or fails the request
@@ -240,20 +254,85 @@ async function sendEmail(lead, env) {
     `<p style="margin-top:20px;color:#6b7280;font-size:13px">Antworten Sie direkt auf diese E-Mail, um ${escapeHtml(lead.name)} zu schreiben.</p>` +
     `</div>`;
 
+  await postToResend(
+    { from: env.LEAD_FROM, to: list(env.LEAD_TO), reply_to: lead.email, subject, text, html },
+    env,
+  );
+}
+
+// Confirmation to the visitor, in the language of the page they used.
+// Fixed text only: the address is unverified, so nothing typed into the form
+// (not even the name) may appear here, or the form could be used to send spam.
+const CONFIRMATIONS = {
+  de: {
+    subject: "Ihre Anfrage bei G & B Reklamebau",
+    paragraphs: [
+      "Guten Tag,",
+      "vielen Dank für Ihre Anfrage. Sie ist bei uns eingegangen und wir melden uns so schnell wie möglich bei Ihnen.",
+      "Möchten Sie etwas ergänzen, zum Beispiel Fotos oder Maße? Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: +43 664 22 42 907 (Mo–Fr, 08:00–17:00).",
+      "Freundliche Grüße\nG & B Reklamebau",
+    ],
+    footer:
+      "G & B Reklamebau · Puchstraße 145, Tor 5 · 8055 Graz · gbreklamebau.com\n" +
+      "Sie erhalten diese E-Mail, weil Ihre Adresse im Kontaktformular auf gbreklamebau.com angegeben wurde. Waren Sie das nicht, können Sie sie ignorieren.",
+  },
+  en: {
+    subject: "Your enquiry to G & B Reklamebau",
+    paragraphs: [
+      "Hello,",
+      "Thank you for your enquiry. We have received it and will get back to you as soon as possible.",
+      "Would you like to add anything, such as photos or measurements? Just reply to this email or call us: +43 664 22 42 907 (Mon–Fri, 08:00–17:00).",
+      "Kind regards\nG & B Reklamebau",
+    ],
+    footer:
+      "G & B Reklamebau · Puchstraße 145, Tor 5 · 8055 Graz, Austria · gbreklamebau.com\n" +
+      "You are receiving this email because your address was entered in the contact form on gbreklamebau.com. If this wasn’t you, you can ignore it.",
+  },
+};
+
+async function sendConfirmation(lead, ip, env) {
+  if (env.CONFIRM_LIMIT) {
+    for (const key of ["ip:" + ip, "to:" + lead.email]) {
+      const { success } = await env.CONFIRM_LIMIT.limit({ key });
+      if (!success) {
+        console.warn("Confirmation skipped: rate limit");
+        return;
+      }
+    }
+  }
+
+  const c = CONFIRMATIONS[lead.lang] || CONFIRMATIONS.de;
+  const toHtml = (s) => escapeHtml(s).replace(/\n/g, "<br>");
+  const text = [...c.paragraphs, "--\n" + c.footer].join("\n\n");
+  const html =
+    `<div lang="${lead.lang}" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#0d141c;max-width:560px">` +
+    c.paragraphs.map((p) => `<p style="margin:0 0 16px">${toHtml(p)}</p>`).join("") +
+    `<p style="margin:24px 0 0;color:#6b7280;font-size:13px">${toHtml(c.footer)}</p>` +
+    `</div>`;
+
+  await postToResend(
+    {
+      from: env.CONFIRM_FROM,
+      to: [lead.email],
+      reply_to: list(env.CONFIRM_REPLY_TO || env.LEAD_TO),
+      subject: c.subject,
+      text,
+      html,
+      // Asks out-of-office responders not to answer
+      headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+    },
+    env,
+  );
+}
+
+async function postToResend(message, env) {
   const res = await fetchWithTimeout("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from: env.LEAD_FROM,
-      to: list(env.LEAD_TO),
-      reply_to: lead.email,
-      subject,
-      text,
-      html,
-    }),
+    body: JSON.stringify(message),
   });
   if (!res.ok) {
     throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
